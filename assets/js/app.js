@@ -1,0 +1,346 @@
+/* Luxe Bead Couture — front-end behaviour. Vanilla, no build step. */
+
+/* --- BACKEND WIRING (part two of the build; front-end is complete without it) --- */
+const CHECKOUT = {
+  razorpayKey: "",                    // rzp_live_xxx — Navneet's account, money reaches her directly
+  createOrderEndpoint: "",            // POST {items, customer} -> {razorpayOrderId, amount}
+  confirmEndpoint: ""                 // POST payment id -> marks piece sold + WhatsApp alert to Navneet
+};
+
+const qs = (s, r = document) => r.querySelector(s);
+const qsa = (s, r = document) => [...r.querySelectorAll(s)];
+const inr = n => "₹" + new Intl.NumberFormat("en-IN").format(n);
+const byId = id => PIECES.find(p => p.id === id);
+const priced = p => typeof p.price === "number";
+const priceText = p => p.status === "sold" ? "Sold" : priced(p) ? inr(p.price) : "On request";
+const clamp01 = v => Math.min(1, Math.max(0, v));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pad2 = n => String(n).padStart(2, "0");
+const pad3 = n => String(n).padStart(3, "0");
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+
+/* an image slot: the photograph if there is one, an empty frame if not */
+const EMPTY = `<div class="frame__empty">Photograph to come</div>`;
+function media(src, alt = ""){
+  if (!src) return EMPTY;
+  return /\.(mp4|webm|mov)$/i.test(src)
+    ? `<video src="${src}" muted playsinline loop autoplay preload="metadata"></video>`
+    : `<img src="${src}" alt="${alt}" loading="lazy">`;
+}
+
+/* ---------------- theme ---------------- */
+const theme = {
+  get(){ try { return localStorage.getItem("lbc_theme"); } catch { return null; } },
+  set(v){ try { localStorage.setItem("lbc_theme", v); } catch {} document.documentElement.setAttribute("data-theme", v); paintTheme(); },
+  current(){ return this.get() || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); },
+  toggle(){ this.set(this.current() === "dark" ? "light" : "dark"); }
+};
+function paintTheme(){ qsa("[data-theme-btn]").forEach(b => b.textContent = theme.current() === "dark" ? "Light" : "Dark"); }
+
+/* ---------------- bag ---------------- */
+const BAG_KEY = "lbc_bag";
+const bag = {
+  read(){ try { return JSON.parse(localStorage.getItem(BAG_KEY)) || []; } catch { return []; } },
+  write(v){ try { localStorage.setItem(BAG_KEY, JSON.stringify(v)); } catch {} paintCount(); },
+  has(id){ return this.read().includes(id); },
+  add(id){ const p = byId(id); if (!p || p.status === "sold" || !priced(p) || this.has(id)) return false;
+           this.write([...this.read(), id]); return true; },
+  remove(id){ this.write(this.read().filter(x => x !== id)); },
+  items(){ return this.read().map(byId).filter(Boolean); },
+  total(){ return this.items().reduce((s, p) => s + (p.price || 0), 0); }
+};
+function paintCount(){ qsa("[data-bag-count]").forEach(el => el.textContent = bag.read().length); }
+
+/* ---------------- chrome ---------------- */
+const NAV_L = [["collection.html", "Collection"], ["atelier.html", "The Atelier"], ["materials.html", "Materials"]];
+const NAV_R = [];
+const ALL = [["index.html", "Home"], ...NAV_L, ...NAV_R, ["bag.html", "Bag"]];
+const ICON_BAG = `<svg class="icon" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`;
+
+function chrome(){
+  const here = location.pathname.split("/").pop() || "index.html";
+  const a = ([h, t], cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${h}"${h === here ? ' aria-current="page"' : ""}>${t}</a>`;
+  const bar = document.createElement("div");
+  bar.className = "announce";
+  bar.textContent = SITE.announce || "Hand-beaded in India · Every piece made once";
+  const nav = document.createElement("header");
+  nav.className = "nav";
+  nav.innerHTML = `
+    <div class="nav__bar">
+      <div class="nav__side nav__side--left"><button class="nav__burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>${NAV_L.map(x => a(x)).join("")}</div>
+      <a class="wordmark" href="index.html"><img src="assets/brand/mark-gold.svg" alt=""><span><b>Luxe Bead Couture</b><small>Navneet Nishan</small></span></a>
+      <div class="nav__side nav__side--right">
+        ${NAV_R.map(x => a(x, "hide-m")).join("")}
+        <a class="bag-link" href="bag.html" aria-label="Bag">${ICON_BAG}<sup data-bag-count>0</sup></a>
+      </div>
+    </div>
+    <nav class="nav__drawer">${ALL.map(x => a(x)).join("")}</nav>`;
+  document.body.prepend(nav);
+  document.body.prepend(bar);
+  const burger = qs(".nav__burger", nav);
+  burger.addEventListener("click", () => burger.setAttribute("aria-expanded", nav.classList.toggle("is-open")));
+
+  const foot = document.createElement("footer");
+  foot.className = "footer";
+  foot.innerHTML = `
+    <div class="wrap">
+      <img class="footer__logo" src="assets/brand/mark-gold.svg" alt="">
+      <div class="footer__cols">
+        <div><h4>The Maison</h4>${ALL.slice(0, 5).map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</div>
+        <div><h4>Client care</h4><a href="mailto:${SITE.email}">Enquiries</a><a href="mailto:${SITE.email}?subject=Commission">Commissions</a><a href="bag.html">Your bag</a></div>
+        <div><h4>Follow</h4><a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a></div>
+        <div><h4>Contact</h4><a href="mailto:${SITE.email}">${SITE.email}</a></div>
+      </div>
+      <p class="footer__mark">Luxe Bead Couture</p>
+      <div class="footer__base"><span>© ${new Date().getFullYear()} ${SITE.name} · Navneet Nishan</span><span>Each piece made once</span><span>Site by TEN%</span></div>
+    </div>`;
+  document.body.append(foot);
+  paintCount();
+}
+
+/* ---------------- reveals ---------------- */
+let io;
+function reveals(){
+  io = io || new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add("is-in"); io.unobserve(e.target); }
+  }), { threshold:.12, rootMargin:"0px 0px -5% 0px" });
+  qsa(".rv:not(.is-in), .rv-img:not(.is-in)").forEach(el => io.observe(el));
+}
+
+let toastT;
+function toast(msg){
+  let t = qs(".toast");
+  if (!t){ t = document.createElement("div"); t.className = "toast"; document.body.append(t); }
+  t.textContent = msg;
+  requestAnimationFrame(() => t.classList.add("is-up"));
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("is-up"), 2600);
+}
+
+/* ---------------- scroll scenes ---------------- */
+const scenes = [];
+function loop(){
+  let ticking = false;
+  const run = () => { scenes.forEach(f => f()); ticking = false; };
+  addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(run); } }, { passive:true });
+  addEventListener("resize", run);
+  run();
+}
+
+/* hero film: the Higgsfield crystal film, drawn frame by frame on a canvas.
+   It plays a short way on load, then scroll moves it on — no pinning, the page scrolls normally. */
+function heroFilm(){
+  const box = qs("[data-hero-film]");
+  if (!box) return;
+  if (!MEDIA.filmFrames || MEDIA.heroStill){ box.innerHTML = media(MEDIA.heroStill || MEDIA.hero); return; }
+  const { count } = MEDIA.filmFrames;
+  const dir = innerWidth < 900 && MEDIA.filmFrames.dirMobile ? MEDIA.filmFrames.dirMobile : MEDIA.filmFrames.dir;
+  box.innerHTML = `<canvas></canvas>`;
+  const cv = qs("canvas", box), cx = cv.getContext("2d"), frames = new Array(count);
+  let shown = -1, want = 0;
+  const paint = i => {
+    const im = frames[i]; if (!im || !im.complete || !im.naturalWidth) return false;
+    const bw = cv.clientWidth, bh = cv.clientHeight, s = Math.max(bw / im.naturalWidth, bh / im.naturalHeight);
+    const sw = bw / s, sh = bh / s;
+    cv.width = Math.round(bw * devicePixelRatio); cv.height = Math.round(bh * devicePixelRatio);
+    cx.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, 0, 0, cv.width, cv.height);
+    shown = i; return true;
+  };
+  const load = i => { if (frames[i]) return; const im = new Image(); im.src = `${dir}/${pad3(i)}.jpg`; frames[i] = im;
+    im.onload = () => { if (i === want || shown < 0) paint(i); }; };
+  const show = i => { want = i; if (i !== shown && !paint(i)) for (let d = 1; d < 8; d++) if (paint(i - d) || paint(i + d)) break; };
+  for (let i = 0; i < count; i += 6) load(i);
+  setTimeout(() => { for (let i = 0; i < count; i++) load(i); }, 250);
+  // intro: ease through the first third on load
+  const introEnd = Math.round(count * .32);
+  let intro = still() ? introEnd : 0;
+  if (!still()){ const t0 = performance.now(); const step = now => {
+    intro = Math.round(ease(clamp01((now - t0) / 3200)) * introEnd); show(Math.max(intro, scrollFrame()));
+    if (intro < introEnd) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+  const scrollFrame = () => {
+    const r = box.getBoundingClientRect();
+    return Math.round(introEnd + clamp01(-r.top / Math.max(1, r.height)) * (count - 1 - introEnd));
+  };
+  show(introEnd);
+  scenes.push(() => show(Math.max(intro, scrollFrame())));
+}
+
+/* categories: one tile per category, first photo of a piece in it (empty frame until photos land) */
+function renderCategories(){
+  const el = qs("[data-cats]");
+  if (!el) return;
+  const cats = [...new Set(PIECES.map(p => p.category))].slice(0, 4);
+  el.innerHTML = cats.map((c, i) => {
+    const p = PIECES.find(x => x.category === c && x.images.length);
+    return `<a class="cat rv" data-d="${i}" href="collection.html?cat=${encodeURIComponent(c)}">
+      <div class="frame">${p ? media(p.images[0], c) : ""}</div><span class="cat__label"><span>${c}</span></span></a>`;
+  }).join("");
+}
+
+function newsletter(){
+  qsa("[data-news]").forEach(f => f.addEventListener("submit", e => {
+    e.preventDefault(); f.reset(); toast("Thank you — you'll hear from the atelier first");
+    /* BACKEND: store the address (Google Sheet / mailing tool) */
+  }));
+}
+
+/* ---------------- products ---------------- */
+function productHTML(p, i = 0, reveal = true){
+  const sold = p.status === "sold";
+  return `<a class="product${sold ? " product--sold" : ""}${reveal ? " rv" : ""}" data-d="${i % 3}" href="piece.html?id=${p.id}">
+    <div class="frame r-34${reveal ? " rv-img" : ""}">${media(p.images[0], p.name)}<span class="product__tag">${sold ? "Sold" : p.isNew ? "New" : "One of one"}</span></div>
+    <div class="product__info">
+      <span class="product__name">${p.name}</span><span class="product__sub">${p.category}</span>
+      <span class="product__meta">${priceText(p)}</span>
+    </div></a>`;
+}
+
+function renderCollection(){
+  const grid = qs("[data-collection]");
+  if (!grid) return;
+  const limit = +grid.dataset.limit || 0;
+  const tabs = qs("[data-tabs]");
+  const want = new URLSearchParams(location.search).get("cat");
+  let active = want && PIECES.some(p => p.category === want) ? want : "All";
+  const paint = () => {
+    let list = active === "All" ? PIECES : PIECES.filter(p => p.category === active);
+    if (limit) list = list.slice(0, limit);
+    grid.innerHTML = list.map((p, i) => productHTML(p, i)).join("");
+    reveals();
+  };
+  if (tabs){
+    tabs.innerHTML = ["All", ...new Set(PIECES.map(p => p.category))].map(c => `<button aria-pressed="${c === active}">${c}</button>`).join("");
+    tabs.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      active = b.textContent;
+      qsa("button", tabs).forEach(x => x.setAttribute("aria-pressed", x === b));
+      paint();
+    });
+  }
+  paint();
+}
+
+function renderPiece(){
+  const root = qs("[data-piece]");
+  if (!root) return;
+  const p = byId(new URLSearchParams(location.search).get("id")) || PIECES[0];
+  document.title = `${p.name} · ${SITE.name}`;
+  const sold = p.status === "sold", inBag = bag.has(p.id);
+  const shots = p.images.length ? p.images : [null, null, null];
+  root.innerHTML = `
+    <div class="pdp__gallery">${shots.map((src, i) =>
+      `<div class="frame ${i === 0 ? "r-45" : "r-11"} rv-img">${media(src, p.name)}</div>`).join("")}</div>
+    <div class="pdp__info rv">
+      <a class="link back" href="collection.html">The Collection</a>
+      <p class="kicker">${p.category}</p>
+      <h1 class="d-l">${p.name}</h1>
+      <p class="lede" style="margin-top:1.4rem">${p.blurb}</p>
+      <p class="pdp__price">${priceText(p)}</p>
+      <p class="small">One of one. There is no second.</p>
+      <div style="margin-top:2rem">
+        ${priced(p) || sold ? `<button class="btn btn--solid btn--wide" data-add ${sold || inBag ? "disabled" : ""}>${sold ? "Sold" : inBag ? "In your bag" : "Add to bag"}</button>`
+          : `<a class="btn btn--solid btn--wide" href="mailto:${SITE.email}?subject=${encodeURIComponent(p.name)}">Enquire</a>`}
+      </div>
+      <table class="spec">
+        ${p.includes ? `<tr><th>The set</th><td>${p.includes.join(" · ")}</td></tr>` : ""}
+        <tr><th>Materials</th><td>${p.materials.join(" · ")}</td></tr>
+        <tr><th>Dimensions</th><td>${p.dimensions}</td></tr>
+        <tr><th>Made</th><td>By Navneet Nishan, by hand, once</td></tr>
+        <tr><th>Delivery</th><td>Packed and couriered by the maker. TODO — timeline.</td></tr>
+      </table>
+      <p class="body">${p.description}</p>
+    </div>`;
+  const add = qs("[data-add]", root);
+  add && add.addEventListener("click", () => {
+    if (bag.add(p.id)){ add.disabled = true; add.textContent = "In your bag"; toast(`${p.name} — added to your bag`); }
+  });
+  const more = qs("[data-more]");
+  if (more) more.innerHTML = PIECES.filter(x => x.id !== p.id).slice(0, 3).map(productHTML).join("");
+}
+
+function renderBag(){
+  const root = qs("[data-bag]");
+  if (!root) return;
+  const items = bag.items();
+  if (!items.length){
+    root.innerHTML = `<div class="empty">
+      <p class="kicker">Your bag</p><h1 class="d-l">Nothing chosen <em>yet.</em></h1>
+      <p class="lede" style="margin:1.6rem auto 2.8rem">Every piece in the collection exists once.</p>
+      <a class="btn" href="collection.html">The Collection</a></div>`;
+    return;
+  }
+  root.innerHTML = `
+    <div class="bag-grid">
+      <div>
+        <p class="kicker">Your bag</p>
+        ${items.map(p => `<div class="bag-line">
+            <div class="frame r-34">${media(p.images[0], p.name)}</div>
+            <div><div class="bag-line__name">${p.name}</div><div class="bag-line__meta">${p.category} · One of one</div></div>
+            <div class="bag-line__price">${inr(p.price)}<button class="bag-line__rm" data-rm="${p.id}">Remove</button></div>
+          </div>`).join("")}
+        <div class="total"><span class="kicker" style="margin:0">Total</span><b>${inr(bag.total())}</b></div>
+        <p class="small" style="margin-top:18px">Prices in INR. Delivery within India included. TODO — confirm.</p>
+      </div>
+      <form class="panel" data-checkout>
+        <p class="kicker">Delivery</p>
+        <div class="field"><label for="n">Full name</label><input id="n" name="name" required></div>
+        <div class="field--half">
+          <div class="field"><label for="ph">Phone</label><input id="ph" name="phone" inputmode="tel" required></div>
+          <div class="field"><label for="em">Email</label><input id="em" name="email" type="email" required></div>
+        </div>
+        <div class="field"><label for="ad">Address</label><textarea id="ad" name="address" rows="2" required></textarea></div>
+        <div class="field--half">
+          <div class="field"><label for="ci">City</label><input id="ci" name="city" required></div>
+          <div class="field"><label for="pc">Pincode</label><input id="pc" name="pincode" inputmode="numeric" required></div>
+        </div>
+        <button class="btn btn--solid btn--wide" style="margin-top:14px">Pay ${inr(bag.total())}</button>
+        <p class="small" style="margin-top:18px">Razorpay · UPI, card, netbanking. The piece is marked sold the moment payment clears.</p>
+      </form>
+    </div>`;
+  qsa("[data-rm]", root).forEach(b => b.addEventListener("click", () => { bag.remove(b.dataset.rm); renderBag(); toast("Removed"); }));
+  qs("[data-checkout]", root).addEventListener("submit", e => {
+    e.preventDefault();
+    if (!CHECKOUT.razorpayKey){ toast("Payments open once Razorpay is connected"); return; }
+    /* BACKEND: create order -> open Razorpay -> confirm -> mark sold -> WhatsApp Navneet */
+  });
+}
+
+/* ---------------- story + lists ---------------- */
+function renderStory(){
+  qsa("[data-story]").forEach(el => {
+    const v = el.dataset.story.split(".").reduce((a, k) => a && a[k], STORY);
+    if (typeof v === "string") el.innerHTML = v;
+  });
+  const f = qs("[data-figures]");
+  if (f) f.innerHTML = STORY.numbers.slice(0, 3).map((x, i) => `<div class="rv" data-d="${i}"><b>${x.n}</b><span>${x.l}</span></div>`).join("");
+  const c = qs("[data-credits]");
+  if (c) c.textContent = STORY.screen.films.join(" · ");
+  qsa("[data-media]").forEach(el => { const src = MEDIA[el.dataset.media]; el.insertAdjacentHTML("afterbegin", media(src, el.dataset.alt || "")); });
+}
+
+function renderLists(){
+  qsa("[data-materials]").forEach(m => {
+    const limit = +m.dataset.limit || MATERIALS.length;
+    m.innerHTML = MATERIALS.slice(0, limit).map((x, i) => `
+      <div class="index__row rv" data-d="${i % 3}">
+        <span class="index__name">${x.name}</span><span class="index__origin">${x.origin}</span>
+        <div class="index__note"><div><p>${x.note}</p></div></div>
+      </div>`).join("");
+  });
+  const o = qs("[data-origins]");
+  if (o) o.textContent = ORIGINS.join("  ·  ");
+  qsa("[data-exhibitions]").forEach(e => e.innerHTML = EXHIBITIONS.map((x, i) => `
+    <div class="list__row rv${x.upcoming ? " list__row--next" : ""}" data-d="${i % 3}">
+      <span class="list__year">${x.year}</span><span class="list__name">${x.name}</span>
+      <span class="list__where">${x.upcoming ? "Next — " : ""}${x.where}</span>
+    </div>`).join(""));
+  const a = qs("[data-atelier]");
+  if (a) a.innerHTML = ATELIER.paragraphs.map((p, i) => `<p class="rv" data-d="${i}">${p}</p>`).join("");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  chrome();
+  renderStory(); renderLists(); renderCategories(); renderCollection(); renderPiece(); renderBag();
+  heroFilm(); newsletter();
+  loop(); reveals();
+});
