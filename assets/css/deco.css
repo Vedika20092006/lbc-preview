@@ -196,3 +196,98 @@ html[data-look="c"] .sec--cream2 .link{color:var(--on-ox)}
 @media(max-width:640px){.looks button i{display:none}.looks button b{margin:0}.looks button{padding:9px 14px}}
 
 .frame:has(.frame__empty){background:var(--cream-3)}
+
+/* =====================================================================
+   D — Deco Museum. Built from the Moscow Art Deco Museum reference:
+   dark ground (burgundy, not navy), gold-foil deco capitals in a thin gold frame,
+   the real objects breaking out across the frame, scattered gold stars, thin vertical
+   lines at the edges, a mauve-brown story panel with a ghosted outline word,
+   and photographs set against offset line frames. Limelight (closest free face to
+   Greta Deco) + Alegreya (the reference's own text face).
+   ===================================================================== */
+html[data-look="d"]{
+  --cream:#2A0A12; --cream-2:#3A1A1E; --cream-3:#4A2A2B; --photo-bg:#ECE5DA;
+  --mauve:#543B38; --rose:#966A5F;
+  --ox:#D6B26E; --ox-2:#E2C383; --ox-deep:#C29C58;
+  --ink:#EEDFC6; --ink-2:rgba(238,223,198,.8); --ink-3:rgba(238,223,198,.56); --line:rgba(214,178,110,.26);
+  --on-ox:#2A0A12; --on-ox-2:rgba(42,10,18,.8); --on-ox-3:rgba(42,10,18,.6); --on-ox-line:rgba(42,10,18,.25);
+  --gold:#D6B26E; --gold-soft:rgba(214,178,110,.5);
+  --foil:linear-gradient(172deg,#8A6A2E 0%,#F4DA93 26%,#B8893E 45%,#F7E3A6 60%,#9C7434 80%,#E8C67A 100%);
+  --display:'Limelight','Federo',serif; --serif:'Alegreya',Georgia,serif; --sans:'Alegreya Sans','Helvetica Neue',sans-serif;
+  --title-track:.05em;
+  color-scheme:dark;
+}
+html[data-look="d"] .announce,html[data-look="d"] .footer,html[data-look="d"] .sec--ox{
+  background:#1A0509;--on-ox:#EEDFC6;--on-ox-2:rgba(238,223,198,.8);--on-ox-3:rgba(238,223,198,.56);--on-ox-line:rgba(214,178,110,.26)}
+html[data-look="d"] .announce{color:var(--gold)}
+html[data-look="d"] .kicker,html[data-look="d"] .nav__side a,html[data-look="d"] .btn,html[data-look="d"] .link{letter-spacing:.2em}
+/* gold foil on the display type */
+html[data-look="d"] .mhero__title,html[data-look="d"] .row-head h2,html[data-look="d"] .d-xl,html[data-look="d"] .d-l,html[data-look="d"] .d-m,
+html[data-look="d"] .footer__mark,html[data-look="d"] .service h3,html[data-look="d"] .wordmark b{
+  background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-look="d"] .d-l em,html[data-look="d"] .d-xl em{-webkit-text-fill-color:transparent}
+html[data-look="d"] .row-head h2::after{-webkit-text-fill-color:initial}
+
+/* hero switch: only d uses the museum hero */
+.mhero{display:none}
+html[data-look="d"] .mhero{display:block}
+html[data-look="d"] .deco-hero{display:none}
+
+.mhero{position:relative;overflow:hidden;padding:clamp(36px,5vw,64px) var(--pad) clamp(56px,6vw,88px);text-align:center}
+.mhero__line{position:absolute;top:8%;bottom:8%;width:9px;border-inline:1px solid var(--gold-soft)}
+.mhero__line::before{content:"";position:absolute;left:50%;top:-14px;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);background:var(--gold)}
+.mhero__line--l{left:clamp(10px,3.4vw,52px)}.mhero__line--r{right:clamp(10px,3.4vw,52px)}
+.mhero__stage{position:relative;width:min(100%,880px,calc((100svh - 250px) * 1.3333));aspect-ratio:880/660;margin:0 auto;container-type:inline-size}
+/* the frame: double gold rule with stepped corners, wider than the halo so the collar crosses its top and bottom edges */
+.mhero__frame{position:absolute;left:3%;right:3%;top:31%;height:38%;border:1px solid var(--gold);z-index:1}
+.mhero__frame::before{content:"";position:absolute;inset:7px;border:1px solid var(--gold-soft)}
+.mhero__corners{position:absolute;inset:-9px;background:var(--gold);
+  -webkit-mask:url(../brand/orn/corner-tl.svg) top left/34px 34px no-repeat,url(../brand/orn/corner-tr.svg) top right/34px 34px no-repeat,
+    url(../brand/orn/corner-bl.svg) bottom left/34px 34px no-repeat,url(../brand/orn/corner-br.svg) bottom right/34px 34px no-repeat;
+  mask:url(../brand/orn/corner-tl.svg) top left/34px 34px no-repeat,url(../brand/orn/corner-tr.svg) top right/34px 34px no-repeat,
+    url(../brand/orn/corner-bl.svg) bottom left/34px 34px no-repeat,url(../brand/orn/corner-br.svg) bottom right/34px 34px no-repeat}
+/* the halo: her collars, revolving */
+.mhero__halo{position:absolute;left:50%;top:1%;width:72%;aspect-ratio:1;transform:translateX(-50%);z-index:2}
+.mhero__ring{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:rotate(-4deg) scale(.97);
+  transition:opacity 1.6s var(--ease),transform 5.2s var(--ease);filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+.mhero__ring.is-on{opacity:1;transform:rotate(0) scale(1)}
+.mhero__side{position:absolute;top:30%;width:19%;z-index:2;transition:transform .8s var(--ease)}
+.mhero__side img{width:100%;filter:drop-shadow(0 14px 20px rgba(0,0,0,.45))}
+.mhero__side--l{left:-3%}.mhero__side--r{right:-3%}
+.mhero__side:hover{transform:translateY(-6px)}
+.mhero__star{position:absolute;width:3.2%;z-index:3;background:var(--foil)}
+.mhero__star--1{left:16%;top:14%}.mhero__star--2{right:16%;top:14%;width:2.4%}
+.mhero__star--3{left:22%;bottom:10%;width:2.2%}.mhero__star--4{right:22%;bottom:10%;width:3%}
+.mhero__text{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:52%}
+.mhero__title{font-family:var(--display);font-weight:400;font-size:7.4cqw;line-height:1.02;letter-spacing:.04em;text-transform:uppercase;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.mhero__by{margin:1.4cqw 0 0;font-family:var(--sans);font-size:max(10px,1.35cqw);letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+.mhero__cta{display:grid;justify-items:center;gap:18px;margin-top:clamp(8px,2vw,24px)}
+.mhero__name{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--ink);min-height:1.6em}
+.mhero__line2{margin:0;font-family:var(--serif);font-style:italic;color:var(--ink-3)}
+@media(max-width:640px){
+  .mhero__line{display:none}
+  .mhero__frame::before{inset:4px}
+  .mhero__corners{inset:-6px;-webkit-mask-size:18px 18px;mask-size:18px 18px}
+  .mhero__title{font-size:8.2cqw}
+}
+
+/* story panel (feature): mauve-brown with a ghosted outline word, like the events strip */
+html[data-look="d"] .feature__text{position:relative;overflow:hidden;background:var(--mauve)}
+html[data-look="d"] .feature__text>*{position:relative}
+html[data-look="d"] .feature__text::before{content:"ATELIER";position:absolute;left:50%;bottom:-.18em;transform:translateX(-50%);
+  font-family:var(--display);font-size:clamp(4rem,11vw,10rem);letter-spacing:.04em;line-height:1;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:1px rgba(214,178,110,.28);pointer-events:none}
+html[data-look="d"] .sec--cream2{background:var(--cream-2)}
+
+/* photographs against offset line frames, staggered — the collection layout of the reference */
+html[data-look="d"] .product,html[data-look="d"] .cat{position:relative}
+html[data-look="d"] .product::before,html[data-look="d"] .cat::before{content:"";position:absolute;left:14px;top:14px;width:100%;aspect-ratio:1;
+  border:1px solid var(--gold-soft);z-index:0;transition:transform .6s var(--ease)}
+html[data-look="d"] .product:hover::before,html[data-look="d"] .cat:hover::before{transform:translate(-6px,-6px)}
+html[data-look="d"] .product .frame,html[data-look="d"] .cat .frame{z-index:1}
+html[data-look="d"] .product .frame::after,html[data-look="d"] .cat .frame::after{border-color:rgba(255,255,255,.5)}
+html[data-look="d"] .product .frame::before,html[data-look="d"] .cat .frame::before{display:none}
+html[data-look="d"] .product__info{padding-top:26px}
+@media(min-width:900px){html[data-look="d"] .grid>:nth-child(even){margin-top:56px}}
+html[data-look="d"] .product__tag{background:var(--cream);color:var(--gold)}

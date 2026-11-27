@@ -83,6 +83,7 @@ const PIECES = [
 /* Media slots. Empty = an elegant placeholder frame shows instead. */
 const MEDIA = {
   reel: [PIX("p79"), PIX("p81"), PIX("p83"), PIX("p85"), PIX("p82"), PIX("p84")],  // revolving hero, in order
+  halo: [ { src:"assets/media/cut/c78.webp", id:"emerald-coral" }, { src:"assets/media/cut/c80.webp", id:"aqua-drop" } ],  // look d hero: collars as a revolving halo
   portrait: null,   // Navneet — a real photograph, never generated
   hands: null,      // her hands at the bead table — real photograph
   svc1:PIX("p80"), svc2:PIX("p84"), svc3:PIX("p82"), svc4:PIX("p85")
