@@ -153,47 +153,47 @@ function heroReel(){
   go(0); tick();
 }
 
-/* scroll hero: the page pins while you scroll through one styled scene per piece.
-   Scenes are her real pieces placed on styled surfaces (velvet, linen, satin); see tools/composite_scene.py */
-function scrolly(){
-  const root = qs("[data-scrolly]");
-  if (!root || !MEDIA.scenes) return;
-  const S = MEDIA.scenes, n = S.length;
+/* vanity hero: her real photographs, untouched, shown inside the gilded oval frame on a vanity table.
+   The page holds while you scroll and the photograph in the frame changes. */
+function vanity(){
+  const root = qs("[data-vanity]");
+  if (!root || !MEDIA.frames) return;
+  const F = MEDIA.frames, n = F.length;
   root.style.setProperty("--n", n);
-  const navh = () => root.style.setProperty("--navh", (qs(".nav") ? qs(".nav").offsetHeight : 0) + "px");
-  navh(); addEventListener("resize", navh);
-  const box = qs("[data-scenes]", root);
-  box.innerHTML = S.map((s, i) => `<picture class="scene${i ? "" : " is-on"}"><source media="(max-width:700px)" srcset="${s.m}"><img src="${s.d}" alt="${byId(s.id) ? byId(s.id).name : ""}"${i > 1 ? ' loading="lazy"' : ""}></picture>`).join("");
+  const oval = qs("[data-oval]", root), bg = qs(".vanity__bg", root), stage = qs("[data-stage]", root);
+  oval.innerHTML = F.map((f, i) => `<img class="${i ? "" : "is-on"}${f.fit ? " fit-" + f.fit : ""}" src="${f.src}" alt="${byId(f.id) ? byId(f.id).name : ""}"${i > 1 ? ' loading="lazy"' : ""}>`).join("") + `<i class="vanity__glass"></i>`;
   const prog = qs("[data-prog]", root);
-  prog.innerHTML = S.map((_, i) => `<i${i ? "" : ' class="is-on"'}></i>`).join("");
-  const scenes = qsa(".scene", box), ticks = qsa("i", prog), intro = qs("[data-intro]", root), cap = qs("[data-cap]", root), hint = qs("[data-hint]", root);
+  prog.innerHTML = F.map((_, i) => `<i${i ? "" : ' class="is-on"'}></i>`).join("");
+  const imgs = qsa("img", oval), ticks = qsa("i", prog);
+  // place the oval exactly over the frame's opening, whatever the crop
+  const place = () => {
+    const nav = qs(".nav"); root.style.setProperty("--navh", (nav ? nav.offsetHeight : 0) + "px");
+    const o = innerWidth <= 700 ? MEDIA.oval.m : MEDIA.oval.d;
+    const W = stage.clientWidth, H = stage.clientHeight, s = Math.max(W / o.w, H / o.h);
+    const ox = (W - o.w * s) / 2, oy = (H - o.h * s) / 2;
+    Object.assign(oval.style, { left: ox + (o.cx - o.rx) * o.w * s + "px", top: oy + (o.cy - o.ry) * o.h * s + "px",
+      width: 2 * o.rx * o.w * s + "px", height: 2 * o.ry * o.h * s + "px" });
+  };
+  place(); addEventListener("resize", place); bg.addEventListener("load", place);
   let cur = -1;
   const show = i => {
     if (i === cur) return; cur = i;
-    scenes.forEach((el, k) => el.classList.toggle("is-on", k === i));
+    imgs.forEach((el, k) => el.classList.toggle("is-on", k === i));
     ticks.forEach((el, k) => el.classList.toggle("is-on", k === i));
-    const p = byId(S[i].id);
-    qs("[data-cap-num]", root).textContent = `${pad2(i + 1)} — ${p ? p.category : ""}`;
+    const p = byId(F[i].id);
     qs("[data-cap-name]", root).textContent = p ? p.name : "";
-    qs("[data-cap-link]", root).href = p ? `piece.html?id=${p.id}` : "collection.html";
-    qs("[data-cap-line]", root).textContent = p ? p.blurb : "";
-    cap.classList.toggle("is-on", i > 0);
-    intro.classList.toggle("is-off", i > 0);
-  };
-  scenes.forEach(el => el.addEventListener("click", () => { const p = byId(S[cur].id); if (p) location.href = `piece.html?id=${p.id}`; }));
-  scenes.forEach(el => el.style.cursor = "pointer");
-  const tick = () => {
-    const r = root.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight);
-    const p = clamp01(-r.top / span);
-    show(Math.min(n - 1, Math.floor(p * n * .999)));
-    const local = (p * n) % 1;
-    const img = qs("img", scenes[cur]);
-    if (img && !still()) img.style.transform = `scale(${1.06 - .06 * local})`;
-    hint.style.opacity = p > .02 ? 0 : 1;
+    qs("[data-cap-num]", root).textContent = `${pad2(i + 1)} / ${pad2(n)} · ${p ? p.category : ""}`;
+    const href = p ? `piece.html?id=${p.id}` : "collection.html";
+    qs("[data-cap-link]", root).href = href; oval.href = href;
   };
   show(0);
-  scenesPush(tick);
+  scenesPush(() => {
+    const r = root.getBoundingClientRect(), p = clamp01(-r.top / Math.max(1, r.height - innerHeight));
+    show(Math.min(n - 1, Math.floor(p * n * .999)));
+    if (!still()) stage.style.transform = `scale(${1 + .035 * p})`;
+  });
 }
+
 /* categories: one tile per category, first photo of a piece in it (empty frame until photos land) */
 function renderCategories(){
   const el = qs("[data-cats]");
@@ -370,6 +370,6 @@ function renderLists(){
 document.addEventListener("DOMContentLoaded", () => {
   chrome();
   renderStory(); renderLists(); renderCategories(); renderCollection(); renderPiece(); renderBag();
-  scrolly(); newsletter();
+  vanity(); newsletter();
   loop(); reveals();
 });

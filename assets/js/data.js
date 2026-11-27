@@ -83,12 +83,12 @@ const PIECES = [
 /* Media slots. Empty = an elegant placeholder frame shows instead. */
 const MEDIA = {
   reel: [PIX("p79"), PIX("p81"), PIX("p83"), PIX("p85"), PIX("p82"), PIX("p84")],  // revolving hero, in order
-  scenes: [  // scroll hero: her real pieces placed on styled surfaces (tools/composite_scene.py), in this order
-    { d:"assets/media/scenes/sc1.jpg", m:"assets/media/scenes/sc1-m.jpg", id:"emerald-coral" },
-    { d:"assets/media/scenes/sc2.jpg", m:"assets/media/scenes/sc2-m.jpg", id:"aqua-drop-earrings" },
-    { d:"assets/media/scenes/sc3.jpg", m:"assets/media/scenes/sc3-m.jpg", id:"topaz-rose" },
-    { d:"assets/media/scenes/sc4.jpg", m:"assets/media/scenes/sc4-m.jpg", id:"aqua-drop" },
-    { d:"assets/media/scenes/sc5.jpg", m:"assets/media/scenes/sc5-m.jpg", id:"amethyst-rose" } ],
+  frames: [  // hero: her real photographs, untouched, inside the gilded oval (scroll changes them)
+    { src:PIX("p79"), id:"aqua-drop" }, { src:PIX("p82"), id:"aqua-drop-earrings" }, { src:PIX("p84"), id:"topaz-rose" },
+    { src:PIX("p85"), id:"amethyst-rose" }, { src:PIX("p78"), id:"emerald-coral", fit:"contain" } ],
+  oval: {  // the frame's opening in the vanity photographs (normalised; measured from the images)
+    d: { w:2400, h:1620, cx:0.4988, cy:0.5907, rx:0.1087, ry:0.2130 },
+    m: { w:1200, h:1778, cx:.4825, cy:.5760, rx:.1900, ry:.1774 } },
   portrait: null,   // Navneet — a real photograph, never generated
   hands: null,      // her hands at the bead table — real photograph
   svc1:PIX("p80"), svc2:PIX("p84"), svc3:PIX("p82"), svc4:PIX("p85")
