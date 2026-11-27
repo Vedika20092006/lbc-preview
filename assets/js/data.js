@@ -38,121 +38,54 @@ const STORY = {
   oneOfOne: "Each piece is slow. Nothing here is mass produced, and nothing is made twice."
 };
 
-/* Navneet's pieces. Finished-product photos still to come — images:[] shows empty frames.
+/* Navneet's pieces — her real photographs (Nov 2026 shoot). Placeholders removed.
    NAMES are working names by colourway — Navneet renames. PRICES are null until she sets them
-   (a null price shows "Price on request" and the piece can't go in the bag yet).
-   tone: the jewel colour the scroll scenes fade to for this piece.
-   feature: order in the home-page colour scroll (omit = not featured). */
-const IMG = (set, role) => `assets/img/pieces/${set}/${role}`;
+   (a null price shows "On request" and the piece can't go in the bag yet).
+   reel: the order these appear in the revolving hero (omit = not in the hero). */
+const PIX = f => `assets/media/pieces/${f}.jpg`;
 const PIECES = [
-  { id:"emerald-coral", name:"Emerald & Coral", category:"Collar sets", price:null, status:"available", year:"TODO",
-    tone:"#0F3D30", feature:1, isNew:true, includes:["Collar","Chandelier earrings"],
-    images:["assets/media/models/model-emerald-collar.jpg"],
-    blurb:"Emerald octagons set in gold, on a coral-and-pearl net, finished with iridescent drops.",
-    description:"TODO — Navneet's words. A collar of octagonal emerald stones, each framed in gold bugle and seed bead, set into a net of coral crystal and pearl, with faceted iridescent drops along the lower edge. Comes with matching chandelier earrings.",
-    materials:["Crystal pearl","Coral crystal","Emerald octagon stones","Gold seed & bugle bead","Iridescent briolette drops"],
+  { id:"emerald-coral", name:"Emerald & Coral", category:"Collars", price:null, status:"available", year:"2026",
+    isNew:true, includes:["Collar"], images:[PIX("p78")],
+    blurb:"Emerald octagons framed in gold, on a net of coral crystal and pearl, with iridescent drops.",
+    description:"TODO — Navneet's words. Octagonal emerald stones, each framed in gold bugle and seed bead, set into a lattice of coral crystal and pearl. Faceted iridescent drops fall from every link; the collar closes with a gold filigree box clasp.",
+    materials:["Emerald octagon stones","Coral crystal","Crystal pearl","Gold seed & bugle bead","Iridescent briolette drops"],
     dimensions:"TODO" },
 
-  { id:"aqua-drop", name:"Aqua Drop", category:"Collar sets", price:null, status:"available", year:"TODO",
-    tone:"#154A52", feature:2, isNew:true, includes:["Collar","Earrings","Ring"],
-    images:["assets/media/models/model-aqua-choker.jpg"],
-    blurb:"Opal stones in gold lattice, blue pearl, and a fringe of aqua drops.",
-    description:"TODO — Navneet's words. Opal stones framed in gold lattice over blue-grey pearl, with a fringe of faceted aqua drops. The set includes matching earrings and a ring.",
-    materials:["Blue-grey pearl","Opal stones","Aqua faceted drops","Gold seed & bugle bead"],
+  { id:"aqua-drop", name:"Aqua Drop", category:"Collars", price:null, status:"available", year:"2026",
+    isNew:true, reel:1, includes:["Collar"], images:[PIX("p79"), PIX("p80")],
+    blurb:"Opal stones in a gold lattice, blue pearl, and a fringe of aqua drops.",
+    description:"TODO — Navneet's words. Opal stones framed in gold, linked by a figure-of-eight lattice over blue-grey pearl, with a fringe of faceted aqua drops. Closes with a gold filigree box clasp. The earrings are its pair.",
+    materials:["Blue-grey crystal pearl","Opal stones","Aqua faceted drops","Gold seed & bugle bead"],
     dimensions:"TODO" },
 
-  { id:"ruby-pearl", name:"Ruby & Pearl", category:"Collar sets", price:null, status:"available", year:"TODO",
-    tone:"#5E0F1E", feature:3, isNew:true, includes:["Collar","Ring"],
-    images:["assets/media/models/model-earrings.jpg"],
-    blurb:"Ruby crystal in a gold figure-of-eight lattice, on a bed of pearl.",
-    description:"TODO — Navneet's words. Ruby-red stones wrapped in a continuous gold lattice, over rows of pearl. The matching ring repeats the centre motif.",
-    materials:["Ruby crystal","Crystal pearl","Gold seed bead"],
+  { id:"aqua-drop-earrings", name:"Aqua Drop Earrings", category:"Earrings", price:null, status:"available", year:"2026",
+    isNew:true, reel:2, includes:["Pair of earrings"], images:[PIX("p81"), PIX("p82")],
+    blurb:"Two opal stones set in gold and ringed with pearl, ending in an aqua drop.",
+    description:"TODO — Navneet's words. Two opal stones, each framed in gold bugle and seed bead and ringed with blue-grey pearl, hung one above the other and finished with a faceted aqua drop. Gold lever-back hooks. The pair to the Aqua Drop collar.",
+    materials:["Opal stones","Blue-grey crystal pearl","Aqua faceted drop","Gold seed & bugle bead","Gold lever-back hooks"],
     dimensions:"TODO" },
 
-  { id:"antique-emerald", name:"Antique Emerald", category:"Collar sets", price:null, status:"available", year:"TODO",
-    tone:"#1C3A26", feature:4, isNew:true, includes:["Collar","Earrings"],
-    images:["assets/media/models/model-emerald-set.jpg"],
-    blurb:"Emerald and antique gold, with green drops falling from every link.",
-    description:"TODO — Navneet's words. Emerald crystal in antique-gold settings, bronze-gold pearl, and faceted green drops. Matching long earrings.",
-    materials:["Bronze-gold pearl","Emerald crystal","Green faceted drops","Antique-gold seed bead"],
+  { id:"topaz-rose", name:"Topaz & Rose Pearl", category:"Bracelets", price:null, status:"available", year:"2026",
+    isNew:true, reel:3, includes:["Bracelet"], images:[PIX("p83"), PIX("p84")],
+    blurb:"Smoked topaz in bronze settings, rose pearl and amber bicones, linked like a deco chain.",
+    description:"TODO — Navneet's words. Smoked-topaz stones set on the diagonal in bronze bugle and seed bead, each cradled by rose pearls and amber crystal bicones, joined link to link and closed with a gold filigree clasp.",
+    materials:["Smoked topaz crystal","Rose crystal pearl","Amber crystal bicones","Bronze seed & bugle bead","Gold filigree clasp"],
     dimensions:"TODO" },
 
-  { id:"rose-gold-lattice", name:"Rose Gold Lattice", category:"Collar sets", price:null, status:"available", year:"TODO",
-    tone:"#5A2C28", feature:5, includes:["Collar","Earrings","Bracelet"],
-    images:["assets/media/models/model-lattice-bw.jpg"],
-    blurb:"Rose-gold crystal and pearl, worked as a diamond lattice.",
-    description:"TODO — Navneet's words. Rose-gold crystal bicones and pearl in a diamond lattice, closed with a pavé magnetic clasp. Comes with pearl-drop earrings and a matching bracelet.",
-    materials:["Rose-gold crystal","Crystal pearl","Rose-gold seed bead","Pavé magnetic clasp"],
-    dimensions:"TODO" },
-
-  { id:"garnet-v", name:"Garnet V", category:"V-collars", price:null, status:"available", year:"TODO",
-    tone:"#4A0E20", feature:6, includes:["V-collar"],
-    images:["assets/media/models/model-garnet-v.jpg"],
-    blurb:"Four rows of garnet crystal edged in gold, meeting in a point.",
-    description:"TODO — Navneet's words. A V-collar of deep garnet crystal in four rows, each edged with gold seed bead, meeting in a sharp point at the centre.",
-    materials:["Garnet crystal","Gold seed bead"],
-    dimensions:"TODO" },
-
-  { id:"cobalt-v", name:"Cobalt V", category:"V-collars", price:null, status:"available", year:"TODO",
-    tone:"#16203C", feature:7, includes:["V-collar"],
-    images:["assets/media/models/model-collar-bw.jpg"],
-    blurb:"The V-collar again, in cobalt blue and antique gold.",
-    description:"TODO — Navneet's words. Cobalt crystal in four rows edged with antique-gold seed bead, falling to a point.",
-    materials:["Cobalt crystal","Antique-gold seed bead"],
-    dimensions:"TODO" },
-
-  { id:"smoked-topaz", name:"Smoked Topaz", category:"Collars", price:null, status:"available", year:"TODO",
-    tone:"#3A2812", feature:8, includes:["Collar"],
-    images:["assets/media/models/still-necklace.jpg"],
-    blurb:"Bronze and topaz, with twisted drops that catch the light.",
-    description:"TODO — Navneet's words. Topaz stones in bronze lattice over bronze pearl, with a fringe of twisted smoky drops.",
-    materials:["Bronze pearl","Topaz crystal","Twisted smoky drops","Bronze seed bead"],
-    dimensions:"TODO" },
-
-  { id:"emerald-dori", name:"Emerald Dori Choker", category:"Chokers", price:null, status:"available", year:"TODO",
-    tone:"#0F4237", includes:["Choker","Pearl-drop earrings"],
-    images:["assets/media/models/model-dori-choker.jpg"],
-    blurb:"Emerald and cream pearl, tied with a gold dori and a pearl tassel.",
-    description:"TODO — Navneet's words. A choker of emerald stones and cream pearl that ties at the back with a traditional gold dori, finished with a tassel of pearl drops. With matching earrings hung with large pearls.",
-    materials:["Emerald crystal","Cream pearl","Gold dori","Pearl tassel"],
-    dimensions:"TODO" },
-
-  { id:"pearl-lime-fringe", name:"Pearl & Lime Fringe", category:"Fringe", price:null, status:"available", year:"TODO",
-    tone:"#34502C", includes:["Fringe necklace","Earrings"],
-    images:[],
-    blurb:"Strands of pearl falling into a fringe, tipped with lime crystal.",
-    description:"TODO — Navneet's words. Rows of pearl that break into a long fringe, each strand tipped with lime crystal. With matching fringe earrings.",
-    materials:["Crystal pearl","Lime crystal bicone"],
-    dimensions:"TODO" },
-
-  { id:"confetti-rope", name:"Confetti Rope", category:"Ropes", price:null, status:"available", year:"TODO",
-    tone:"#3A2438", includes:["Rope necklace","Earrings"],
-    images:[],
-    blurb:"A rope of ruby, aqua, champagne and clear crystal in turn.",
-    description:"TODO — Navneet's words. A rope of faceted crystal that moves through ruby, aqua, champagne and clear. With long matching earrings.",
-    materials:["Faceted crystal","Seed bead"],
-    dimensions:"TODO" },
-
-  { id:"the-coin", name:"The Coin", category:"Pendants", price:null, status:"available", year:"TODO",
-    tone:"#1D3B34", includes:["Pendant necklace"],
-    images:[],
-    blurb:"An antique-style coin in a gold frame, on a rope of clear and emerald crystal.",
-    description:"TODO — Navneet's words. A coin pendant in a gold, stone-set frame, hung from a rope of clear crystal stitched with emerald.",
-    materials:["Clear crystal","Emerald crystal","Coin pendant"],
+  { id:"amethyst-rose", name:"Amethyst & Rose Pearl", category:"Earrings", price:null, status:"available", year:"2026",
+    reel:4, includes:["Pair of earrings"], images:[PIX("p85")],
+    blurb:"A long gold lattice falling to a ring of amethyst crystal and a single rose pearl.",
+    description:"TODO — Navneet's words. A woven gold stem falls from pavé-set hooks to an open medallion of amethyst opal bicones and clear crystal, set off by one large rose pearl.",
+    materials:["Amethyst opal bicones","Clear AB crystal","Rose crystal pearl","Gold seed bead","Pavé hooks"],
     dimensions:"TODO" }
 ];
 
-/* Media slots. Empty = an elegant placeholder frame shows instead.
-   Fill these when the finished-product shoot and the Higgsfield pass land. */
+/* Media slots. Empty = an elegant placeholder frame shows instead. */
 const MEDIA = {
-  heroStill: "assets/media/models/model-emerald-collar.jpg",   // PLACEHOLDER model — swap for the real campaign shot
-  hero: "assets/media/hero-still.jpg",       // wide still or .mp4 — full-bleed behind the wordmark
-  film: null, filmFrames: { dir:"assets/media/film", dirMobile:"assets/media/film-m", count:121 },       // .mp4 the scroll film plays/scrubs (Higgsfield: slow turn of a piece on a dark ground)
-  filmPoster: "assets/media/film-poster.jpg", // still frame shown before the film loads
+  reel: [PIX("p79"), PIX("p81"), PIX("p83"), PIX("p85"), PIX("p82"), PIX("p84")],  // revolving hero, in order
   portrait: null,   // Navneet — a real photograph, never generated
   hands: null,      // her hands at the bead table — real photograph
-  // PLACEHOLDERS (Higgsfield, generated): replace with the real shoot
-  svc1:"assets/media/models/model-aqua-choker.jpg", svc2:"assets/media/models/still-hands.jpg", svc3:"assets/media/models/still-necklace.jpg", svc4:"assets/media/models/model-lattice-bw.jpg"
+  svc1:PIX("p80"), svc2:PIX("p84"), svc3:PIX("p82"), svc4:PIX("p85")
 };
 
 /* Written, not photographed. Her real suppliers. */

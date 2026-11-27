@@ -85,6 +85,7 @@ function chrome(){
   foot.className = "footer";
   foot.innerHTML = `
     <div class="wrap">
+      <span class="orn orn--fan footer__fan" aria-hidden="true"></span>
       <img class="footer__logo" src="assets/brand/mark-gold.svg" alt="">
       <div class="footer__cols">
         <div><h4>The Maison</h4>${ALL.slice(0, 5).map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</div>
@@ -127,42 +128,46 @@ function loop(){
   run();
 }
 
-/* hero film: the Higgsfield crystal film, drawn frame by frame on a canvas.
-   It plays a short way on load, then scroll moves it on — no pinning, the page scrolls normally. */
-function heroFilm(){
-  const box = qs("[data-hero-film]");
+/* hero reel: her pieces revolve — slow crossfade with a gentle drift, caption names the piece */
+function heroReel(){
+  const box = qs("[data-hero-reel]");
   if (!box) return;
-  if (!MEDIA.filmFrames || MEDIA.heroStill){ box.innerHTML = media(MEDIA.heroStill || MEDIA.hero); return; }
-  const { count } = MEDIA.filmFrames;
-  const dir = innerWidth < 900 && MEDIA.filmFrames.dirMobile ? MEDIA.filmFrames.dirMobile : MEDIA.filmFrames.dir;
-  box.innerHTML = `<canvas></canvas>`;
-  const cv = qs("canvas", box), cx = cv.getContext("2d"), frames = new Array(count);
-  let shown = -1, want = 0;
-  const paint = i => {
-    const im = frames[i]; if (!im || !im.complete || !im.naturalWidth) return false;
-    const bw = cv.clientWidth, bh = cv.clientHeight, s = Math.max(bw / im.naturalWidth, bh / im.naturalHeight);
-    const sw = bw / s, sh = bh / s;
-    cv.width = Math.round(bw * devicePixelRatio); cv.height = Math.round(bh * devicePixelRatio);
-    cx.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, 0, 0, cv.width, cv.height);
-    shown = i; return true;
+  const slides = (MEDIA.reel || []).map(src => ({ src, p: PIECES.find(x => x.images.includes(src)) }));
+  if (!slides.length){ box.innerHTML = EMPTY; return; }
+  box.innerHTML = slides.map((s, i) => `<a class="reel__slide${i ? "" : " is-on"}" href="${s.p ? `piece.html?id=${s.p.id}` : "collection.html"}">
+    <img src="${s.src}" alt="${s.p ? s.p.name : ""}"${i ? ' loading="lazy"' : ""}></a>`).join("");
+  const name = qs("[data-reel-name]"), count = qs("[data-reel-count]"), dots = qs("[data-reel-dots]");
+  if (dots) dots.innerHTML = slides.map((_, i) => `<button aria-label="Piece ${i + 1}"${i ? "" : ' aria-current="true"'}></button>`).join("");
+  let at = 0, t;
+  const go = i => {
+    at = (i + slides.length) % slides.length;
+    qsa(".reel__slide", box).forEach((el, k) => el.classList.toggle("is-on", k === at));
+    dots && qsa("button", dots).forEach((d, k) => d.toggleAttribute("aria-current", k === at));
+    const p = slides[at].p;
+    if (name) name.textContent = p ? p.name : "";
+    if (count) count.textContent = `${pad2(at + 1)} / ${pad2(slides.length)}`;
   };
-  const load = i => { if (frames[i]) return; const im = new Image(); im.src = `${dir}/${pad3(i)}.jpg`; frames[i] = im;
-    im.onload = () => { if (i === want || shown < 0) paint(i); }; };
-  const show = i => { want = i; if (i !== shown && !paint(i)) for (let d = 1; d < 8; d++) if (paint(i - d) || paint(i + d)) break; };
-  for (let i = 0; i < count; i += 6) load(i);
-  setTimeout(() => { for (let i = 0; i < count; i++) load(i); }, 250);
-  // intro: ease through the first third on load
-  const introEnd = Math.round(count * .32);
-  let intro = still() ? introEnd : 0;
-  if (!still()){ const t0 = performance.now(); const step = now => {
-    intro = Math.round(ease(clamp01((now - t0) / 3200)) * introEnd); show(Math.max(intro, scrollFrame()));
-    if (intro < introEnd) requestAnimationFrame(step); }; requestAnimationFrame(step); }
-  const scrollFrame = () => {
-    const r = box.getBoundingClientRect();
-    return Math.round(introEnd + clamp01(-r.top / Math.max(1, r.height)) * (count - 1 - introEnd));
-  };
-  show(introEnd);
-  scenes.push(() => show(Math.max(intro, scrollFrame())));
+  const tick = () => { clearInterval(t); t = setInterval(() => { if (!document.hidden) go(at + 1); }, 4800); };
+  dots && dots.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; go([...dots.children].indexOf(b)); tick(); });
+  go(0); tick();
+}
+
+/* design options: three looks on one site, chosen with ?look=a|b|c or the switcher (remembered) */
+const LOOKS = [["a", "Erté Salon"], ["b", "Gilded Bordeaux"], ["c", "1940s Parlour"]];
+function lookSwitcher(){
+  const cur = document.documentElement.dataset.look || "a";
+  const el = document.createElement("div");
+  el.className = "looks";
+  el.innerHTML = `<span>Design option</span>${LOOKS.map(([k, n]) => `<button data-look-btn="${k}"${k === cur ? ' aria-pressed="true"' : ""}><b>${k.toUpperCase()}</b><i>${n}</i></button>`).join("")}`;
+  el.addEventListener("click", e => {
+    const b = e.target.closest("[data-look-btn]"); if (!b) return;
+    const k = b.dataset.lookBtn;
+    document.documentElement.dataset.look = k;
+    try { localStorage.setItem("lbc_look", k); } catch {}
+    const u = new URL(location.href); u.searchParams.set("look", k); history.replaceState(null, "", u);
+    qsa("[data-look-btn]", el).forEach(x => x.setAttribute("aria-pressed", x === b));
+  });
+  document.body.prepend(el);
 }
 
 /* categories: one tile per category, first photo of a piece in it (empty frame until photos land) */
@@ -341,6 +346,6 @@ function renderLists(){
 document.addEventListener("DOMContentLoaded", () => {
   chrome();
   renderStory(); renderLists(); renderCategories(); renderCollection(); renderPiece(); renderBag();
-  heroFilm(); newsletter();
+  heroReel(); newsletter(); lookSwitcher();
   loop(); reveals();
 });

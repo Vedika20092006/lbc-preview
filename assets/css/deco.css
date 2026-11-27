@@ -1,0 +1,198 @@
+/* Luxe Bead Couture — 1940s / Art Deco / Erté layer, loaded over lbc.css.
+   Three design options on one site, chosen by html[data-look]:
+     a  Erté Salon       — ivory and beige ground, burgundy, antique gold. Poiret One. Arched frame.
+     b  Gilded Bordeaux  — very dark burgundy ground, champagne gold. Marcellus. Gold-cornered frame.
+     c  1940s Parlour    — champagne ground, burgundy sunburst panel. Italiana. Stepped (ziggurat) frame.
+   Rules: symmetry; ornament stays at the edges in gold hairline; the jewellery photograph is always the
+   brightest, largest thing on screen. No navy. */
+
+/* ---------------- looks: tokens ---------------- */
+:root,html[data-look="a"]{
+  --cream:#F2EADF; --cream-2:#EAE0D1; --cream-3:#E6DCCD; --photo-bg:#ECE5DA;
+  --ox:#3E0A16; --ox-2:#4D0F1E; --ox-deep:#2A0610;
+  --ink:#2B1A18; --ink-2:rgba(43,26,24,.76); --ink-3:rgba(43,26,24,.54); --line:rgba(122,90,52,.26);
+  --on-ox:#F1E6D3; --on-ox-2:rgba(241,230,211,.78); --on-ox-3:rgba(241,230,211,.54); --on-ox-line:rgba(201,166,107,.3);
+  --gold:#A8844C; --gold-soft:rgba(168,132,76,.5);
+  --display:'Poiret One','Josefin Sans',sans-serif;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Josefin Sans','Helvetica Neue',sans-serif;
+  --title-track:.1em;
+}
+html[data-look="b"]{
+  --cream:#26070F; --cream-2:#2F0A14; --cream-3:#3A0E19; --photo-bg:#ECE5DA;
+  --ox:#C9A66B; --ox-2:#D4B47D; --ox-deep:#B8955A;
+  --ink:#F1E4CD; --ink-2:rgba(241,228,205,.78); --ink-3:rgba(241,228,205,.54); --line:rgba(201,166,107,.28);
+  --on-ox:#26070F; --on-ox-2:rgba(38,7,15,.8); --on-ox-3:rgba(38,7,15,.6); --on-ox-line:rgba(38,7,15,.25);
+  --gold:#C9A66B; --gold-soft:rgba(201,166,107,.55);
+  --display:'Marcellus','Cormorant Garamond',serif;
+  --title-track:.08em;
+  color-scheme:dark;
+}
+html[data-look="c"]{
+  --cream:#E9DECE; --cream-2:#E1D4C1; --cream-3:#E4D9CA; --photo-bg:#ECE5DA;
+  --ox:#4A0E1D; --ox-2:#5A1426; --ox-deep:#330812;
+  --ink:#1E1412; --ink-2:rgba(30,20,18,.76); --ink-3:rgba(30,20,18,.54); --line:rgba(30,20,18,.18);
+  --gold:#9E7B45; --gold-soft:rgba(158,123,69,.5);
+  --display:'Italiana','Cormorant Garamond',serif;
+  --title-track:.06em;
+}
+
+/* dark bands in look b are deeper than the ground, not gold */
+html[data-look="b"] .announce,html[data-look="b"] .footer,html[data-look="b"] .sec--ox{
+  background:#170309;--on-ox:#F1E4CD;--on-ox-2:rgba(241,228,205,.78);--on-ox-3:rgba(241,228,205,.54);--on-ox-line:rgba(201,166,107,.28)}
+html[data-look="b"] .announce{color:var(--gold)}
+
+/* ---------------- ornaments (gold, drawn as masks) ---------------- */
+.orn{display:block;background:var(--gold);-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.orn--fan{-webkit-mask-image:url(../brand/orn/fan.svg);mask-image:url(../brand/orn/fan.svg);aspect-ratio:200/104}
+.orn--rule{-webkit-mask-image:url(../brand/orn/rule.svg);mask-image:url(../brand/orn/rule.svg);aspect-ratio:400/32}
+.orn--star{-webkit-mask-image:url(../brand/orn/star.svg);mask-image:url(../brand/orn/star.svg);aspect-ratio:1}
+.orn--column{-webkit-mask:url(../brand/orn/column.svg) top center/20px auto no-repeat;mask:url(../brand/orn/column.svg) top center/20px auto no-repeat}
+
+/* ---------------- type ---------------- */
+body{font-family:var(--serif);font-size:17px;line-height:1.65}
+.d-xl,.d-l,.d-m{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:var(--title-track);line-height:1.08}
+.d-xl{font-size:clamp(2.4rem,4.8vw,4.2rem)}
+.d-xl em,.d-l em,.d-m em{display:inline;font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
+.lede,.credits,.quote{font-family:var(--serif);font-style:italic}
+.lede{font-size:clamp(1.25rem,1.6vw,1.5rem)}
+.lead{font-size:clamp(17px,1.35vw,20px);line-height:1.6}
+.lead strong,.body strong{font-weight:600}
+.small{font-family:var(--sans);font-size:12px}
+.kicker,.link,.btn,.nav__side a,.nav__drawer a,.announce,.product__tag,.tabs button,.spec th,.field label,
+.footer h4,.footer__base,.figures span,.index__origin,.list__where,.wordmark small,.toast,.news button,.reel__cap,.bag-line__meta{
+  font-family:var(--sans);font-weight:400}
+.kicker{color:var(--gold);letter-spacing:.24em}
+.kicker::before,.kicker::after{content:"";display:inline-block;width:20px;height:1px;background:currentColor;vertical-align:middle}
+.kicker::before{margin-right:12px}.kicker::after{margin-left:12px}
+.wordmark b{font-family:var(--display);font-weight:400;letter-spacing:.14em;text-transform:uppercase}
+.service h3,.index__name{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.06em}
+.figures b,.total b,.pdp__price,.list__name,.bag-line__name{font-family:var(--display);font-weight:400;letter-spacing:.04em}
+
+/* ---------------- symmetry: centred heads with the rule ornament ---------------- */
+.row-head{flex-direction:column;align-items:center;text-align:center;gap:18px;margin-bottom:44px}
+.row-head h2{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,2.8vw,2.5rem);letter-spacing:var(--title-track);text-transform:uppercase}
+.row-head h2::after{content:"";display:block;width:220px;max-width:70vw;aspect-ratio:400/32;margin:16px auto 0;background:var(--gold);
+  -webkit-mask:url(../brand/orn/rule.svg) center/contain no-repeat;mask:url(../brand/orn/rule.svg) center/contain no-repeat}
+@media(min-width:900px){.intro{grid-template-columns:1fr}}
+.intro{text-align:center;justify-items:center}
+.intro .lead{margin-inline:auto;font-size:clamp(19px,1.6vw,23px);max-width:52ch}
+.sec:has(.services) .wrap>.kicker,.sec:has(.services) .wrap>.lead{text-align:center;margin-inline:auto}
+.feature__text{text-align:center;justify-items:center}
+.feature__text .lead{margin-inline:auto}
+
+/* ---------------- frames: gold hairline + stepped corners ---------------- */
+.frame{background:var(--photo-bg)}
+.frame::after,.cat .frame::after{inset:12px;border:1px solid var(--gold-soft)}
+.product:hover .frame::after,.cat:hover .frame::after,.service:hover .frame::after{inset:9px;border-color:var(--gold)}
+.frame:has(.frame__empty)::after{border-color:var(--gold-soft)}
+.frame::before,.cat .frame::before{content:"";position:absolute;inset:5px;height:auto;z-index:3;pointer-events:none;background:var(--gold);
+  -webkit-mask:url(../brand/orn/corner-tl.svg) top left/26px 26px no-repeat,url(../brand/orn/corner-tr.svg) top right/26px 26px no-repeat,
+    url(../brand/orn/corner-bl.svg) bottom left/26px 26px no-repeat,url(../brand/orn/corner-br.svg) bottom right/26px 26px no-repeat;
+  mask:url(../brand/orn/corner-tl.svg) top left/26px 26px no-repeat,url(../brand/orn/corner-tr.svg) top right/26px 26px no-repeat,
+    url(../brand/orn/corner-bl.svg) bottom left/26px 26px no-repeat,url(../brand/orn/corner-br.svg) bottom right/26px 26px no-repeat}
+.cat:has(.frame__empty) .frame::before{display:block}
+.bag-line .frame::before{display:none}
+.frame__empty{font-family:var(--sans);color:var(--gold)}
+/* her photographs are square — show them whole */
+.product .frame,.cat .frame,.service .frame,.pdp__gallery .frame{aspect-ratio:1}
+.product__tag{left:50%;top:auto;bottom:20px;transform:translateX(-50%);background:var(--cream);color:var(--ink);white-space:nowrap}
+.product__info{text-align:center;padding-top:16px}
+.product__name{font-family:var(--sans);font-weight:400;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.product__sub{font-family:var(--serif);font-style:italic;font-size:15px;letter-spacing:0}
+.product__meta{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.cat__label{position:static;display:block;margin-top:16px;color:var(--ink)!important;font-family:var(--sans);letter-spacing:.24em}
+@media(min-width:900px){.cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
+@media(max-width:899px){.cats>:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* ---------------- chrome ---------------- */
+.nav{border-bottom:3px double var(--gold-soft)}
+.btn{border-color:var(--gold);letter-spacing:.22em;padding:16px 32px}
+.btn:hover{background:var(--ox);border-color:var(--ox);color:var(--on-ox)}
+.btn--solid{background:var(--ox);border-color:var(--ox);color:var(--on-ox)}
+.footer{text-align:center}
+.footer__fan{width:170px;margin:0 auto 22px}
+.footer__logo{margin:0 auto 34px}
+.footer__mark{font-family:var(--display);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-size:clamp(1.8rem,6.4vw,5.6rem);white-space:normal}
+.footer__base{justify-content:center;gap:28px}
+.toast{bottom:84px}
+
+/* ---------------- hero: revolving pieces ---------------- */
+.deco-hero{position:relative;display:grid;gap:clamp(36px,5vw,72px);align-items:center;max-width:1400px;margin:0 auto;
+  padding:clamp(40px,5vw,72px) var(--pad) clamp(52px,6vw,88px);min-height:min(88svh,880px)}
+@media(min-width:900px){.deco-hero{grid-template-columns:1fr 1fr}}
+.deco-hero__text{position:relative;z-index:2;text-align:center;display:grid;justify-items:center;align-content:center}
+.deco-hero__fan{width:clamp(130px,13vw,184px);margin-bottom:20px}
+.deco-hero__logo{width:clamp(54px,5vw,72px);margin-bottom:22px}
+.deco-hero__title{font-family:var(--display);font-weight:400;font-size:clamp(2.5rem,5vw,4.6rem);line-height:1.04;letter-spacing:var(--title-track);
+  text-transform:uppercase;color:var(--ink);max-width:11ch}
+.deco-hero__rule{width:min(300px,78%);margin:26px auto 22px}
+.deco-hero__line{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,1.6vw,1.45rem);line-height:1.5;color:var(--ink-2);margin:0 0 32px}
+.deco-hero__stage{position:relative;margin:0;justify-self:center;width:min(100%,500px)}
+.deco-hero__col,.deco-hero__star{display:none}
+
+.reel{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--photo-bg)}
+.reel__slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s var(--ease)}
+.reel__slide.is-on{opacity:1;z-index:1}
+.reel__slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 7s linear}
+.reel__slide.is-on img{transform:scale(1)}
+.reel__cap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin-top:22px;font-size:11px;letter-spacing:.2em;color:var(--ink-3)}
+.reel__name{font-family:var(--serif);font-style:italic;font-size:1.2rem;letter-spacing:.01em;color:var(--ink);text-align:center;white-space:nowrap}
+.reel__dots{display:flex;gap:10px;justify-content:flex-end}
+.reel__dots button{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--gold);transition:background .3s}
+.reel__dots button[aria-current]{background:var(--gold)}
+
+/* A — Erté Salon: double-ruled arch */
+html[data-look="a"] .reel{border-radius:999px 999px 0 0;outline:1px solid var(--gold);outline-offset:10px;
+  box-shadow:0 0 0 19px var(--cream),0 0 0 20px var(--gold-soft)}
+html[data-look="a"] .deco-hero__stage{padding-top:22px}
+
+/* B — Gilded Bordeaux: photo left in a gold frame with stepped corners, stars, flanking columns */
+html[data-look="b"] .deco-hero__stage{order:-1}
+html[data-look="b"] .reel{outline:1px solid var(--gold);outline-offset:12px}
+html[data-look="b"] .reel::before{content:"";position:absolute;inset:10px;z-index:3;pointer-events:none;background:var(--gold);
+  -webkit-mask:url(../brand/orn/corner-tl.svg) top left/40px 40px no-repeat,url(../brand/orn/corner-tr.svg) top right/40px 40px no-repeat,
+    url(../brand/orn/corner-bl.svg) bottom left/40px 40px no-repeat,url(../brand/orn/corner-br.svg) bottom right/40px 40px no-repeat;
+  mask:url(../brand/orn/corner-tl.svg) top left/40px 40px no-repeat,url(../brand/orn/corner-tr.svg) top right/40px 40px no-repeat,
+    url(../brand/orn/corner-bl.svg) bottom left/40px 40px no-repeat,url(../brand/orn/corner-br.svg) bottom right/40px 40px no-repeat}
+html[data-look="b"] .deco-hero__star{display:block;position:absolute;z-index:3;width:24px}
+html[data-look="b"] .deco-hero__star--1{top:-26px;right:-26px}
+html[data-look="b"] .deco-hero__star--2{left:-26px;top:calc(min(100%,625px) - 20px)}
+html[data-look="b"] .deco-hero__title{color:var(--gold)}
+@media(min-width:900px){
+  html[data-look="b"] .deco-hero__col{display:block;position:absolute;top:56px;bottom:56px;width:20px;opacity:.7}
+  html[data-look="b"] .deco-hero__col--l{left:clamp(6px,1.4vw,22px)}
+  html[data-look="b"] .deco-hero__col--r{right:clamp(6px,1.4vw,22px)}
+}
+
+/* C — 1940s Parlour: burgundy sunburst panel, ziggurat-topped photograph */
+html[data-look="c"] .deco-hero{max-width:none;padding:0;gap:0;align-items:stretch}
+html[data-look="c"] .deco-hero__text{background:var(--ox);padding:clamp(56px,7vw,110px) var(--pad);overflow:hidden;
+  --ink:#F1E6D3;--ink-2:rgba(241,230,211,.78);--ink-3:rgba(241,230,211,.54);--gold:#C9A66B}
+html[data-look="c"] .deco-hero__text::before{content:"";position:absolute;inset:0;background:#C9A66B;opacity:.2;pointer-events:none;
+  -webkit-mask:url(../brand/orn/rays.svg) bottom center/max(140%,900px) auto no-repeat;mask:url(../brand/orn/rays.svg) bottom center/max(140%,900px) auto no-repeat}
+html[data-look="c"] .deco-hero__text>*{position:relative}
+html[data-look="c"] .deco-hero__text .btn{color:var(--ink);border-color:#C9A66B}
+html[data-look="c"] .deco-hero__text .btn:hover{background:#F1E6D3;color:var(--ox);border-color:#F1E6D3}
+html[data-look="c"] .deco-hero__title{max-width:12ch}
+html[data-look="c"] .deco-hero__stage{width:100%;display:grid;justify-items:center;align-content:center;padding:clamp(40px,5vw,80px) var(--pad)}
+html[data-look="c"] .reel,html[data-look="c"] .reel__cap{width:min(100%,460px)}
+html[data-look="c"] .reel{clip-path:polygon(0 9%,9% 9%,9% 4.5%,20% 4.5%,20% 0,80% 0,80% 4.5%,91% 4.5%,91% 9%,100% 9%,100% 100%,0 100%)}
+html[data-look="c"] .reel__cap{border-top:1px solid var(--gold);padding-top:16px;margin-top:0}
+html[data-look="c"] .sec--cream2{background:var(--ox);color:var(--on-ox);
+  --ink:var(--on-ox);--ink-2:var(--on-ox-2);--ink-3:var(--on-ox-3);--line:var(--on-ox-line);--gold:#C9A66B}
+html[data-look="c"] .sec--cream2 .link{color:var(--on-ox)}
+
+/* ---------------- design-option switcher (preview only — remove at launch) ---------------- */
+.looks{position:relative;z-index:90;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:2px;padding:6px 12px;
+  background:#170309;border-bottom:1px solid rgba(201,166,107,.45);
+  font-family:'Josefin Sans',sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#E9D9BD}
+.looks>span{padding:0 10px 0 8px;color:rgba(233,217,189,.6);white-space:nowrap}
+.looks button{padding:9px 12px;white-space:nowrap;color:#E9D9BD;transition:background .3s,color .3s}
+.looks button b{font-weight:600;color:#C9A66B;margin-right:6px}
+.looks button i{font-style:normal}
+.looks button[aria-pressed="true"]{background:#C9A66B;color:#26070F}
+.looks button[aria-pressed="true"] b{color:inherit}
+@media(max-width:640px){.looks button i{display:none}.looks button b{margin:0}.looks button{padding:9px 14px}}
+
+.frame:has(.frame__empty){background:var(--cream-3)}
