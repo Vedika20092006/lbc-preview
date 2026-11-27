@@ -83,9 +83,12 @@ const PIECES = [
 /* Media slots. Empty = an elegant placeholder frame shows instead. */
 const MEDIA = {
   reel: [PIX("p79"), PIX("p81"), PIX("p83"), PIX("p85"), PIX("p82"), PIX("p84")],  // revolving hero, in order
-  cuts: [ { src:"assets/media/cut/c78.webp", id:"emerald-coral" }, { src:"assets/media/cut/c82.webp", id:"aqua-drop-earrings" },
-          { src:"assets/media/cut/c83.webp", id:"topaz-rose" }, { src:"assets/media/cut/c80.webp", id:"aqua-drop" },
-          { src:"assets/media/cut/c85.webp", id:"amethyst-rose" } ],   // hero: cut from her own photos, revolve in this order
+  scenes: [  // scroll hero: her real pieces placed on styled surfaces (tools/composite_scene.py), in this order
+    { d:"assets/media/scenes/sc1.jpg", m:"assets/media/scenes/sc1-m.jpg", id:"emerald-coral" },
+    { d:"assets/media/scenes/sc2.jpg", m:"assets/media/scenes/sc2-m.jpg", id:"aqua-drop-earrings" },
+    { d:"assets/media/scenes/sc3.jpg", m:"assets/media/scenes/sc3-m.jpg", id:"topaz-rose" },
+    { d:"assets/media/scenes/sc4.jpg", m:"assets/media/scenes/sc4-m.jpg", id:"aqua-drop" },
+    { d:"assets/media/scenes/sc5.jpg", m:"assets/media/scenes/sc5-m.jpg", id:"amethyst-rose" } ],
   portrait: null,   // Navneet — a real photograph, never generated
   hands: null,      // her hands at the bead table — real photograph
   svc1:PIX("p80"), svc2:PIX("p84"), svc3:PIX("p82"), svc4:PIX("p85")

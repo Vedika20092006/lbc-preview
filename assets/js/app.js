@@ -120,6 +120,7 @@ function toast(msg){
 
 /* ---------------- scroll scenes ---------------- */
 const scenes = [];
+const scenesPush = f => scenes.push(f);
 function loop(){
   let ticking = false;
   const run = () => { scenes.forEach(f => f()); ticking = false; };
@@ -152,24 +153,47 @@ function heroReel(){
   go(0); tick();
 }
 
-/* hero: her pieces, cut out of her own photographs, revolve one at a time on plum velvet */
-function heroCut(){
-  const box = qs("[data-hero-cut]");
-  if (!box || !MEDIA.cuts) return;
-  box.innerHTML = MEDIA.cuts.map((c, i) => `<img class="hhero__img${i ? "" : " is-on"}" src="${c.src}" alt="${byId(c.id) ? byId(c.id).name : ""}"${i ? ' loading="lazy"' : ""}>`).join("");
-  const name = qs("[data-cut-name]"), link = qs("[data-cut-link]");
-  let at = 0;
-  const go = i => {
-    at = i % MEDIA.cuts.length;
-    qsa("img", box).forEach((im, k) => im.classList.toggle("is-on", k === at));
-    const p = byId(MEDIA.cuts[at].id);
-    if (name) name.textContent = p ? p.name : "";
-    if (link && p) link.href = `piece.html?id=${p.id}`;
+/* scroll hero: the page pins while you scroll through one styled scene per piece.
+   Scenes are her real pieces placed on styled surfaces (velvet, linen, satin); see tools/composite_scene.py */
+function scrolly(){
+  const root = qs("[data-scrolly]");
+  if (!root || !MEDIA.scenes) return;
+  const S = MEDIA.scenes, n = S.length;
+  root.style.setProperty("--n", n);
+  const navh = () => root.style.setProperty("--navh", (qs(".nav") ? qs(".nav").offsetHeight : 0) + "px");
+  navh(); addEventListener("resize", navh);
+  const box = qs("[data-scenes]", root);
+  box.innerHTML = S.map((s, i) => `<picture class="scene${i ? "" : " is-on"}"><source media="(max-width:700px)" srcset="${s.m}"><img src="${s.d}" alt="${byId(s.id) ? byId(s.id).name : ""}"${i > 1 ? ' loading="lazy"' : ""}></picture>`).join("");
+  const prog = qs("[data-prog]", root);
+  prog.innerHTML = S.map((_, i) => `<i${i ? "" : ' class="is-on"'}></i>`).join("");
+  const scenes = qsa(".scene", box), ticks = qsa("i", prog), intro = qs("[data-intro]", root), cap = qs("[data-cap]", root), hint = qs("[data-hint]", root);
+  let cur = -1;
+  const show = i => {
+    if (i === cur) return; cur = i;
+    scenes.forEach((el, k) => el.classList.toggle("is-on", k === i));
+    ticks.forEach((el, k) => el.classList.toggle("is-on", k === i));
+    const p = byId(S[i].id);
+    qs("[data-cap-num]", root).textContent = `${pad2(i + 1)} — ${p ? p.category : ""}`;
+    qs("[data-cap-name]", root).textContent = p ? p.name : "";
+    qs("[data-cap-link]", root).href = p ? `piece.html?id=${p.id}` : "collection.html";
+    qs("[data-cap-line]", root).textContent = p ? p.blurb : "";
+    cap.classList.toggle("is-on", i > 0);
+    intro.classList.toggle("is-off", i > 0);
   };
-  go(0);
-  setInterval(() => { if (!document.hidden) go(at + 1); }, 5000);
+  scenes.forEach(el => el.addEventListener("click", () => { const p = byId(S[cur].id); if (p) location.href = `piece.html?id=${p.id}`; }));
+  scenes.forEach(el => el.style.cursor = "pointer");
+  const tick = () => {
+    const r = root.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight);
+    const p = clamp01(-r.top / span);
+    show(Math.min(n - 1, Math.floor(p * n * .999)));
+    const local = (p * n) % 1;
+    const img = qs("img", scenes[cur]);
+    if (img && !still()) img.style.transform = `scale(${1.06 - .06 * local})`;
+    hint.style.opacity = p > .02 ? 0 : 1;
+  };
+  show(0);
+  scenesPush(tick);
 }
-
 /* categories: one tile per category, first photo of a piece in it (empty frame until photos land) */
 function renderCategories(){
   const el = qs("[data-cats]");
@@ -178,7 +202,7 @@ function renderCategories(){
   el.innerHTML = cats.map((c, i) => {
     const p = PIECES.find(x => x.category === c && x.images.length);
     return `<a class="cat rv" data-d="${i}" href="collection.html?cat=${encodeURIComponent(c)}">
-      <div class="frame">${p ? media(p.images[0], c) : ""}</div><span class="cat__label"><span>${c}</span></span></a>`;
+      <div class="frame">${p ? media(p.images[0], c) : ""}</div><span class="cat__label"><span class="cat__script">${c}</span><span class="cat__caps">${PIECES.filter(x => x.category === c).length} pieces</span></span></a>`;
   }).join("");
 }
 
@@ -346,6 +370,6 @@ function renderLists(){
 document.addEventListener("DOMContentLoaded", () => {
   chrome();
   renderStory(); renderLists(); renderCategories(); renderCollection(); renderPiece(); renderBag();
-  heroCut(); newsletter();
+  scrolly(); newsletter();
   loop(); reveals();
 });
