@@ -85,7 +85,7 @@ function chrome(){
   foot.className = "footer";
   foot.innerHTML = `
     <div class="wrap">
-      <span class="orn orn--fan footer__fan" aria-hidden="true"></span>
+      <span class="orn footer__orn" aria-hidden="true"></span>
       <img class="footer__logo" src="assets/brand/mark-gold.svg" alt="">
       <div class="footer__cols">
         <div><h4>The Maison</h4>${ALL.slice(0, 5).map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</div>
@@ -152,40 +152,22 @@ function heroReel(){
   go(0); tick();
 }
 
-/* museum hero (look d): her collars revolve as a halo around the framed name */
-function heroHalo(){
-  const box = qs("[data-halo]");
-  if (!box || !MEDIA.halo) return;
-  box.innerHTML = MEDIA.halo.map((h, i) => `<img class="mhero__ring${i ? "" : " is-on"}" src="${h.src}" alt="${byId(h.id) ? byId(h.id).name : ""}">`).join("");
-  const name = qs("[data-halo-name]"), link = qs("[data-halo-link]");
+/* hero: her pieces, cut out of her own photographs, revolve one at a time on plum velvet */
+function heroCut(){
+  const box = qs("[data-hero-cut]");
+  if (!box || !MEDIA.cuts) return;
+  box.innerHTML = MEDIA.cuts.map((c, i) => `<img class="hhero__img${i ? "" : " is-on"}" src="${c.src}" alt="${byId(c.id) ? byId(c.id).name : ""}"${i ? ' loading="lazy"' : ""}>`).join("");
+  const name = qs("[data-cut-name]"), link = qs("[data-cut-link]");
   let at = 0;
   const go = i => {
-    at = i % MEDIA.halo.length;
+    at = i % MEDIA.cuts.length;
     qsa("img", box).forEach((im, k) => im.classList.toggle("is-on", k === at));
-    const p = byId(MEDIA.halo[at].id);
+    const p = byId(MEDIA.cuts[at].id);
     if (name) name.textContent = p ? p.name : "";
     if (link && p) link.href = `piece.html?id=${p.id}`;
   };
   go(0);
-  setInterval(() => { if (!document.hidden) go(at + 1); }, 5200);
-}
-
-/* design options: three looks on one site, chosen with ?look=a|b|c or the switcher (remembered) */
-const LOOKS = [["d", "Deco Museum"], ["a", "Erté Salon"], ["b", "Gilded Bordeaux"], ["c", "1940s Parlour"]];
-function lookSwitcher(){
-  const cur = document.documentElement.dataset.look || "d";
-  const el = document.createElement("div");
-  el.className = "looks";
-  el.innerHTML = `<span>Design option</span>${LOOKS.map(([k, n]) => `<button data-look-btn="${k}"${k === cur ? ' aria-pressed="true"' : ""}><b>${k.toUpperCase()}</b><i>${n}</i></button>`).join("")}`;
-  el.addEventListener("click", e => {
-    const b = e.target.closest("[data-look-btn]"); if (!b) return;
-    const k = b.dataset.lookBtn;
-    document.documentElement.dataset.look = k;
-    try { localStorage.setItem("lbc_look", k); } catch {}
-    const u = new URL(location.href); u.searchParams.set("look", k); history.replaceState(null, "", u);
-    qsa("[data-look-btn]", el).forEach(x => x.setAttribute("aria-pressed", x === b));
-  });
-  document.body.prepend(el);
+  setInterval(() => { if (!document.hidden) go(at + 1); }, 5000);
 }
 
 /* categories: one tile per category, first photo of a piece in it (empty frame until photos land) */
@@ -364,6 +346,6 @@ function renderLists(){
 document.addEventListener("DOMContentLoaded", () => {
   chrome();
   renderStory(); renderLists(); renderCategories(); renderCollection(); renderPiece(); renderBag();
-  heroReel(); heroHalo(); newsletter(); lookSwitcher();
+  heroCut(); newsletter();
   loop(); reveals();
 });
