@@ -16,25 +16,26 @@
 <link rel="icon" href="assets/brand/mark-gold.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/lbc.css">
 <link rel="stylesheet" href="assets/css/heirloom.css">
+<link rel="stylesheet" href="assets/css/maison.css">
 </head>
 <body>
 <main>
 
-<section class="prints-hero">
-  <div class="wrap prints-hero__grid">
-    <div class="prints-hero__text">
-      <p class="kicker">Hand-beaded by Navneet Nishan</p>
-      <h1 class="prints-hero__title">Luxe Bead<br>Couture</h1>
-      <p class="prints-hero__script">heirlooms, made once</p>
-      <span class="orn prints-hero__orn" aria-hidden="true"></span>
-      <p class="prints-hero__line">Crystal and seed bead, worked by hand into collars, earrings and bracelets. No design is ever repeated.</p>
-      <a class="btn" href="collection.html">Explore the collection</a>
-    </div>
-    <figure class="prints" data-prints>
-      <div class="prints__stack" data-stack></div>
-      <figcaption class="prints__cap"><a data-print-link href="collection.html"><span data-print-name></span></a><span class="prints__num" data-print-num></span></figcaption>
-    </figure>
+<section class="salon">
+  <div class="salon__light" aria-hidden="true"></div>
+  <header class="salon__head">
+    <p class="salon__kicker">Hand-beaded jewellery &nbsp;·&nbsp; Navneet Nishan</p>
+    <h1 class="salon__title">Luxe Bead Couture</h1>
+  </header>
+  <div class="salon__hang">
+    <a class="gilt g-side g-a" href="piece.html?id=topaz-rose"><span class="gilt__mat"><img src="assets/media/pieces/p84.jpg" alt="Topaz &amp; Rose Pearl, detail"></span></a>
+    <a class="gilt g-side g-b" href="piece.html?id=aqua-drop-earrings"><span class="gilt__mat"><img src="assets/media/pieces/p81.jpg" alt="Aqua Drop Earrings"></span></a>
+    <a class="gilt g-main" data-salon-link href="collection.html"><span class="gilt__mat" data-salon></span></a>
+    <a class="gilt g-side g-c" href="piece.html?id=aqua-drop"><span class="gilt__mat"><img src="assets/media/pieces/p80.jpg" alt="Aqua Drop"></span></a>
+    <a class="gilt g-side g-d" href="piece.html?id=amethyst-rose"><span class="gilt__mat"><img src="assets/media/pieces/p85.jpg" alt="Amethyst &amp; Rose Pearl"></span></a>
   </div>
+  <div class="plaque"><span class="plaque__no" data-salon-no></span><span class="plaque__name" data-salon-name></span><span class="plaque__cat" data-salon-cat></span></div>
+  <a class="btn btn--gold salon__cta" href="collection.html">Enter the collection</a>
 </section>
 
 <section class="values">
@@ -47,10 +48,10 @@
 </section>
 
 <section class="sec">
-  <div class="wrap intro">
+  <div class="wrap intro"><img class="intro__engr intro__engr--l" src="assets/media/mat/engr-flowers.webp" alt=""><img class="intro__engr intro__engr--r" src="assets/media/mat/engr-flowers.webp" alt="">
     <p class="kicker rv">The Maison</p>
     <div>
-      <p class="lead rv" data-d="1"><strong>Luxe Bead Couture is the jewellery of Navneet Nishan</strong> — actor, costume designer and, for fifteen years, a self-taught beadwork artist. Every piece is worked by her own hands from Swarovski, Miyuki, Toho and Preciosa crystal, held on Fireline thread, and none is ever made twice.</p>
+      <p class="lead dropcap rv" data-d="1"><strong>Luxe Bead Couture is the jewellery of Navneet Nishan</strong> — actor, costume designer and, for fifteen years, a self-taught beadwork artist. Every piece is worked by her own hands from Swarovski, Miyuki, Toho and Preciosa crystal, held on Fireline thread, and none is ever made twice.</p>
       <a class="link rv" data-d="2" href="atelier.html">Read her story</a>
     </div>
   </div>
@@ -59,18 +60,19 @@
 <section class="lookbook" data-lookbook>
   <div class="lookbook__pin">
     <div class="lookbook__track" data-track>
-      <div class="lookbook__intro">
-        <p class="kicker">The lookbook</p>
-        <h2 class="d-l"><em>One of one</em> The Collection</h2>
-        <p class="lookbook__hint">Scroll to turn the pages</p>
+      <div class="lb-cover">
+        <p class="lb-cover__kicker">The Lookbook</p>
+        <h2 class="lb-cover__title"><em>Pieces made</em> once</h2>
+        <span class="orn lb-cover__orn" aria-hidden="true"></span>
+        <p class="lb-cover__hint">Scroll to turn the pages</p>
       </div>
       <div data-looks></div>
-      <div class="lookbook__end"><a class="btn" href="collection.html">See every piece</a></div>
+      <div class="lb-end"><img class="lb-end__engr" src="assets/media/mat/engr-flowers.webp" alt=""><a class="btn" href="collection.html">See every piece</a></div>
     </div>
   </div>
 </section>
 
-<section class="sec sec--cream2 tear">
+<section class="sec sec--marble">
   <div class="wrap">
     <div class="row-head rv"><h2><em>Browse</em> By Category</h2><a class="link" href="collection.html">All pieces</a></div>
     <div class="cats" data-cats></div>
@@ -115,7 +117,7 @@
   </div>
 </section>
 
-<section class="sec">
+<section class="sec sec--moire">
   <div class="wrap news">
     <p class="kicker rv">The letter</p>
     <h2 class="d-m rv" data-d="1"><em>First to know</em> New Pieces</h2>

@@ -83,12 +83,12 @@ const PIECES = [
 /* Media slots. Empty = an elegant placeholder frame shows instead. */
 const MEDIA = {
   reel: [PIX("p79"), PIX("p81"), PIX("p83"), PIX("p85"), PIX("p82"), PIX("p84")],  // revolving hero, in order
-  prints: [  // hero: her real photographs as a stack of old prints, in this order
-    { src:PIX("p79"), id:"aqua-drop" }, { src:PIX("p85"), id:"amethyst-rose" }, { src:PIX("p83"), id:"topaz-rose" },
-    { src:PIX("p78"), id:"emerald-coral" }, { src:PIX("p81"), id:"aqua-drop-earrings" } ],
-  lookbook: [  // the sideways-scrolling lookbook: one large photograph per piece
-    { src:PIX("p78"), id:"emerald-coral" }, { src:PIX("p82"), id:"aqua-drop-earrings" }, { src:PIX("p84"), id:"topaz-rose" },
-    { src:PIX("p80"), id:"aqua-drop" }, { src:PIX("p85"), id:"amethyst-rose" } ],
+  salon: [  // hero: the centre gilt frame on the damask wall, changing piece in this order
+    { src:PIX("p79"), id:"aqua-drop" }, { src:PIX("p78"), id:"emerald-coral" }, { src:PIX("p83"), id:"topaz-rose" },
+    { src:PIX("p82"), id:"aqua-drop-earrings" }, { src:PIX("p85"), id:"amethyst-rose" } ],
+  lookbook: [  // catalogue pages: one plate per piece
+    { src:PIX("p78"), id:"emerald-coral" }, { src:PIX("p81"), id:"aqua-drop-earrings" }, { src:PIX("p83"), id:"topaz-rose" },
+    { src:PIX("p79"), id:"aqua-drop" }, { src:PIX("p85"), id:"amethyst-rose" } ],
   portrait: null,   // Navneet — a real photograph, never generated
   hands: null,      // her hands at the bead table — real photograph
   svc1:PIX("p80"), svc2:PIX("p84"), svc3:PIX("p82"), svc4:PIX("p85")

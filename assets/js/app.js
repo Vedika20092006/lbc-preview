@@ -153,42 +153,44 @@ function heroReel(){
   go(0); tick();
 }
 
-/* hero: her real photographs as a small stack of old prints; the top one slides away to show the next */
-function prints(){
-  const root = qs("[data-prints]");
-  if (!root || !MEDIA.prints) return;
-  const P = MEDIA.prints, stack = qs("[data-stack]", root);
-  stack.innerHTML = P.map(f => `<a class="print" href="piece.html?id=${f.id}"><img src="${f.src}" alt="${byId(f.id) ? byId(f.id).name : ""}"></a>`).join("");
-  const els = qsa(".print", stack);
-  let order = els.map((_, i) => i);   // order[0] is on top
-  const paint = () => {
-    order.forEach((idx, pos) => { els[idx].dataset.pos = Math.min(pos, 3); els[idx].style.zIndex = 10 - pos; });
-    const p = byId(P[order[0]].id);
-    qs("[data-print-name]", root).textContent = p ? p.name : "";
-    qs("[data-print-num]", root).textContent = `No. ${pad2(order[0] + 1)} of ${pad2(P.length)}`;
-    qs("[data-print-link]", root).href = p ? `piece.html?id=${p.id}` : "collection.html";
+/* salon wall: her photographs hung in gilt frames on damask; the centre frame changes piece,
+   the brass plaque beneath names it */
+function salon(){
+  const mat = qs("[data-salon]");
+  if (!mat || !MEDIA.salon) return;
+  const S = MEDIA.salon;
+  mat.innerHTML = S.map((f, i) => `<img class="${i ? "" : "is-on"}" src="${f.src}" alt="${byId(f.id) ? byId(f.id).name : ""}"${i > 1 ? ' loading="lazy"' : ""}>`).join("");
+  const imgs = qsa("img", mat);
+  let at = 0;
+  const go = i => {
+    at = i % S.length;
+    imgs.forEach((im, k) => im.classList.toggle("is-on", k === at));
+    const p = byId(S[at].id);
+    qs("[data-salon-no]").textContent = `No. ${ROMAN[at]}`;
+    qs("[data-salon-name]").textContent = p ? p.name : "";
+    qs("[data-salon-cat]").textContent = p ? `${p.category} · One of one` : "";
+    qs("[data-salon-link]").href = p ? `piece.html?id=${p.id}` : "collection.html";
   };
-  const next = () => {
-    const top = els[order[0]];
-    top.classList.add("is-out");
-    setTimeout(() => { top.classList.remove("is-out"); order = [...order.slice(1), order[0]]; paint(); }, still() ? 0 : 700);
-  };
-  paint();
-  let t = setInterval(() => { if (!document.hidden) next(); }, 4200);
-  stack.addEventListener("mouseenter", () => clearInterval(t));
-  stack.addEventListener("mouseleave", () => { clearInterval(t); t = setInterval(() => { if (!document.hidden) next(); }, 4200); });
+  go(0);
+  setInterval(() => { if (!document.hidden) go(at + 1); }, 5000);
 }
 
-/* lookbook: her photographs glide sideways as you scroll (desktop); a natural swipe on phones */
+/* lookbook: catalogue pages that glide sideways as you scroll (desktop); a swipe on phones */
 function lookbook(){
   const root = qs("[data-lookbook]");
   if (!root || !MEDIA.lookbook) return;
   const slot = qs("[data-looks]", root);
-  slot.outerHTML = MEDIA.lookbook.map((l, i) => { const p = byId(l.id); return `<a class="look" href="piece.html?id=${l.id}">
-      <span class="look__print"><img src="${l.src}" alt="${p ? p.name : ""}" loading="lazy"></span>
-      <span class="look__num">No. ${pad2(i + 1)}</span>
-      <span class="look__name">${p ? p.name : ""}</span>
-      <span class="look__line">${p ? p.blurb : ""}</span></a>`; }).join("");
+  slot.outerHTML = MEDIA.lookbook.map((l, i) => { const p = byId(l.id); if (!p) return "";
+    return `<article class="lb-page">
+      <a class="lb-page__plate gilt g-plate" href="piece.html?id=${p.id}"><span class="gilt__mat"><img src="${l.src}" alt="${p.name}" loading="lazy"></span></a>
+      <div class="lb-page__text">
+        <span class="lb-page__no">No.</span><span class="lb-page__roman">${ROMAN[i]}</span>
+        <h3 class="lb-page__name">${p.name}</h3>
+        <p class="lb-page__cat">${p.category} &nbsp;·&nbsp; One of one</p>
+        <p class="lb-page__desc">${p.blurb}</p>
+        <ul class="lb-page__mat">${p.materials.slice(0, 4).map(m => `<li>${m}</li>`).join("")}</ul>
+        <a class="lb-page__link" href="piece.html?id=${p.id}">View the piece</a>
+      </div></article>`; }).join("");
   const track = qs("[data-track]", root);
   const size = () => {
     if (innerWidth <= 800){ root.style.height = ""; track.style.transform = ""; return; }
@@ -210,7 +212,7 @@ function renderCategories(){
   el.innerHTML = cats.map((c, i) => {
     const p = PIECES.find(x => x.category === c && x.images.length);
     return `<a class="cat rv" data-d="${i}" href="collection.html?cat=${encodeURIComponent(c)}">
-      <div class="frame">${p ? media(p.images[0], c) : ""}</div><span class="cat__label"><span class="cat__script">${c}</span><span class="cat__caps">${PIECES.filter(x => x.category === c).length} pieces</span></span></a>`;
+      <div class="frame">${p ? media(p.images[0], c) : ""}</div><span class="cat__label"><span class="cat__script">${c}</span><span class="cat__caps">${(k => k + (k === 1 ? " piece" : " pieces"))(PIECES.filter(x => x.category === c).length)}</span></span></a>`;
   }).join("");
 }
 
@@ -378,6 +380,6 @@ function renderLists(){
 document.addEventListener("DOMContentLoaded", () => {
   chrome();
   renderStory(); renderLists(); renderCategories(); renderCollection(); renderPiece(); renderBag();
-  prints(); lookbook(); newsletter();
+  salon(); lookbook(); newsletter();
   loop(); reveals();
 });
