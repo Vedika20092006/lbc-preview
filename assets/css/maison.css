@@ -5,8 +5,8 @@
 
 :root{
   --ivory:#F3EBDD; --ivory-2:#EADFCC; --oxblood:#3A0D16; --plum-wall:#4A1220; --olive:#4B4A27;
-  --gold:#B8935A; --gold-hi:#E2C68C; --gold-lo:#8A6A38; --ink:#3B2419; --ink-2:rgba(59,36,25,.8); --ink-3:rgba(59,36,25,.58);
-  --gilt-foil:linear-gradient(176deg,#7A5A2A 0%,#E9CF94 22%,#B48A4A 44%,#F4E2B0 58%,#94703A 78%,#D9B676 100%);
+  --gold:#B49E7C; --gold-hi:#E4D6B8; --gold-lo:#8A7456; --ink:#3B2419; --ink-2:rgba(59,36,25,.8); --ink-3:rgba(59,36,25,.58);
+  --gilt-foil:linear-gradient(176deg,#A08C6C 0%,#EDE2C8 22%,#BBA582 44%,#F6EEDC 58%,#A8916D 78%,#DDCCA8 100%);
   --cream:var(--ivory); --cream-2:var(--ivory-2);
 }
 body{background-color:var(--ivory)}
@@ -20,9 +20,9 @@ body{background-color:var(--ivory)}
 
 /* ---------- buttons: engraved double-ruled plaques ---------- */
 .btn,.btn--solid{border-radius:0;background:transparent;color:var(--ink);border:1px solid var(--gold-lo);
-  outline:1px solid rgba(138,106,56,.45);outline-offset:4px;font-family:var(--display);font-size:11px;letter-spacing:.3em;padding:16px 36px}
+  outline:1px solid rgba(138,116,86,.45);outline-offset:4px;font-family:var(--display);font-size:11px;letter-spacing:.3em;padding:16px 36px}
 .btn:hover,.btn--solid:hover{background:var(--oxblood);border-color:var(--oxblood);color:var(--gold-hi);outline-color:var(--oxblood)}
-.btn--gold{color:var(--gold-hi);border-color:var(--gold);outline-color:rgba(226,198,140,.45)}
+.btn--gold{color:var(--gold-hi);border-color:var(--gold);outline-color:rgba(228,214,184,.45)}
 .btn--gold:hover{background:var(--gold-hi);color:var(--oxblood);border-color:var(--gold-hi)}
 
 /* ---------- the gilt frame: 9-slice of a carved Louis XV giltwood frame, ivory linen mat, gold fillet ---------- */
@@ -32,7 +32,7 @@ body{background-color:var(--ivory)}
 .gilt__mat{position:relative;display:block;padding:var(--mat);background:#EFE6D6 var(--grain);
   box-shadow:inset 0 4px 10px rgba(40,20,10,.4),inset 0 0 0 1px rgba(60,40,20,.25)}
 .gilt__mat img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.97) contrast(.98);
-  box-shadow:0 0 0 1px #C9A86E,0 0 0 4px #EFE6D6,0 0 0 5px rgba(184,147,90,.7)}
+  box-shadow:0 0 0 1px #BFA886,0 0 0 5px #EFE6D6,0 0 0 6px rgba(180,158,124,.75)}
 a.gilt:hover{transform:translateY(-4px)}
 
 /* ---------- hero: a salon wall ---------- */
@@ -61,7 +61,7 @@ a.gilt:hover{transform:translateY(-4px)}
 .g-a:hover,.g-d:hover,.g-b:hover,.g-c:hover{transform:translateY(-4px)}
 /* the brass plaque under the centre frame */
 .plaque{display:inline-grid;gap:2px;margin:clamp(22px,2.6vw,34px) auto 0;padding:12px 30px 13px;min-width:260px;
-  background:linear-gradient(176deg,#6E522A,#D8BC80 30%,#A9844A 55%,#E7CF99 75%,#8C6A36);color:#2E1A0C;
+  background:linear-gradient(176deg,#9A8566,#E2D4B6 30%,#BCA684 55%,#EDE3CC 75%,#A08A69);color:#2E1A0C;
   box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,240,200,.6),inset 0 -1px 0 rgba(60,40,10,.5);
   border-radius:2px;text-shadow:0 1px 0 rgba(255,236,190,.45)}
 .plaque__no{font-family:var(--display);font-size:10px;letter-spacing:.4em;text-transform:uppercase}
@@ -162,4 +162,12 @@ a.gilt:hover{transform:translateY(-4px)}
 .footer__mark{background:var(--gilt-foil);-webkit-background-clip:text;background-clip:text;color:transparent}
 .announce{background:var(--oxblood);color:var(--gold-hi)}
 .nav{background:color-mix(in srgb,var(--ivory) 95%,transparent);border-bottom:1px solid var(--gold)}
-.nav::after{content:"";position:absolute;left:0;right:0;bottom:-5px;border-bottom:1px solid rgba(184,147,90,.5)}
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-5px;border-bottom:1px solid rgba(180,158,124,.5)}
+
+/* ---------- every photograph sits inside a border: ivory mat, champagne rule around the image, hairline outside ---------- */
+.frame:has(>img){background:#EFE6D6 var(--grain);box-shadow:inset 0 0 0 1px rgba(140,116,86,.45)}
+.frame>img{inset:clamp(8px,1.1vw,14px);width:calc(100% - 2*clamp(8px,1.1vw,14px));height:calc(100% - 2*clamp(8px,1.1vw,14px));
+  box-shadow:0 0 0 1px #BFA886,0 0 0 4px #EFE6D6,0 0 0 5px rgba(180,158,124,.6)}
+.frame:has(>img)::after{display:none}
+.product:hover .frame>img,.cat:hover .frame>img,.service:hover .frame>img{box-shadow:0 0 0 1px #8A7456,0 0 0 4px #EFE6D6,0 0 0 5px #8A7456}
+.frame>img{transition:box-shadow .5s var(--ease)}
