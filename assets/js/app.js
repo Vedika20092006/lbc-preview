@@ -153,44 +153,52 @@ function heroReel(){
   go(0); tick();
 }
 
-/* vanity hero: her real photographs, untouched, shown inside the gilded oval frame on a vanity table.
-   The page holds while you scroll and the photograph in the frame changes. */
-function vanity(){
-  const root = qs("[data-vanity]");
-  if (!root || !MEDIA.frames) return;
-  const F = MEDIA.frames, n = F.length;
-  root.style.setProperty("--n", n);
-  const oval = qs("[data-oval]", root), bg = qs(".vanity__bg", root), stage = qs("[data-stage]", root);
-  oval.innerHTML = F.map((f, i) => `<img class="${i ? "" : "is-on"}${f.fit ? " fit-" + f.fit : ""}" src="${f.src}" alt="${byId(f.id) ? byId(f.id).name : ""}"${i > 1 ? ' loading="lazy"' : ""}>`).join("") + `<i class="vanity__glass"></i>`;
-  const prog = qs("[data-prog]", root);
-  prog.innerHTML = F.map((_, i) => `<i${i ? "" : ' class="is-on"'}></i>`).join("");
-  const imgs = qsa("img", oval), ticks = qsa("i", prog);
-  // place the oval exactly over the frame's opening, whatever the crop
-  const place = () => {
-    const nav = qs(".nav"); root.style.setProperty("--navh", (nav ? nav.offsetHeight : 0) + "px");
-    const o = innerWidth <= 700 ? MEDIA.oval.m : MEDIA.oval.d;
-    const W = stage.clientWidth, H = stage.clientHeight, s = Math.max(W / o.w, H / o.h);
-    const ox = (W - o.w * s) / 2, oy = (H - o.h * s) / 2;
-    Object.assign(oval.style, { left: ox + (o.cx - o.rx) * o.w * s + "px", top: oy + (o.cy - o.ry) * o.h * s + "px",
-      width: 2 * o.rx * o.w * s + "px", height: 2 * o.ry * o.h * s + "px" });
+/* hero: her real photographs as a small stack of old prints; the top one slides away to show the next */
+function prints(){
+  const root = qs("[data-prints]");
+  if (!root || !MEDIA.prints) return;
+  const P = MEDIA.prints, stack = qs("[data-stack]", root);
+  stack.innerHTML = P.map(f => `<a class="print" href="piece.html?id=${f.id}"><img src="${f.src}" alt="${byId(f.id) ? byId(f.id).name : ""}"></a>`).join("");
+  const els = qsa(".print", stack);
+  let order = els.map((_, i) => i);   // order[0] is on top
+  const paint = () => {
+    order.forEach((idx, pos) => { els[idx].dataset.pos = Math.min(pos, 3); els[idx].style.zIndex = 10 - pos; });
+    const p = byId(P[order[0]].id);
+    qs("[data-print-name]", root).textContent = p ? p.name : "";
+    qs("[data-print-num]", root).textContent = `No. ${pad2(order[0] + 1)} of ${pad2(P.length)}`;
+    qs("[data-print-link]", root).href = p ? `piece.html?id=${p.id}` : "collection.html";
   };
-  place(); addEventListener("resize", place); bg.addEventListener("load", place);
-  let cur = -1;
-  const show = i => {
-    if (i === cur) return; cur = i;
-    imgs.forEach((el, k) => el.classList.toggle("is-on", k === i));
-    ticks.forEach((el, k) => el.classList.toggle("is-on", k === i));
-    const p = byId(F[i].id);
-    qs("[data-cap-name]", root).textContent = p ? p.name : "";
-    qs("[data-cap-num]", root).textContent = `${pad2(i + 1)} / ${pad2(n)} · ${p ? p.category : ""}`;
-    const href = p ? `piece.html?id=${p.id}` : "collection.html";
-    qs("[data-cap-link]", root).href = href; oval.href = href;
+  const next = () => {
+    const top = els[order[0]];
+    top.classList.add("is-out");
+    setTimeout(() => { top.classList.remove("is-out"); order = [...order.slice(1), order[0]]; paint(); }, still() ? 0 : 700);
   };
-  show(0);
+  paint();
+  let t = setInterval(() => { if (!document.hidden) next(); }, 4200);
+  stack.addEventListener("mouseenter", () => clearInterval(t));
+  stack.addEventListener("mouseleave", () => { clearInterval(t); t = setInterval(() => { if (!document.hidden) next(); }, 4200); });
+}
+
+/* lookbook: her photographs glide sideways as you scroll (desktop); a natural swipe on phones */
+function lookbook(){
+  const root = qs("[data-lookbook]");
+  if (!root || !MEDIA.lookbook) return;
+  const slot = qs("[data-looks]", root);
+  slot.outerHTML = MEDIA.lookbook.map((l, i) => { const p = byId(l.id); return `<a class="look" href="piece.html?id=${l.id}">
+      <span class="look__print"><img src="${l.src}" alt="${p ? p.name : ""}" loading="lazy"></span>
+      <span class="look__num">No. ${pad2(i + 1)}</span>
+      <span class="look__name">${p ? p.name : ""}</span>
+      <span class="look__line">${p ? p.blurb : ""}</span></a>`; }).join("");
+  const track = qs("[data-track]", root);
+  const size = () => {
+    if (innerWidth <= 800){ root.style.height = ""; track.style.transform = ""; return; }
+    root.style.height = (track.scrollWidth - innerWidth + innerHeight) + "px";
+  };
+  size(); addEventListener("resize", size); addEventListener("load", size);
   scenesPush(() => {
-    const r = root.getBoundingClientRect(), p = clamp01(-r.top / Math.max(1, r.height - innerHeight));
-    show(Math.min(n - 1, Math.floor(p * n * .999)));
-    if (!still()) stage.style.transform = `scale(${1 + .035 * p})`;
+    if (innerWidth <= 800) return;
+    const r = root.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight);
+    track.style.transform = `translate3d(${-clamp01(-r.top / span) * (track.scrollWidth - innerWidth)}px,0,0)`;
   });
 }
 
@@ -370,6 +378,6 @@ function renderLists(){
 document.addEventListener("DOMContentLoaded", () => {
   chrome();
   renderStory(); renderLists(); renderCategories(); renderCollection(); renderPiece(); renderBag();
-  vanity(); newsletter();
+  prints(); lookbook(); newsletter();
   loop(); reveals();
 });

@@ -274,3 +274,64 @@ body{font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.65;ba
 .faq details p{margin:0;padding:0 4px 22px;font-style:italic;font-size:18px;color:var(--ink-2);max-width:62ch}
 
 .d-xl em:first-child,.d-l em:first-child,.d-m em:first-child,.row-head h2 em:first-child{margin:0 0 .02em}
+
+/* =====================================================================
+   Vintage lookbook (fresh direction, 2026-11-30): no generated imagery at all. Her real photographs,
+   presented as old prints on cream paper. The vintage feeling comes from paper, type and handling, not props.
+   ===================================================================== */
+body{background-color:var(--cream);background-image:var(--grain)}
+
+/* ---------------- hero: the name, and a stack of prints ---------------- */
+.prints-hero{position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 80% 70% at 60% 45%,rgba(255,252,246,.65),transparent 70%),var(--grain),var(--cream)}
+.prints-hero__grid{display:grid;align-items:center;gap:clamp(32px,5vw,80px);min-height:min(calc(100svh - 106px),820px);padding-block:clamp(44px,6vw,80px)}
+@media(min-width:900px){.prints-hero__grid{grid-template-columns:.9fr 1.1fr}}
+.prints-hero__text{text-align:center}
+.prints-hero__title{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.07em;line-height:1.02;
+  font-size:clamp(2.6rem,5.4vw,5.2rem);color:#4A3226}
+.prints-hero__script{margin:.25em 0 0;font-family:var(--script);font-size:clamp(1.9rem,2.8vw,2.6rem);line-height:1;color:var(--brass)}
+.prints-hero__orn{width:200px;margin:22px auto;color:var(--brass)}
+.prints-hero__line{font-style:italic;font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--ink-2);max-width:34ch;margin:0 auto 30px}
+
+.prints{margin:0;display:grid;justify-items:center}
+.prints__stack{position:relative;width:min(100%,470px);aspect-ratio:1/1.06}
+.print{position:absolute;inset:0 0 6% 0;display:block;background:#FBF6EC;padding:clamp(10px,1.4vw,16px) clamp(10px,1.4vw,16px) clamp(38px,4.6vw,56px);
+  box-shadow:0 1px 1px rgba(60,40,20,.08),0 14px 30px rgba(60,40,20,.18),0 2px 6px rgba(60,40,20,.1);
+  transition:transform .9s var(--ease),opacity .7s var(--ease)}
+.print::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.6;pointer-events:none}
+.print img{width:100%;height:100%;object-fit:cover;filter:sepia(.12) saturate(.96) contrast(.97)}
+.print[data-pos="0"]{transform:rotate(-2deg)}
+.print[data-pos="1"]{transform:translate(14px,8px) rotate(3.5deg)}
+.print[data-pos="2"]{transform:translate(-16px,14px) rotate(-6deg)}
+.print[data-pos="3"]{transform:translate(-8px,16px) rotate(1deg);opacity:0}
+.print.is-out{transform:translate(78%,-8%) rotate(16deg)!important;opacity:0}
+.prints__cap{display:grid;justify-items:center;gap:2px;margin-top:clamp(26px,3vw,40px)}
+.prints__cap a{font-family:var(--script);font-size:clamp(1.9rem,2.6vw,2.4rem);line-height:1.1;color:#4A3226}
+.prints__num{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--brass)}
+
+/* ---------------- lookbook: photographs glide sideways as you scroll ---------------- */
+.lookbook{position:relative;background-color:var(--cream-2);background-image:var(--grain)}
+.lookbook__pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.lookbook__track{display:flex;align-items:center;gap:clamp(40px,6vw,96px);padding:40px clamp(40px,8vw,140px) 0;will-change:transform}
+.lookbook__intro{flex:none;width:min(30vw,380px);text-align:center}
+.lookbook__hint{margin-top:18px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--brass)}
+.lookbook__hint::after{content:" →"}
+.look{flex:none;width:min(54vh,440px);display:grid;justify-items:center;text-align:center}
+.look:nth-child(odd){margin-top:6vh}.look:nth-child(even){margin-top:-6vh}
+.look__print{display:block;width:100%;aspect-ratio:1;background:#FBF6EC;padding:14px 14px 14px;position:relative;
+  box-shadow:0 14px 30px rgba(60,40,20,.16),0 2px 6px rgba(60,40,20,.08);transition:transform .8s var(--ease)}
+.look__print img{width:100%;height:100%;object-fit:cover;filter:sepia(.12) saturate(.96) contrast(.97)}
+.look:nth-child(3n) .look__print{transform:rotate(-1.5deg)}.look:nth-child(3n+1) .look__print{transform:rotate(1.2deg)}
+.look:hover .look__print{transform:rotate(0) translateY(-6px)}
+.look__num{margin-top:22px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--brass)}
+.look__name{font-family:var(--script);font-size:clamp(2rem,2.6vw,2.5rem);line-height:1.1;color:#4A3226}
+.look__line{margin-top:6px;font-style:italic;font-size:16px;line-height:1.5;color:var(--ink-2);max-width:32ch}
+.lookbook__end{flex:none;padding-right:clamp(40px,8vw,140px)}
+@media(max-width:800px){
+  .lookbook{padding-block:56px}
+  .lookbook__pin{position:static;height:auto;display:block}
+  .lookbook__track{overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 24px 24px;gap:28px;-webkit-overflow-scrolling:touch}
+  .lookbook__intro{width:70vw;scroll-snap-align:start}
+  .look{width:76vw;scroll-snap-align:center;margin-top:0!important}
+  .lookbook__hint::after{content:" — swipe"}
+}
