@@ -175,6 +175,50 @@ function salon(){
   setInterval(() => { if (!document.hidden) go(at + 1); }, 5000);
 }
 
+/* hero layouts: each [data-hero] cycles MEDIA.salon — crossfading photos, with its own index / runway / piece details */
+function heroes(){
+  const S = MEDIA.salon || [];
+  if (!S.length) return;
+  qsa("[data-hero]").forEach(h => {
+    if (getComputedStyle(h).display === "none") return;
+    const run = qs("[data-runway]", h);
+    if (run) {  // runway: the line of pieces, doubled so the drift loops seamlessly
+      const item = (f, i) => { const p = byId(f.id);
+        return `<a class="hv2__item" href="piece.html?id=${f.id}"><figure style="margin:0"><img src="${f.src}" alt="${p ? p.name : ""}"${i > 3 ? ' loading="lazy"' : ""}>
+          <figcaption><span class="r">No. ${ROMAN[i % S.length]}</span><span class="n">${p ? p.name : ""}</span></figcaption></figure></a>`; };
+      run.innerHTML = S.map(item).join("") + S.map((f, i) => item(f, i).replace("<a ", '<a aria-hidden="true" tabindex="-1" ')).join("");
+      return;
+    }
+    const stage = qs("[data-h-stage]", h), index = qs("[data-h-index]", h);
+    stage.innerHTML = S.map((f, i) => `<img class="${i ? "" : "is-on"}" src="${f.src}" alt="${byId(f.id) ? byId(f.id).name : ""}"${i > 1 ? ' loading="lazy"' : ""}>`).join("");
+    if (index) index.innerHTML = S.map((f, i) => { const p = byId(f.id);
+      return `<li><button type="button"><span class="r">${ROMAN[i]}</span><span class="n">${p ? p.name : ""}</span><span class="c">${p ? p.category : ""}</span></button></li>`; }).join("");
+    const imgs = qsa("img", stage), rows = index ? qsa("li", index) : [];
+    const set = (sel, v) => { const el = qs(sel, h); if (el) el.textContent = v; };
+    let at = 0, t;
+    const go = i => {
+      at = (i + S.length) % S.length;
+      imgs.forEach((im, k) => im.classList.toggle("is-on", k === at));
+      rows.forEach((r, k) => r.classList.toggle("is-on", k === at));
+      const p = byId(S[at].id);
+      h.classList.add("is-swap");
+      setTimeout(() => {
+        set("[data-h-no]", ROMAN[at]); set("[data-h-name]", p ? p.name : "");
+        set("[data-h-cat]", p ? `${p.category} · One of one` : ""); set("[data-h-blurb]", p ? p.blurb || "" : "");
+        set("[data-h-count]", `${ROMAN[at]} / ${ROMAN[S.length - 1]}`);
+        h.classList.remove("is-swap");
+      }, h.classList.contains("hv3") && t ? 450 : 0);
+      const link = qs("[data-h-link]", h); if (link) link.href = p ? `piece.html?id=${p.id}` : "collection.html";
+    };
+    const tick = () => { clearInterval(t); t = setInterval(() => { if (!document.hidden) go(at + 1); }, 5200); };
+    rows.forEach((r, k) => { r.addEventListener("click", () => { go(k); tick(); }); r.addEventListener("mouseenter", () => { go(k); tick(); }); });
+    const prev = qs("[data-h-prev]", h), next = qs("[data-h-next]", h);
+    prev && prev.addEventListener("click", () => { go(at - 1); tick(); });
+    next && next.addEventListener("click", () => { go(at + 1); tick(); });
+    go(0); tick();
+  });
+}
+
 /* lookbook: catalogue pages that glide sideways as you scroll (desktop); a swipe on phones */
 function lookbook(){
   const root = qs("[data-lookbook]");
@@ -380,6 +424,6 @@ function renderLists(){
 document.addEventListener("DOMContentLoaded", () => {
   chrome();
   renderStory(); renderLists(); renderCategories(); renderCollection(); renderPiece(); renderBag();
-  salon(); lookbook(); newsletter();
+  salon(); heroes(); lookbook(); newsletter();
   loop(); reveals();
 });

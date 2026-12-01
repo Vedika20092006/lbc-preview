@@ -1,0 +1,94 @@
+/* Three hero layouts on the dark Maison textures. One shows at a time (html.L1 / L2 / L3, from ?layout=).
+   Each photograph keeps one border only: a fine gold line standing off the image. */
+
+.hv{display:none;position:relative;overflow:hidden;color:var(--ivory);
+  background:linear-gradient(180deg,rgba(20,4,8,.35),rgba(20,4,8,.15) 40%,rgba(20,4,8,.5)),url(../media/mat/damask.jpg) center/cover,var(--plum-wall)}
+.hv::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 200px rgba(10,1,4,.7)}
+.hv>*{position:relative;z-index:1}
+html.L1 .hv1,html.L3 .hv3{display:grid}
+html.L2 .hv2{display:block}
+.hv__kicker{margin:0 0 16px;font-family:var(--display);font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-hi)}
+.hv h1{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.08em;
+  background:var(--gilt-foil);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.hv h1 span{display:block}
+
+/* a stage of stacked photos that crossfade */
+[data-h-stage] img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);
+  transition:opacity 1.4s var(--ease),transform 6s linear}
+[data-h-stage] img.is-on{opacity:1;transform:scale(1)}
+
+/* ---------- 1 · the couture cover: one large photograph, an index of pieces beside it ---------- */
+.hv1{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(40px,5vw,90px);
+  min-height:calc(100svh - 105px);padding:clamp(40px,5vw,72px) var(--pad)}
+.hv1__plate{position:relative;justify-self:end;width:min(100%,calc(100svh - 300px),600px);aspect-ratio:1;
+  outline:1px solid rgba(226,198,140,.6);outline-offset:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.hv1__title{font-size:clamp(3rem,5.6vw,5.8rem)}
+.hv1__index{list-style:none;margin:clamp(26px,3vw,40px) 0 clamp(28px,3vw,40px);padding:0;max-width:440px;counter-reset:n}
+.hv1__index li{border-top:1px solid rgba(226,198,140,.22)}
+.hv1__index li:last-child{border-bottom:1px solid rgba(226,198,140,.22)}
+.hv1__index button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;gap:12px;padding:11px 4px}
+.hv1__index .r{font-family:var(--display);font-style:italic;font-size:1.05rem;color:var(--gold)}
+.hv1__index .n{font-family:var(--display);font-style:italic;font-size:1.3rem;color:rgba(243,235,221,.72);transition:color .4s,letter-spacing .6s var(--ease)}
+.hv1__index .c{font-family:var(--display);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(226,198,140,.6)}
+.hv1__index button:hover .n,.hv1__index .is-on .n{color:var(--gold-hi)}
+.hv1__index .is-on .n{letter-spacing:.02em}
+.hv1__index .is-on .r::before{content:"— ";color:var(--gold-hi)}
+
+/* ---------- 2 · the runway: the pieces drift past in a line, captioned like a gallery wall ---------- */
+.hv2{text-align:center;padding:clamp(44px,5vw,72px) 0 clamp(48px,5vw,72px)}
+.hv2__head{padding:0 var(--pad)}
+.hv2__title{font-size:clamp(2.4rem,6vw,6rem)}
+.hv2__sub{margin:14px 0 0;font-family:var(--display);font-style:italic;font-size:clamp(1rem,1.4vw,1.25rem);color:rgba(243,235,221,.8)}
+.hv2__rail{margin-top:clamp(34px,4vw,56px);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.hv2__track{display:flex;width:max-content;animation:runway 70s linear infinite}
+.hv2__rail:hover .hv2__track{animation-play-state:paused}
+@keyframes runway{to{transform:translateX(-50%)}}
+.hv2__item{flex:none;width:clamp(200px,20vw,300px);margin:16px clamp(18px,2vw,30px);text-align:center}
+.hv2__item img{display:block;width:100%;aspect-ratio:1;object-fit:cover;outline:1px solid rgba(226,198,140,.55);outline-offset:10px;
+  box-shadow:0 26px 40px -18px rgba(0,0,0,.7);transition:outline-color .4s,transform .8s var(--ease)}
+.hv2__item:hover img{outline-color:var(--gold-hi);transform:translateY(-4px)}
+.hv2__item figcaption{margin-top:26px}
+.hv2__item .r{display:block;font-family:var(--display);font-size:10px;letter-spacing:.36em;color:var(--gold)}
+.hv2__item .n{display:block;margin-top:6px;font-family:var(--display);font-style:italic;font-size:1.35rem;color:var(--ivory)}
+.hv2__cta{display:table;margin:clamp(30px,3vw,44px) auto 0}
+@media(prefers-reduced-motion:reduce){.hv2__track{animation:none}.hv2__rail{overflow-x:auto}}
+
+/* ---------- 3 · the vitrine: one arched window, the maison on the left, the piece on the right ---------- */
+.hv3{grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(36px,4.5vw,80px);
+  min-height:calc(100svh - 105px);padding:clamp(44px,5vw,72px) var(--pad)}
+.hv3__left{text-align:right;justify-self:end;max-width:380px}
+.hv3__title{font-size:clamp(2.6rem,4.6vw,4.8rem)}
+.hv3__line{margin:22px 0 30px auto;max-width:320px;font-style:italic;font-size:17px;line-height:1.55;color:rgba(243,235,221,.8)}
+.hv3__arch{position:relative;display:block;width:min(32vw,calc((100svh - 240px) * .8),440px);aspect-ratio:4/5}
+.hv3__arch::before{content:"";position:absolute;inset:-16px;border:1px solid rgba(226,198,140,.6);border-radius:999px 999px 0 0;pointer-events:none}
+.hv3__win{position:absolute;inset:0;overflow:hidden;border-radius:999px 999px 0 0;box-shadow:0 30px 60px -20px rgba(0,0,0,.75)}
+.hv3__right{justify-self:start;max-width:340px}
+.hv3__no{margin:0;font-family:var(--display);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.hv3__no em{display:block;margin-top:4px;font-style:italic;font-size:clamp(3.4rem,5vw,5rem);line-height:.9;letter-spacing:0;text-transform:none;color:var(--gold-hi)}
+.hv3__name{margin:16px 0 0;font-family:var(--display);font-weight:400;font-style:italic;font-size:clamp(1.8rem,2.4vw,2.4rem);line-height:1.1;color:var(--ivory)}
+.hv3__cat{margin:8px 0 16px;padding-bottom:14px;border-bottom:1px solid rgba(226,198,140,.3);font-family:var(--display);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.hv3__blurb{font-style:italic;font-size:16.5px;line-height:1.55;color:rgba(243,235,221,.8);min-height:5em}
+.hv3__nav{display:flex;align-items:center;gap:16px;margin-top:18px;font-family:var(--display);font-size:11px;letter-spacing:.3em;color:var(--gold)}
+.hv3__nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(226,198,140,.55);background:none;color:var(--gold-hi);cursor:pointer;font-size:15px;transition:background .3s}
+.hv3__nav button:hover{background:rgba(226,198,140,.15)}
+.hv3__name,.hv3__cat,.hv3__blurb,.hv3__no em{transition:opacity .5s}
+.hv3.is-swap .hv3__name,.hv3.is-swap .hv3__cat,.hv3.is-swap .hv3__blurb,.hv3.is-swap .hv3__no em{opacity:0}
+
+/* ---------- phones ---------- */
+@media(max-width:860px){
+  .hv1{grid-template-columns:1fr;gap:44px;min-height:0;text-align:center}
+  .hv1__plate{justify-self:center;width:min(78vw,420px)}
+  .hv1__title{font-size:3rem}.hv1__index{margin-left:auto;margin-right:auto;text-align:left}
+  .hv3{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:0;gap:44px}
+  .hv3__left,.hv3__right{justify-self:center;text-align:center}.hv3__line{margin-left:auto;margin-right:auto}
+  .hv3__arch{width:min(74vw,360px)}.hv3__nav{justify-content:center}
+  .hv3__left .btn{display:none}
+}
+
+/* preview-only: switch between the three layouts */
+.layout-pick{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:4px;padding:6px 8px;background:rgba(30,6,12,.88);
+  border:1px solid rgba(226,198,140,.45);font-family:var(--display);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-hi)}
+.layout-pick span{padding:0 8px}
+.layout-pick a{display:grid;place-items:center;width:28px;height:28px;color:var(--gold-hi);font-size:12px;letter-spacing:0}
+html.L1 .layout-pick a[href$="1"],html.L2 .layout-pick a[href$="2"],html.L3 .layout-pick a[href$="3"]{background:var(--gold-hi);color:var(--oxblood)}
