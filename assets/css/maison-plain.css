@@ -1,0 +1,7 @@
+/* Luxe Bead Couture — "Maison, unframed". The dark Maison rooms (plum damask, olive moiré, marbled endpaper) with no carved frames:
+   each photograph is a mounted print, an ivory mat with a bevel edge, resting on the silk. Active when <html class="plain"> (?plain). */
+html.plain .gilt{border:0;border-image:none;
+  box-shadow:0 2px 3px rgba(12,2,4,.35),0 22px 38px -14px rgba(12,2,4,.7)}
+html.plain .gilt__mat{padding:calc(var(--mat) * 1.5);background-color:#F1E9DB;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+html.plain .g-side .gilt__mat{padding:calc(var(--mat) * 1.4)}
+html.plain .feature>.frame .frame__empty{border:0;border-image:none;outline:1px solid rgba(184,147,90,.0)}

@@ -5,7 +5,7 @@ html.light{--plum-wall:#C9DAE6;--gilt-foil:linear-gradient(176deg,#6E5A3E 0%,#A8
 
 /* hero: powder-blue damask, daylight instead of a spotlight */
 html.light .salon{color:var(--ink);
-  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 35%,rgba(60,90,120,.08)),url(../media/mat/damask-light.jpg) center/cover,var(--plum-wall)}
+  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 35%,rgba(60,90,120,.08)),url(../media/mat/damask-pearl.jpg) center/cover,var(--plum-wall)}
 html.light .salon::after{box-shadow:inset 0 0 160px rgba(50,80,110,.16)}
 html.light .salon__light{background:radial-gradient(ellipse at 50% 30%,rgba(255,252,246,.55),transparent 62%)}
 html.light .salon__kicker{color:var(--gold-lo)}
@@ -18,14 +18,14 @@ html.light .btn--gold:hover{background:var(--oxblood);color:var(--gold-hi);borde
 html.light .announce{background:#A9C3D6;color:#23344A}
 
 /* lookbook cover: pearl moiré */
-html.light .lb-cover{color:var(--ink);background:url(../media/mat/moire-light.jpg) center/cover}
+html.light .lb-cover{color:var(--ink);background:url(../media/mat/moire-pearl.jpg) center/cover}
 html.light .lb-cover__kicker,html.light .lb-cover__title em,html.light .lb-cover__orn{color:var(--gold-lo)}
 html.light .lb-cover__title{color:var(--oxblood)}
 html.light .lb-cover__hint{color:var(--ink-3)}
-html.light .lb-page::before,html.light .lb-end::before{background-image:url(../media/mat/marble-light.jpg)}
+html.light .lb-page::before,html.light .lb-end::before{background-image:url(../media/mat/marble-pearl.jpg)}
 
 /* categories: pale marbled endpaper */
-html.light .sec--marble{color:var(--ink);background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08)),url(../media/mat/marble-light.jpg) center/cover;
+html.light .sec--marble{color:var(--ink);background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08)),url(../media/mat/marble-pearl.jpg) center/cover;
   --ink:#3B2419;--ink-2:rgba(59,36,25,.8);--ink-3:rgba(59,36,25,.58)}
 html.light .sec--marble .row-head h2{color:var(--ink)}
 html.light .sec--marble .row-head h2 em,html.light .sec--marble .kicker{color:var(--gold-lo)}
@@ -34,7 +34,7 @@ html.light .sec--marble .link{color:var(--ink)}
 html.light .sec--marble .cat{background:#FBFAF7;box-shadow:0 18px 34px rgba(30,50,75,.22)}
 
 /* newsletter: pearl moiré */
-html.light .sec--moire{color:var(--ink);background:url(../media/mat/moire-light.jpg) center/cover;
+html.light .sec--moire{color:var(--ink);background:url(../media/mat/moire-pearl.jpg) center/cover;
   --ink:#3B2419;--ink-2:rgba(59,36,25,.8);--ink-3:rgba(59,36,25,.62)}
 html.light .sec--moire .d-m{color:var(--ink)}
 html.light .sec--moire .d-m em,html.light .sec--moire .kicker{color:var(--gold-lo)}
@@ -43,8 +43,8 @@ html.light .sec--moire .news input{color:var(--ink)}
 html.light .sec--moire .news input::placeholder{color:rgba(59,36,25,.5)}
 
 /* the maker + footer: powder-blue damask; footer a slate blue so its ivory type still reads */
-html.light .feature>.frame{background:url(../media/mat/damask-light.jpg) center/cover}
-html.light .footer{background:linear-gradient(rgba(74,104,132,.86),rgba(62,90,116,.9)),url(../media/mat/damask-light.jpg) center/cover}
+html.light .feature>.frame{background:url(../media/mat/damask-pearl.jpg) center/cover}
+html.light .footer{background:linear-gradient(rgba(74,104,132,.86),rgba(62,90,116,.9)),url(../media/mat/damask-pearl.jpg) center/cover}
 html.light .footer__mark{background:linear-gradient(176deg,#D9C8A6,#F4ECDA 40%,#CDB994 70%,#EFE4CC);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* pearl: the page base, mats and nav go cool white instead of warm ivory */

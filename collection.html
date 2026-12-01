@@ -14,8 +14,9 @@
 <link rel="stylesheet" href="assets/css/lbc.css">
 <link rel="stylesheet" href="assets/css/heirloom.css">
 <link rel="stylesheet" href="assets/css/maison.css">
-<link rel="stylesheet" href="assets/css/maison-light.css">
-<script>(function(){var h=document.documentElement,q=location.search,t;try{if(/[?&]light\b/.test(q))localStorage.lbcTheme="light";if(/[?&]dark\b/.test(q))localStorage.lbcTheme="dark";t=localStorage.lbcTheme}catch(e){t=/[?&]light\b/.test(q)?"light":""}if(t==="light")h.classList.add("light")})()</script>
+<link rel="stylesheet" href="assets/css/maison-light.css?v=2">
+<link rel="stylesheet" href="assets/css/maison-plain.css?v=1">
+<script>(function(){var h=document.documentElement,q=location.search,m=q.match(/[?&](light|dark|plain)\b/),t;try{if(m)localStorage.lbcTheme=m[1];t=localStorage.lbcTheme}catch(e){t=m&&m[1]}if(t==="light"||t==="plain")h.classList.add(t)})()</script>
 </head>
 <body>
 <main>
