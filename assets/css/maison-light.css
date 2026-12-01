@@ -1,23 +1,23 @@
 /* Luxe Bead Couture — "Maison, light". Same rooms, same frames and mounts; walls repapered in pale silk.
    Active when <html class="light"> (set by ?light, remembered per browser; ?dark switches back). */
 
-html.light{--plum-wall:#E9D8D0;--gilt-foil:linear-gradient(176deg,#6E5A3E 0%,#A89070 24%,#7C6648 46%,#B9A27E 60%,#6A5538 80%,#9C8564 100%)}
+html.light{--plum-wall:#C9DAE6;--gilt-foil:linear-gradient(176deg,#6E5A3E 0%,#A89070 24%,#7C6648 46%,#B9A27E 60%,#6A5538 80%,#9C8564 100%)}
 
-/* hero: blush-ivory damask, daylight instead of a spotlight */
+/* hero: powder-blue damask, daylight instead of a spotlight */
 html.light .salon{color:var(--ink);
-  background:linear-gradient(180deg,rgba(255,250,244,.25),rgba(255,250,244,0) 35%,rgba(120,80,70,.08)),url(../media/mat/damask-light.jpg) center/cover,var(--plum-wall)}
-html.light .salon::after{box-shadow:inset 0 0 160px rgba(120,80,70,.18)}
+  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 35%,rgba(60,90,120,.08)),url(../media/mat/damask-light.jpg) center/cover,var(--plum-wall)}
+html.light .salon::after{box-shadow:inset 0 0 160px rgba(50,80,110,.16)}
 html.light .salon__light{background:radial-gradient(ellipse at 50% 30%,rgba(255,252,246,.55),transparent 62%)}
 html.light .salon__kicker{color:var(--gold-lo)}
 html.light .salon__title{filter:drop-shadow(0 1px 0 rgba(255,250,240,.8))}
-html.light .gilt{box-shadow:0 26px 36px -18px rgba(90,50,40,.45),0 6px 12px rgba(90,50,40,.18)}
+html.light .gilt{box-shadow:0 26px 36px -18px rgba(30,50,75,.45),0 6px 12px rgba(30,50,75,.18)}
 html.light .btn--gold{color:var(--ink);border-color:var(--gold-lo);outline-color:rgba(138,116,86,.45)}
 html.light .btn--gold:hover{background:var(--oxblood);color:var(--gold-hi);border-color:var(--oxblood)}
 
-/* thin top bar: blush */
-html.light .announce{background:#E6D3CB;color:var(--ink)}
+/* thin top bar: powder blue */
+html.light .announce{background:#A9C3D6;color:#23344A}
 
-/* lookbook cover: pale sage moiré */
+/* lookbook cover: pearl moiré */
 html.light .lb-cover{color:var(--ink);background:url(../media/mat/moire-light.jpg) center/cover}
 html.light .lb-cover__kicker,html.light .lb-cover__title em,html.light .lb-cover__orn{color:var(--gold-lo)}
 html.light .lb-cover__title{color:var(--oxblood)}
@@ -25,15 +25,15 @@ html.light .lb-cover__hint{color:var(--ink-3)}
 html.light .lb-page::before,html.light .lb-end::before{background-image:url(../media/mat/marble-light.jpg)}
 
 /* categories: pale marbled endpaper */
-html.light .sec--marble{color:var(--ink);background:linear-gradient(rgba(250,244,236,.35),rgba(250,244,236,.35)),url(../media/mat/marble-light.jpg) center/cover;
+html.light .sec--marble{color:var(--ink);background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08)),url(../media/mat/marble-light.jpg) center/cover;
   --ink:#3B2419;--ink-2:rgba(59,36,25,.8);--ink-3:rgba(59,36,25,.58)}
 html.light .sec--marble .row-head h2{color:var(--ink)}
 html.light .sec--marble .row-head h2 em,html.light .sec--marble .kicker{color:var(--gold-lo)}
 html.light .sec--marble .row-head h2::after{background:var(--gold-lo)}
 html.light .sec--marble .link{color:var(--ink)}
-html.light .sec--marble .cat{background:#FBF6EE;box-shadow:0 18px 34px rgba(90,50,40,.18)}
+html.light .sec--marble .cat{background:#FBFAF7;box-shadow:0 18px 34px rgba(30,50,75,.22)}
 
-/* newsletter: pale sage moiré */
+/* newsletter: pearl moiré */
 html.light .sec--moire{color:var(--ink);background:url(../media/mat/moire-light.jpg) center/cover;
   --ink:#3B2419;--ink-2:rgba(59,36,25,.8);--ink-3:rgba(59,36,25,.62)}
 html.light .sec--moire .d-m{color:var(--ink)}
@@ -42,7 +42,13 @@ html.light .sec--moire .news form{border-color:rgba(59,36,25,.35)}
 html.light .sec--moire .news input{color:var(--ink)}
 html.light .sec--moire .news input::placeholder{color:rgba(59,36,25,.5)}
 
-/* the maker + footer: blush damask; footer a soft dusty rose so its ivory type still reads */
+/* the maker + footer: powder-blue damask; footer a slate blue so its ivory type still reads */
 html.light .feature>.frame{background:url(../media/mat/damask-light.jpg) center/cover}
-html.light .footer{background:linear-gradient(rgba(120,86,80,.84),rgba(110,78,72,.88)),url(../media/mat/damask-light.jpg) center/cover}
+html.light .footer{background:linear-gradient(rgba(74,104,132,.86),rgba(62,90,116,.9)),url(../media/mat/damask-light.jpg) center/cover}
 html.light .footer__mark{background:linear-gradient(176deg,#D9C8A6,#F4ECDA 40%,#CDB994 70%,#EFE4CC);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* pearl: the page base, mats and nav go cool white instead of warm ivory */
+html.light{--ivory:#F7F6F2;--ivory-2:#ECEEF0}
+html.light body{background-color:var(--ivory)}
+html.light .nav{background:color-mix(in srgb,#F7F6F2 95%,transparent)}
+html.light .gilt__mat,html.light .frame:has(>img){background-color:#F5F4F0}
