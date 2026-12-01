@@ -91,4 +91,4 @@ html.L2 .hv2{display:block}
   border:1px solid rgba(226,198,140,.45);font-family:var(--display);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-hi)}
 .layout-pick span{padding:0 8px}
 .layout-pick a{display:grid;place-items:center;width:28px;height:28px;color:var(--gold-hi);font-size:12px;letter-spacing:0}
-html.L1 .layout-pick a[href$="1"],html.L2 .layout-pick a[href$="2"],html.L3 .layout-pick a[href$="3"]{background:var(--gold-hi);color:var(--oxblood)}
+html.O1 .layout-pick a[href$="1"],html.O2 .layout-pick a[href$="2"],html.O3 .layout-pick a[href$="3"]{background:var(--gold-hi);color:var(--oxblood)}

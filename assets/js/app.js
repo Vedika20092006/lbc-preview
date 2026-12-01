@@ -236,13 +236,14 @@ function lookbook(){
         <a class="lb-page__link" href="piece.html?id=${p.id}">View the piece</a>
       </div></article>`; }).join("");
   const track = qs("[data-track]", root);
+  const flat = () => innerWidth <= 800 || document.documentElement.classList.contains("O1");  // option 1 reads top to bottom
   const size = () => {
-    if (innerWidth <= 800){ root.style.height = ""; track.style.transform = ""; return; }
+    if (flat()){ root.style.height = ""; track.style.transform = ""; return; }
     root.style.height = (track.scrollWidth - innerWidth + innerHeight) + "px";
   };
   size(); addEventListener("resize", size); addEventListener("load", size);
   scenesPush(() => {
-    if (innerWidth <= 800) return;
+    if (flat()) return;
     const r = root.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight);
     track.style.transform = `translate3d(${-clamp01(-r.top / span) * (track.scrollWidth - innerWidth)}px,0,0)`;
   });

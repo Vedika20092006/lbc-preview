@@ -18,7 +18,8 @@
 <link rel="stylesheet" href="assets/css/heirloom.css">
 <link rel="stylesheet" href="assets/css/maison.css">
 <link rel="stylesheet" href="assets/css/heroes.css">
-<script>(function(){var m=location.search.match(/layout=([123])/);document.documentElement.classList.add("L"+(m?m[1]:"1"))})()</script>
+<link rel="stylesheet" href="assets/css/options.css">
+<script>(function(){var h=document.documentElement,m=location.search.match(/(?:option|layout)=([123])/),o;try{if(m)localStorage.lbcOption=m[1];o=localStorage.lbcOption}catch(e){o=m&&m[1]}o=o||"1";h.classList.add("O"+o,"L"+o)})()</script>
 </head>
 <body>
 <main>
@@ -150,7 +151,7 @@
 </section>
 
 </main>
-<nav class="layout-pick" aria-label="Preview: choose a layout"><span>Layout</span><a href="?layout=1">1</a><a href="?layout=2">2</a><a href="?layout=3">3</a></nav>
+<nav class="layout-pick" aria-label="Preview: choose a layout"><span>Option</span><a href="?option=1">1</a><a href="?option=2">2</a><a href="?option=3">3</a></nav>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
 </body>

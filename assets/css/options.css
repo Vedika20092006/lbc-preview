@@ -1,0 +1,69 @@
+/* Three complete directions on the dark Maison colours. One rule each, applied to EVERY photograph on every page:
+   O1 · Hairline — no frames anywhere; one fine gold line standing off each photo. The lookbook reads top to bottom.
+   O2 · Gilt     — a carved gilt frame + ivory mat on every photo, hero included.
+   O3 · Arch     — every photo is an arched window with one gold line following the arch.
+   Set by ?option=1|2|3 (remembered across pages). No marbled strips between lookbook pages in any option. */
+
+:root{--line:rgba(184,147,90,.7);--line-dark:rgba(226,198,140,.6);--arch:999px 999px 0 0}
+.lb-page::before,.lb-end::before{display:none}
+
+/* ======================= O1 · HAIRLINE ======================= */
+/* lookbook + framed plates: frame and mat stripped, photo bare with one line */
+html.O1 .gilt{border:0;border-image:none;box-shadow:0 24px 44px -22px rgba(20,4,8,.5);outline:1px solid var(--line);outline-offset:12px}
+html.O1 .gilt__mat{padding:0;background:none;box-shadow:none}
+html.O1 .gilt__mat img{box-shadow:none}
+/* every other photo slot (categories, services, collection, piece pages) */
+html.O1 .frame:has(>img){overflow:visible;background:none;box-shadow:none;outline:1px solid var(--line);outline-offset:9px}
+html.O1 .frame>img{inset:0;width:100%;height:100%;box-shadow:none}
+html.O1 .product:hover .frame,html.O1 .cat:hover .frame,html.O1 .service:hover .frame{outline-color:var(--oxblood)}
+html.O1 .sec--marble .cat:hover .frame{outline-color:var(--gold-lo)}
+html.O1 .feature>.frame .frame__empty{border:0;border-image:none;background:rgba(243,235,221,.06);box-shadow:none;outline:1px solid var(--line-dark);outline-offset:12px;color:var(--gold-hi)}
+/* lookbook: a vertical catalogue, pieces alternating sides, divided by a centred gold rule */
+html.O1 .lookbook{height:auto!important;padding:0 0 clamp(60px,7vw,110px)}
+html.O1 .lookbook__pin{position:static;height:auto;overflow:visible;display:block}
+html.O1 .lookbook__track{display:block;transform:none!important;padding:0;overflow:visible}
+html.O1 .lb-cover{width:auto;min-height:0;padding:clamp(60px,7vw,100px) var(--pad)}
+html.O1 .lb-cover__hint{display:none}
+html.O1 .lb-page{width:auto;height:auto;max-width:1100px;margin:0 auto;padding:clamp(56px,6vw,96px) var(--pad);
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);scroll-snap-align:none}
+html.O1 .lb-page+.lb-page{border-top:0}
+html.O1 .lb-page+.lb-page::after{content:"";position:absolute;top:0;left:50%;width:min(240px,40%);height:1px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+html.O1 .lb-page:nth-of-type(even) .lb-page__plate{order:2}
+html.O1 .g-plate{width:100%;max-width:460px;justify-self:center}
+html.O1 .lb-end{width:auto;padding:20px var(--pad) 0}
+html.O1 .lb-end__engr{width:min(240px,50%)}
+@media(max-width:800px){
+  html.O1 .lookbook__track{display:block;overflow:visible}
+  html.O1 .lb-page{grid-template-columns:1fr;width:auto;gap:36px}
+  html.O1 .lb-page:nth-of-type(even) .lb-page__plate{order:0}
+  html.O1 .lb-cover{width:auto}
+}
+
+/* ======================= O2 · GILT ======================= */
+/* hero runway: each photo in the gilt frame with an ivory mat */
+html.O2 .hv2__item img{box-sizing:border-box;border:clamp(14px,1.4vw,22px) solid transparent;border-image:url(../media/mat/gilt.webp) 150 stretch;
+  padding:clamp(8px,.9vw,14px);background:#EFE6D6;outline:0;box-shadow:0 26px 40px -18px rgba(0,0,0,.75)}
+html.O2 .hv2__item:hover img{outline:0}
+/* every other photo slot gets the same frame around its mat */
+html.O2 .frame:has(>img){border:clamp(14px,1.4vw,22px) solid transparent;border-image:url(../media/mat/gilt.webp) 150 stretch;
+  box-shadow:0 22px 34px -18px rgba(30,10,10,.55)}
+html.O2 .cat .frame:has(>img){background:#EFE6D6 var(--grain)}
+/* lookbook pages: no strip; a faint gold rule between pages */
+html.O2 .lb-page+.lb-page::after,html.O3 .lb-page+.lb-page::after,html.O2 .lb-end::after,html.O3 .lb-end::after{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;
+  background:linear-gradient(180deg,transparent,var(--gold),transparent)}
+
+/* ======================= O3 · ARCH ======================= */
+html.O3 .gilt{border:0;border-image:none;border-radius:var(--arch);box-shadow:0 26px 44px -22px rgba(20,4,8,.55);outline:1px solid var(--line);outline-offset:12px}
+html.O3 .gilt__mat{padding:0;background:none;box-shadow:none;border-radius:var(--arch);overflow:hidden}
+html.O3 .gilt__mat img{aspect-ratio:4/5;box-shadow:none}
+html.O3 .frame:has(>img){overflow:hidden;border-radius:var(--arch);background:none;box-shadow:none;outline:1px solid var(--line);outline-offset:9px;aspect-ratio:4/5}
+html.O3 .frame>img{inset:0;width:100%;height:100%;box-shadow:none}
+html.O3 .product:hover .frame,html.O3 .cat:hover .frame,html.O3 .service:hover .frame{outline-color:var(--oxblood)}
+html.O3 .sec--marble .cat:hover .frame{outline-color:var(--gold-lo)}
+html.O3 .feature>.frame .frame__empty{border:0;border-image:none;border-radius:var(--arch);aspect-ratio:4/5;background:rgba(243,235,221,.06);box-shadow:none;
+  outline:1px solid var(--line-dark);outline-offset:12px;color:var(--gold-hi)}
+html.O3 .g-plate{width:min(46vh,380px)}
+/* room for the standing-off line inside the category cards */
+html.O1 .cat,html.O3 .cat{padding:24px 24px 26px}
+html.O1 .cat .frame,html.O3 .cat .frame{margin-bottom:12px}
