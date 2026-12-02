@@ -1,0 +1,30 @@
+/* Navneet's palette, laid over Maison: deep maroon (the damask walls), olive velvet, walnut wood, antique brass, vintage rug.
+   Brass is the metal of her work, so it carries the type, the plaque, the buttons and thin rules between rooms;
+   each other material gets one or two rooms only, so nothing is overdone. */
+:root{--brass-tex:url(../media/mat/brass.jpg);--brass:#A57C3E;--brass-hi:#D8B26A;--brass-lo:#6F5226;
+  --gold:#A9874E;--gold-hi:#D9BD84;--gold-lo:#7E6236}
+
+/* antique brass: the wordmark, the plaque, the gold buttons, and a thin brass strip where dark rooms begin and end */
+.salon__title,.footer__mark{background:var(--brass-tex) center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 1px rgba(0,0,0,.55)) contrast(1.15) brightness(1.15)}
+.plaque{background:linear-gradient(rgba(255,230,170,.12),rgba(40,20,0,.12)),var(--brass-tex) center/cover;color:#2A1806;
+  text-shadow:0 1px 0 rgba(255,225,160,.35);box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,230,170,.5),inset 0 -1px 0 rgba(40,20,0,.6)}
+.btn--gold{color:#2A1806;border-color:var(--brass-lo);outline-color:rgba(216,178,106,.55);
+  background:linear-gradient(rgba(255,230,170,.1),rgba(40,20,0,.1)),var(--brass-tex) center/cover}
+.btn--gold:hover{color:var(--gold-hi);background:var(--oxblood);border-color:var(--oxblood)}
+.salon,.sec--marble,.sec--moire,.lb-cover,.footer{position:relative}
+.salon::before,.sec--marble::before,.sec--moire::before,.footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:3;
+  background:var(--brass-tex) center/cover;box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.salon{border-bottom:3px solid var(--brass)}
+.announce{background:linear-gradient(rgba(42,8,14,.82),rgba(42,8,14,.82)),url(../media/mat/damask.jpg) center/cover;color:var(--gold-hi)}
+
+/* vintage rug: the soft light rooms (the promises row and the FAQ), very faint */
+.values,.faq{background:linear-gradient(rgba(243,235,221,.55),rgba(243,235,221,.55)),url(../media/mat/rug.jpg) center/cover}
+
+/* olive velvet: the lookbook cover and the letter */
+.lb-cover,.sec--moire{background:linear-gradient(rgba(24,26,10,.38),rgba(24,26,10,.38)),url(../media/mat/velvet.jpg) center/cover}
+
+/* walnut: the category cabinet and the footer */
+.sec--marble{background:linear-gradient(rgba(30,12,4,.25),rgba(30,12,4,.25)),url(../media/mat/walnut.jpg) center/cover}
+.sec--marble .cat{box-shadow:0 18px 34px rgba(10,4,0,.55)}
+.footer{background:linear-gradient(rgba(26,10,4,.55),rgba(26,10,4,.62)),url(../media/mat/walnut.jpg) center/cover}

@@ -17,49 +17,28 @@
 <link rel="stylesheet" href="assets/css/lbc.css">
 <link rel="stylesheet" href="assets/css/heirloom.css">
 <link rel="stylesheet" href="assets/css/maison.css">
-<link rel="stylesheet" href="assets/css/heroes.css">
 <link rel="stylesheet" href="assets/css/options.css">
-<script>(function(){var h=document.documentElement,m=location.search.match(/(?:option|layout)=([123])/),o;try{if(m)localStorage.lbcOption=m[1];o=localStorage.lbcOption}catch(e){o=m&&m[1]}o=o||"1";h.classList.add("O"+o,"L"+o)})()</script>
+<link rel="stylesheet" href="assets/css/palette.css">
+<script>document.documentElement.classList.add("O2")</script>
 </head>
 <body>
 <main>
 
-<!-- three hero layouts, one shown at a time: ?layout=1 (default) · 2 · 3 -->
-<section class="hv hv1" data-hero>
-  <div class="hv1__plate" data-h-stage></div>
-  <div class="hv1__text">
-    <p class="hv__kicker">Hand-beaded jewellery &nbsp;·&nbsp; Navneet Nishan</p>
-    <h1 class="hv1__title"><span>Luxe</span><span>Bead</span><span>Couture</span></h1>
-    <ol class="hv1__index" data-h-index></ol>
-    <a class="btn btn--gold" href="collection.html">Enter the collection</a>
-  </div>
-</section>
-
-<section class="hv hv2" data-hero>
-  <header class="hv2__head">
-    <p class="hv__kicker">Hand-beaded jewellery &nbsp;·&nbsp; Navneet Nishan</p>
-    <h1 class="hv2__title">Luxe Bead Couture</h1>
-    <p class="hv2__sub">Every piece made once, by her own hands</p>
+<section class="salon">
+  <div class="salon__light" aria-hidden="true"></div>
+  <header class="salon__head">
+    <p class="salon__kicker">Hand-beaded jewellery &nbsp;·&nbsp; Navneet Nishan</p>
+    <h1 class="salon__title">Luxe Bead Couture</h1>
   </header>
-  <div class="hv2__rail"><div class="hv2__track" data-runway></div></div>
-  <a class="btn btn--gold hv2__cta" href="collection.html">Enter the collection</a>
-</section>
-
-<section class="hv hv3" data-hero>
-  <div class="hv3__left">
-    <p class="hv__kicker">Hand-beaded jewellery</p>
-    <h1 class="hv3__title"><span>Luxe</span><span>Bead</span><span>Couture</span></h1>
-    <p class="hv3__line">By Navneet Nishan. Crystal and pearl, worked bead by bead, and never made twice.</p>
-    <a class="btn btn--gold" href="collection.html">Enter the collection</a>
+  <div class="salon__hang">
+    <a class="gilt g-side g-a" href="piece.html?id=topaz-rose"><span class="gilt__mat"><img src="assets/media/pieces/p84.jpg" alt="Topaz &amp; Rose Pearl, detail"></span></a>
+    <a class="gilt g-side g-b" href="piece.html?id=aqua-drop-earrings"><span class="gilt__mat"><img src="assets/media/pieces/p81.jpg" alt="Aqua Drop Earrings"></span></a>
+    <a class="gilt g-main" data-salon-link href="collection.html"><span class="gilt__mat" data-salon></span></a>
+    <a class="gilt g-side g-c" href="piece.html?id=aqua-drop"><span class="gilt__mat"><img src="assets/media/pieces/p80.jpg" alt="Aqua Drop"></span></a>
+    <a class="gilt g-side g-d" href="piece.html?id=amethyst-rose"><span class="gilt__mat"><img src="assets/media/pieces/p85.jpg" alt="Amethyst &amp; Rose Pearl"></span></a>
   </div>
-  <a class="hv3__arch" data-h-link href="collection.html"><span class="hv3__win" data-h-stage></span></a>
-  <div class="hv3__right">
-    <p class="hv3__no">No. <em data-h-no></em></p>
-    <h2 class="hv3__name" data-h-name></h2>
-    <p class="hv3__cat" data-h-cat></p>
-    <p class="hv3__blurb" data-h-blurb></p>
-    <div class="hv3__nav"><button type="button" data-h-prev aria-label="Previous piece">&larr;</button><span data-h-count></span><button type="button" data-h-next aria-label="Next piece">&rarr;</button></div>
-  </div>
+  <div class="plaque"><span class="plaque__no" data-salon-no></span><span class="plaque__name" data-salon-name></span><span class="plaque__cat" data-salon-cat></span></div>
+  <a class="btn btn--gold salon__cta" href="collection.html">Enter the collection</a>
 </section>
 
 <section class="values">
@@ -151,7 +130,6 @@
 </section>
 
 </main>
-<nav class="layout-pick" aria-label="Preview: choose a layout"><span>Option</span><a href="?option=1">1</a><a href="?option=2">2</a><a href="?option=3">3</a></nav>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
