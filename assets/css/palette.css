@@ -1,4 +1,4 @@
-/* Navneet's palette, laid over Maison: deep maroon (the damask walls), olive velvet, walnut wood, antique brass, vintage rug.
+/* Navneet's palette, laid over Maison: deep maroon (the damask walls), olive velvet, antique brass, vintage rug.
    Brass is the metal of her work, so it carries the type, the plaque, the buttons and thin rules between rooms;
    each other material gets one or two rooms only, so nothing is overdone. */
 :root{--brass-tex:url(../media/mat/brass.jpg);--brass:#A57C3E;--brass-hi:#D8B26A;--brass-lo:#6F5226;
@@ -21,10 +21,59 @@
 /* vintage rug: the soft light rooms (the promises row and the FAQ), very faint */
 .values,.faq{background:linear-gradient(rgba(243,235,221,.55),rgba(243,235,221,.55)),url(../media/mat/rug.jpg) center/cover}
 
-/* olive velvet: the lookbook cover and the letter */
-.lb-cover,.sec--moire{background:linear-gradient(rgba(24,26,10,.38),rgba(24,26,10,.38)),url(../media/mat/velvet.jpg) center/cover}
+/* olive velvet: the lookbook cover and the category cabinet */
+.lb-cover,.sec--marble{background:linear-gradient(rgba(20,22,8,.46),rgba(20,22,8,.46)),url(../media/mat/velvet.jpg) center/cover}
+.sec--marble .cat{box-shadow:0 18px 34px rgba(8,10,2,.55)}
 
-/* walnut: the category cabinet and the footer */
-.sec--marble{background:linear-gradient(rgba(30,12,4,.25),rgba(30,12,4,.25)),url(../media/mat/walnut.jpg) center/cover}
-.sec--marble .cat{box-shadow:0 18px 34px rgba(10,4,0,.55)}
-.footer{background:linear-gradient(rgba(26,10,4,.55),rgba(26,10,4,.62)),url(../media/mat/walnut.jpg) center/cover}
+/* deep maroon: the letter and the footer sit on the damask, darker than the hero wall */
+.sec--moire{background:linear-gradient(rgba(34,6,12,.6),rgba(34,6,12,.6)),url(../media/mat/damask.jpg) center/cover}
+.footer{background:linear-gradient(rgba(26,4,9,.8),rgba(26,4,9,.86)),url(../media/mat/damask.jpg) center/cover}
+
+/* ---------- legibility: every line of type clearly readable ---------- */
+:root{--ink:#26170F;--ink-2:rgba(38,23,15,.9);--ink-3:rgba(38,23,15,.78);--gold-lo:#6A4C20}
+.kicker{font-size:12px;color:var(--gold-lo)}
+.small{font-size:14px;color:var(--ink-2)}
+.nav__side a{font-size:12px;color:var(--ink)}
+.wordmark small{font-size:10px;color:var(--ink-2)}
+.value h3{font-size:13.5px;color:var(--ink)}
+.value p{font-size:17px;color:var(--ink-2)}
+.value svg{stroke:var(--gold-lo)}
+.lead,.lb-page__desc{color:var(--ink)}
+.lb-page__mat li{font-size:16px;color:var(--ink-2)}
+.lb-page__cat,.lb-page__no{font-size:11.5px;color:var(--gold-lo)}
+.service p{font-size:15px;color:var(--ink-2)}
+.product__sub,.product__price{font-size:13px;color:var(--ink-2)}
+.faq summary{font-size:15px;color:var(--ink)}
+.faq p{font-size:17px;color:var(--ink-2)}
+.cat__caps{font-size:12px;color:var(--ink-2)!important}
+.cat__script{color:var(--oxblood)}
+.d-xl em,.d-l em,.d-m em,.row-head h2 em{color:var(--gold-lo)}
+/* on the dark rooms: ivory type, light brass accents */
+.salon__kicker,.lb-cover__kicker,.lb-cover__title em,.sec--marble .row-head h2 em,.sec--marble .kicker,.sec--moire .kicker,.sec--moire .d-m em{color:#EBD3A0}
+.salon__title,.footer__mark{background:linear-gradient(rgba(255,226,160,.28),rgba(255,226,160,.28)),var(--brass-tex) center/cover;-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.75)) brightness(1.2)}
+.lb-cover__title,.sec--marble .row-head h2,.sec--moire .d-m{color:#F8F1E4}
+.lb-cover__hint{color:rgba(248,241,228,.9);font-size:11px}
+.sec--marble .link{color:#F8F1E4}
+.sec--moire{--ink:#F8F1E4;--ink-2:rgba(248,241,228,.92);--ink-3:rgba(248,241,228,.85)}
+.sec--moire .small{color:rgba(248,241,228,.92)}
+.sec--moire .news form{border-color:rgba(235,211,160,.8)}
+.sec--moire .news input{color:#F8F1E4;font-size:16px}.sec--moire .news input::placeholder{color:rgba(248,241,228,.75)}
+.sec--moire .news button{color:#EBD3A0}
+.plaque__cat{font-size:10.5px;opacity:1}
+.announce{color:#EBD3A0;font-size:11px}
+.footer{--ink:#F8F1E4;--ink-2:rgba(248,241,228,.9);--ink-3:rgba(248,241,228,.8);color:#F8F1E4}
+.footer h4{color:#EBD3A0;font-size:12px}
+.footer a{color:rgba(248,241,228,.92)}
+.footer__base,.footer__base a{color:rgba(248,241,228,.8);font-size:12px}
+.feature__text{--ink:#26170F;--ink-2:rgba(38,23,15,.9)}
+.feature__text .credits{color:var(--ink-2)}
+.product__tag{color:var(--ink)}
+/* the category cards are ivory inside a dark band: give them their own dark ink */
+.sec--marble .cat{--ink:#26170F;--ink-2:rgba(38,23,15,.9);--ink-3:rgba(38,23,15,.8)}
+.sec--marble .cat__label{color:#26170F!important}
+.sec--marble .cat__caps{color:#4A3220!important}
+html.O2 .cat .frame{margin-bottom:16px}
+.footer a{font-size:14px}
+.footer h4{font-size:12.5px}
+.product__meta,.product__meta *{color:#6A4C20!important;font-size:12.5px}

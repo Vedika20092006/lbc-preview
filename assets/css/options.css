@@ -43,7 +43,7 @@ html.O1 .lb-end__engr{width:min(240px,50%)}
 /* ======================= O2 · DAINTY GILT ======================= */
 /* a slender twisted-ribbon gilt moulding with carved roses at the corners (9-slice, edges repeat so the twist never stretches)
    and a separate rose-and-bow crest centred on the top edge, sized from the same border width so it always matches */
-html.O2{--fr:url(../media/mat/frame-dainty.webp?v=3) 72 round;--crest:url(../media/mat/frame-crest.webp?v=2) center/contain no-repeat}
+html.O2{--fr:url(../media/mat/frame-dainty.webp?v=4) 72 stretch;--crest:url(../media/mat/frame-crest.webp?v=4) center/contain no-repeat}
 html.O2 .gilt{--gw:clamp(18px,1.8vw,26px);--mat:clamp(14px,1.6vw,24px);border-width:var(--gw);border-image:var(--fr);
   box-shadow:0 22px 38px -20px rgba(12,2,4,.6)}
 html.O2 .g-side{--gw:clamp(13px,1.2vw,17px);--mat:clamp(9px,1vw,14px)}
