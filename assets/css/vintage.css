@@ -1,125 +1,71 @@
-/* Three more-vintage treatments over the settled design (salon wall, brass rose frames, maroon / olive velvet / brass / rug).
-   html.V1 Parlour · html.V2 Archive · html.V3 Theatre. Set by ?vintage=1|2|3 (0 = as it was), remembered across pages.
-   Her photographs are never tinted or altered in any of them. */
+/* Three 90s floral-vintage treatments over the settled design (salon wall, brass rose frames, maroon / olive velvet / brass).
+   Real-looking textile and paper materials only — no props. Her photographs are never tinted.
+   html.V1 Rose chintz · html.V2 Pressed flowers · html.V3 Lace & toile.  ?vintage=0|1|2|3, remembered across pages. */
 
-/* ======================= V1 · VICTORIAN PARLOUR =======================
-   the frames hang on brass picture wire from a picture rail; panelled wainscot below; lamplight */
-html.V1 .salon{background:
-    linear-gradient(180deg,rgba(20,4,8,.2),rgba(20,4,8,0) 30%,rgba(20,4,8,.3)),
-    url(../media/mat/damask.jpg) center/cover,var(--plum-wall);padding-top:clamp(60px,6vw,90px);padding-bottom:0}
-/* the picture rail: a brass moulding across the top of the wall */
-html.V1 .salon__light{top:0;left:0;width:100%;height:14px;transform:none;z-index:3;
-  background:linear-gradient(180deg,rgba(255,230,170,.35),rgba(40,20,0,.4)),var(--brass-tex) center/cover;
-  box-shadow:0 3px 6px rgba(0,0,0,.55),0 14px 0 -10px rgba(0,0,0,.25)}
-/* picture wire: one cord up to the rail, splitting to the frame's two corners */
-html.V1 .salon__hang .gilt::before{content:"";position:absolute;left:50%;bottom:calc(100% + var(--gw));width:62%;height:1200px;transform:translateX(-50%);
-  pointer-events:none;z-index:-1;
-  background:
-    linear-gradient(90deg,transparent calc(50% - .75px),rgba(214,176,108,.85) calc(50% - .75px),rgba(214,176,108,.85) calc(50% + .75px),transparent calc(50% + .75px)) top/100% calc(100% - 60px) no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 L50 0 L100 60' fill='none' stroke='%23D6B06C' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") bottom/100% 60px no-repeat}
-html.V1 .salon__hang .gilt{z-index:1}
-html.V1 .salon__head{position:relative;z-index:2}
-/* small brass hook where the wire meets the frame top */
-html.V1 .salon__hang{position:relative}
-/* the wainscot: dado panels with a brass chair rail, the plaque mounted on it */
-html.V1 .salon::after{box-shadow:inset 0 0 160px rgba(10,1,4,.6)}
-html.V1 .salon .plaque{margin-top:clamp(36px,4vw,56px)}
-html.V1 .salon__cta{margin-bottom:clamp(36px,4vw,52px)}
-html.V1 .salon{position:relative}
-html.V1 .salon>.plaque,html.V1 .salon>.salon__cta{position:relative;z-index:2}
-html.V1 .salon{background-color:#2A070E}
-html.V1 .salon:has(.plaque){
-  background-image:
-    linear-gradient(180deg,rgba(255,230,170,.3),rgba(40,20,0,.45)),
-    repeating-linear-gradient(90deg,transparent 0 22px,rgba(0,0,0,.28) 22px 23px,rgba(214,176,108,.22) 23px 24px,transparent 24px calc(25% - 24px),rgba(214,176,108,.22) calc(25% - 24px) calc(25% - 23px),rgba(0,0,0,.28) calc(25% - 23px) calc(25% - 22px),transparent calc(25% - 22px) 25%),
-    linear-gradient(180deg,#3A0B14,#25060C),
-    linear-gradient(180deg,rgba(20,4,8,.2),rgba(20,4,8,0) 30%,rgba(20,4,8,.3)),
-    url(../media/mat/damask.jpg);
-  background-size:100% 9px,100% 150px,100% 190px,100% 100%,cover;
-  background-position:center calc(100% - 181px),center calc(100% - 20px),bottom,center,center;
-  background-repeat:no-repeat}
-/* lamplight on the light rooms: a warm glow, darker corners */
-html.V1 .values,html.V1 .faq,html.V1 .sec:not(.sec--marble):not(.sec--moire){box-shadow:inset 0 0 140px rgba(90,50,20,.16)}
+:root{--lace:url(../media/mat/lace.webp)}
+.lace-edge{position:relative}
 
-/* ======================= V2 · ANTIQUE CATALOGUE =======================
-   aged laid paper with foxing, torn deckled edges into the dark rooms, "Lot" numbering, sepia ink */
-html.V2 body,html.V2 .values,html.V2 .faq,html.V2 .lookbook,html.V2 .feature,html.V2 .feature__text,html.V2 .sec:not(.sec--marble):not(.sec--moire){
-  background:linear-gradient(rgba(246,238,222,.18),rgba(246,238,222,.18)),url(../media/mat/paper.jpg) center/cover;background-attachment:scroll}
-html.V2 body{background-attachment:fixed}
-html.V2{--ink:#2B1A0E;--ink-2:rgba(43,26,14,.9)}
-/* torn paper hanging into each dark room, and torn again where it ends */
-html.V2 .sec--marble,html.V2 .sec--moire,html.V2 .lb-cover{position:relative}
-html.V2 .sec--marble::after,html.V2 .sec--moire::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;z-index:3;pointer-events:none;
-  background:url(../media/mat/torn-bottom.png) center bottom/auto 28px repeat-x}
-html.V2 .sec--marble::before,html.V2 .sec--moire::before,html.V2 .footer::before{top:-1px;height:28px;box-shadow:none;
-  background:url(../media/mat/torn-top.png) center top/auto 28px repeat-x}
-html.V2 .salon{border-bottom:0}
-html.V2 .salon::before{display:none}
-html.V2 .salon>.salon__cta{margin-bottom:10px}
-html.V2 .salon{padding-bottom:clamp(60px,6vw,86px)}
-html.V2 .salon .salon__light{display:none}
-html.V2 .salon{box-shadow:none}
-html.V2 .salon::after{box-shadow:inset 0 0 180px rgba(10,1,4,.65)}
-html.V2 .salon{-webkit-mask:none}
-html.V2 .values{border-top:0}
-html.V2 .values::before{top:24px}
-/* catalogue numbering: "Lot" instead of "No." */
-html.V2 .lb-page__no{font-size:0!important;letter-spacing:0}
-html.V2 .lb-page__no::before{content:"Lot";font-size:12px;letter-spacing:.3em;text-transform:uppercase}
-/* mats turn to old card; hairline sepia ruling on the catalogue pages */
-html.V2 .gilt__mat,html.V2 .frame:has(>img){background-color:#EADCC0}
-html.V2 .lb-page__text{padding:26px 28px;border:1px solid rgba(90,60,30,.45);outline:1px solid rgba(90,60,30,.25);outline-offset:5px;background:rgba(250,243,228,.35)}
-html.V2 .lb-page__cat{border-bottom-style:dotted}
-html.V2 .row-head h2::after{background:none;content:"❦";font-size:18px;line-height:1;color:var(--gold-lo);height:auto;width:auto}
-html.V2 .sec--marble .row-head h2::after{color:#EBD3A0}
-html.V2 .sec--marble .cat,html.V2 .cat{background:#EFE3CA url(../media/mat/paper.jpg) center/cover}
+/* ======================= V1 · ROSE CHINTZ =======================
+   a cabbage-rose chintz wall behind the frames, faded rosebud cotton in the light rooms, lace trim where rooms meet */
+html.V1 .salon{background:linear-gradient(180deg,rgba(28,4,10,.42),rgba(28,4,10,.28) 40%,rgba(28,4,10,.5)),url(../media/mat/chintz.jpg) center/cover,var(--plum-wall)}
+html.V1 .salon::after{box-shadow:inset 0 0 200px rgba(10,1,4,.7)}
+html.V1 .values,html.V1 .faq,html.V1 .lookbook,html.V1 .sec:not(.sec--marble):not(.sec--moire),html.V1 .feature__text{
+  background:linear-gradient(rgba(246,238,224,.72),rgba(246,238,224,.72)),url(../media/mat/ditsy.jpg) center/700px auto}
+html.V1 .sec--moire,html.V1 .footer{background:linear-gradient(rgba(28,4,10,.66),rgba(28,4,10,.72)),url(../media/mat/chintz.jpg) center/cover}
+html.V1 .feature>.frame{background:linear-gradient(rgba(28,4,10,.4),rgba(28,4,10,.4)),url(../media/mat/chintz.jpg) center/cover}
+/* lace trim hanging from the bottom of the hero and the top of the footer */
+html.V1 .salon{border-bottom:0;margin-bottom:0}
+html.V1 .values{position:relative}
+html.V1 .values::before{content:"";position:absolute;left:0;right:0;top:-2px;height:clamp(40px,3.8vw,54px);border:0;z-index:3;
+  background:var(--lace) center top/auto 100% repeat-x;filter:drop-shadow(0 2px 2px rgba(40,10,10,.35))}
+html.V1 .values::after{top:auto;bottom:14px}
+html.V1 .footer::before{height:clamp(40px,3.8vw,54px);background:var(--lace) center top/auto 100% repeat-x;box-shadow:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
 
-/* ======================= V3 · 1940s THEATRE =======================
-   a velvet swag with brass fringe and tassels across the top of the hero, a spotlight on the centre frame,
-   fine film grain over the whole house */
-html.V3 .salon{padding-top:clamp(150px,15vw,220px)}
-html.V3 .salon__light{left:0;top:0;width:100%;height:auto;aspect-ratio:1600/390;transform:none;z-index:3;
-  background:url(../media/mat/curtain.webp) center top/100% auto no-repeat;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
-@media(max-width:800px){html.V3 .salon{padding-top:96px}}
-/* the spotlight: a soft cone from above onto the centre frame */
-html.V3 .salon__hang{position:relative}
-html.V3 .salon__hang::before{content:"";position:absolute;left:50%;top:-40%;width:min(70vw,900px);height:150%;transform:translateX(-50%);pointer-events:none;z-index:0;
-  background:radial-gradient(ellipse 50% 60% at 50% 62%,rgba(255,228,170,.22),transparent 70%);
-  clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);filter:blur(6px)}
-html.V3 .salon::after{box-shadow:inset 0 0 240px rgba(5,0,2,.85)}
-/* film grain over the whole house (pointer-safe, very faint) */
-html.V3 body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grain 1.2s steps(6) infinite}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
-@media(prefers-reduced-motion:reduce){html.V3 body::after{animation:none}}
-/* programme-style headings: a thin brass rule above and below */
-html.V3 .row-head h2,html.V3 .lb-cover__title{border-top:1px solid rgba(169,135,78,.6);border-bottom:1px solid rgba(169,135,78,.6);padding:14px 0 10px}
-html.V3 .sec--marble .row-head h2{border-color:rgba(235,211,160,.6)}
+/* ======================= V2 · PRESSED FLOWERS =======================
+   the damask wall stays; pressed roses and leaves are tucked into corners, as if kept between pages of an old book */
+html.V2 .values,html.V2 .faq,html.V2 .lookbook,html.V2 .sec:not(.sec--marble):not(.sec--moire),html.V2 .feature__text{
+  background:linear-gradient(rgba(247,240,228,.82),rgba(247,240,228,.82)),url(../media/mat/ditsy.jpg) center/600px auto}
+/* a spray on the corner of the centre frame */
+html.V2 .g-main::before{content:"";position:absolute;left:calc(-1 * var(--gw) - 34px);top:calc(-1 * var(--gw) - 30px);width:clamp(120px,12vw,190px);aspect-ratio:700/678;z-index:5;
+  background:url(../media/mat/pressed.webp) left top/contain no-repeat;pointer-events:none;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.35))}
+/* sprays in the corners of the light rooms */
+html.V2 .intro::before,html.V2 .faq .wrap::before,html.V2 .feature__text::before,html.V2 .lb-end::after{content:"";position:absolute;width:clamp(110px,11vw,170px);aspect-ratio:700/678;
+  background:url(../media/mat/pressed.webp) left top/contain no-repeat;pointer-events:none;opacity:.92}
+html.V2 .intro::before{left:-10px;top:-30px}
+html.V2 .faq .wrap{position:relative}
+html.V2 .faq .wrap::before{right:0;top:-20px;transform:scaleX(-1)}
+html.V2 .feature__text{position:relative}
+html.V2 .feature__text::before{right:10px;bottom:10px;transform:rotate(180deg)}
+html.V2 .lb-end::after{left:30px;top:30px}
+html.V2 .intro__engr{opacity:.35}
+/* lookbook pages get one small spray each, alternating corners */
+html.V2 .lb-page::after{content:"";position:absolute;width:clamp(80px,7vw,110px);aspect-ratio:700/678;right:clamp(30px,3vw,50px);top:12%;
+  background:url(../media/mat/pressed.webp) left top/contain no-repeat;transform:scaleX(-1);pointer-events:none;opacity:.9}
+html.V2 .lb-page:nth-of-type(even)::after{top:auto;bottom:12%;transform:rotate(180deg)}
+@media(max-width:800px){html.V2 .g-main::before{left:-18px;top:-18px;width:100px}html.V2 .lb-page::after{display:none}}
+
+/* ======================= V3 · LACE & TOILE =======================
+   burgundy rose toile on the light rooms, cream crochet lace edging the dark rooms, lace along the category cards */
+html.V3 .values,html.V3 .faq,html.V3 .lookbook,html.V3 .sec:not(.sec--marble):not(.sec--moire),html.V3 .feature__text{
+  background:linear-gradient(rgba(248,240,226,.88),rgba(248,240,226,.88)),url(../media/mat/toile.jpg) center/900px auto}
+html.V3 .salon{border-bottom:0}
+html.V3 .sec--marble,html.V3 .sec--moire,html.V3 .footer{position:relative}
+html.V3 .values{position:relative}
+html.V3 .values::before,html.V3 .sec--marble::after,html.V3 .sec--moire::after{content:"";position:absolute;left:0;right:0;height:clamp(40px,3.8vw,54px);z-index:3;border:0;
+  background:var(--lace) center top/auto 100% repeat-x;filter:drop-shadow(0 2px 2px rgba(40,10,10,.35));pointer-events:none}
+html.V3 .values::before{top:-2px}
+html.V3 .values::after{top:auto;bottom:14px}
+html.V3 .sec--marble::after,html.V3 .sec--moire::after{bottom:calc(-1 * clamp(40px,3.8vw,54px) + 2px)}
+html.V3 .sec--marble::before,html.V3 .sec--moire::before,html.V3 .footer::before{display:none}
+html.V3 .sec--marble .cat{position:relative;margin-bottom:22px}
+html.V3 .sec--marble .cat::after{content:"";position:absolute;left:0;right:0;bottom:calc(-1 * clamp(26px,2.4vw,34px) + 1px);height:clamp(26px,2.4vw,34px);
+  background:var(--lace) center top/auto 100% repeat-x;pointer-events:none}
+html.V3 .feature>.frame{background:linear-gradient(rgba(28,4,10,.35),rgba(28,4,10,.35)),url(../media/mat/damask.jpg) center/cover}
 
 /* preview-only switcher */
 .vintage-pick{position:fixed;left:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:2px;padding:6px 8px;background:rgba(30,6,12,.92);
-  border:1px solid rgba(214,176,108,.6);font-family:var(--display);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#EBD3A0}
+  border:1px solid rgba(214,176,108,.6);font-family:var(--display);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#EBD3A0}
 .vintage-pick span{padding:0 8px}
-.vintage-pick a{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;color:#EBD3A0;font-size:11px;letter-spacing:.1em}
+.vintage-pick a{display:grid;place-items:center;min-width:28px;height:28px;padding:0 7px;color:#EBD3A0;font-size:10.5px;letter-spacing:.1em;white-space:nowrap}
 .vintage-pick a.on{background:#EBD3A0;color:#3A0D16}
-
-/* --- fixes: V1 rail sits just above the frames, wires never cross the title; V3 curtain clear of the title --- */
-html.V1 .salon__light{display:none}
-html.V1 .salon__hang{padding-top:clamp(70px,7vw,100px);margin-top:clamp(10px,1.4vw,20px);clip-path:inset(0 -100vw -400px -100vw)}
-html.V1 .salon__hang::after{content:"";position:absolute;left:calc(50% - 50vw);right:calc(50% - 50vw);top:0;height:12px;z-index:5;
-  background:linear-gradient(180deg,rgba(255,230,170,.35),rgba(40,20,0,.45)),var(--brass-tex) center/cover;box-shadow:0 3px 6px rgba(0,0,0,.55)}
-html.V1 .g-a,html.V1 .g-c,html.V1 .g-main{z-index:2}
-html.V1 .g-b,html.V1 .g-d{z-index:1}
-@media(max-width:800px){html.V1 .salon__hang{padding-top:60px}}
-html.V3 .salon{padding-top:clamp(250px,22vw,310px)}
-html.V3 .salon__light{aspect-ratio:auto;height:clamp(200px,19vw,270px);background:url(../media/mat/curtain.webp) center top/auto 100% repeat-x}
-@media(max-width:800px){html.V3 .salon{padding-top:150px}html.V3 .salon__light{height:130px}}
-html.V1 .g-b::before,html.V1 .g-d::before{height:clamp(46px,4.4vw,64px)!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 L50 0 L100 60' fill='none' stroke='%23D6B06C' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") bottom/100% 100% no-repeat!important}
-@media(max-width:800px){
-  html.V1 .g-a::before,html.V1 .g-c::before{height:44px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 L50 0 L100 60' fill='none' stroke='%23D6B06C' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") bottom/100% 100% no-repeat!important}
-  .vintage-pick{left:8px;right:8px;bottom:8px;justify-content:center;font-size:9px;letter-spacing:.12em}
-  .vintage-pick span{display:none}
-  .vintage-pick a{font-size:10px;padding:0 5px}
-}
-.vintage-pick a{white-space:nowrap}
+@media(max-width:800px){.vintage-pick{left:6px;right:6px;bottom:8px;justify-content:center}.vintage-pick span{display:none}.vintage-pick a{font-size:9.5px;padding:0 5px;letter-spacing:.04em}}
