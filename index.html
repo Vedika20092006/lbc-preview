@@ -19,6 +19,10 @@
 <link rel="stylesheet" href="assets/css/maison.css">
 <link rel="stylesheet" href="assets/css/options.css">
 <link rel="stylesheet" href="assets/css/palette.css">
+<link rel="stylesheet" href="assets/css/vintage.css">
+<script>(function(){var h=document.documentElement,m=location.search.match(/vintage=([0-3])/),v;try{if(m)localStorage.lbcVintage=m[1];v=localStorage.lbcVintage}catch(e){v=m&&m[1]}v=v||"0";if(v!=="0")h.classList.add("V"+v);
+document.addEventListener("DOMContentLoaded",function(){var n=document.createElement("nav");n.className="vintage-pick";n.setAttribute("aria-label","Preview: vintage options");
+n.innerHTML="<span>Vintage</span>"+[["0","As is"],["1","Parlour"],["2","Catalogue"],["3","Theatre"]].map(function(o){return '<a href="?vintage='+o[0]+'"'+(o[0]===v?' class="on"':'')+'>'+o[1]+'</a>'}).join("");document.body.appendChild(n)})})()</script>
 <script>document.documentElement.classList.add("O2")</script>
 </head>
 <body>
