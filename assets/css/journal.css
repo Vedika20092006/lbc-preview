@@ -1,0 +1,191 @@
+/* The Rose Journal — a 90s floral-vintage magazine homepage. Light colourway by default; html.dark for the deep one.
+   Old-style printed type (IM Fell), rosebud cotton and toile grounds, lace edges, pressed flowers,
+   and three photo mounts: scalloped card, oval cameo, lace-hemmed print. Her photographs are never tinted. */
+
+:root{
+  --paper:#F6EEE3; --paper-2:#EFE3D4; --rose:#C9989A; --rose-deep:#8E3A48; --wine:#5E1A26; --sage:#8C9473; --brass:#A9874E;
+  --ink:#2E1A14; --ink-2:rgba(46,26,20,.86); --ink-3:rgba(46,26,20,.72); --rule:rgba(142,58,72,.35);
+  --ground:linear-gradient(rgba(246,238,227,.84),rgba(246,238,227,.84)),url(../media/mat/ditsy.jpg) center/620px auto;
+  --ground-2:linear-gradient(rgba(246,238,227,.9),rgba(246,238,227,.9)),url(../media/mat/toile.jpg) center/900px auto;
+  --band:linear-gradient(rgba(201,152,154,.3),rgba(201,152,154,.3)),linear-gradient(rgba(246,238,227,.55),rgba(246,238,227,.55)),url(../media/mat/chintz.jpg) center/cover;
+  --mat:#F3E7DA; --head:'IM Fell English',Georgia,serif; --sc:'IM Fell English SC','IM Fell English',Georgia,serif; --body:'Cormorant Garamond',Georgia,serif;
+  --pad:clamp(16px,4vw,56px); --ease:cubic-bezier(.2,.7,.2,1)
+}
+html.dark{
+  --paper:#2A0910; --paper-2:#34101A; --rose:#D7A9A6; --rose-deep:#E3B9B3; --wine:#F1DCCB; --brass:#D2B47A;
+  --ink:#F4E9DC; --ink-2:rgba(244,233,220,.9); --ink-3:rgba(244,233,220,.78); --rule:rgba(215,169,166,.4);
+  --ground:linear-gradient(rgba(36,7,13,.84),rgba(36,7,13,.84)),url(../media/mat/chintz.jpg) center/900px auto;
+  --ground-2:linear-gradient(rgba(30,6,11,.9),rgba(30,6,11,.9)),url(../media/mat/toile.jpg) center/900px auto;
+  --band:linear-gradient(rgba(20,4,8,.55),rgba(20,4,8,.6)),url(../media/mat/chintz.jpg) center/cover;
+  --mat:#F3E7DA
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);background-attachment:fixed;color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.label{margin:0;font-family:var(--sc);font-size:14px;letter-spacing:.14em;color:var(--rose-deep)}
+.h-big{margin:.15em 0 0;font-family:var(--head);font-weight:400;font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.05;color:var(--wine)}
+.h-big em,.h-italic{font-style:italic}
+.h-italic{margin:.2em 0 .5em;font-family:var(--head);font-weight:400;font-size:clamp(1.6rem,2.4vw,2.1rem);line-height:1.15;color:var(--wine)}
+.fleuron{display:block;margin-top:10px;font-size:22px;color:var(--brass)}
+.sec-head{text-align:center;margin-bottom:clamp(34px,4vw,60px)}
+.ink-link{display:inline-block;margin-top:14px;font-family:var(--sc);font-size:15px;letter-spacing:.12em;color:var(--rose-deep);border-bottom:1px solid currentColor;padding-bottom:2px}
+.ink-link:hover{color:var(--wine)}
+
+/* lace trim */
+.lace{height:clamp(34px,3.4vw,48px);background:url(../media/mat/lace.webp) center top/auto 100% repeat-x;filter:drop-shadow(0 2px 2px rgba(60,20,20,.25))}
+.lace--top{transform:scaleY(-1)}
+
+/* ---------- masthead ---------- */
+.mast{text-align:center;padding:18px var(--pad) 0;background:var(--ground-2);position:relative}
+.mast__strip{display:flex;justify-content:center;gap:clamp(14px,4vw,60px);padding:8px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  font-family:var(--sc);font-size:13px;letter-spacing:.16em;color:var(--ink-2)}
+.mast__title{margin:clamp(20px,3vw,34px) 0 0;font-family:var(--head);font-weight:400;font-size:clamp(3rem,9.4vw,8.4rem);line-height:.92;letter-spacing:-.01em;color:var(--wine)}
+.mast__sub{margin:10px 0 0;font-family:var(--head);font-style:italic;font-size:clamp(1.1rem,1.8vw,1.5rem);color:var(--ink-2)}
+.mast__sub em{color:var(--rose-deep)}
+.mast__nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px clamp(18px,3vw,44px);margin:clamp(18px,2vw,26px) auto 0;padding:10px 0;max-width:900px;
+  border-top:3px double var(--rule);border-bottom:3px double var(--rule);font-family:var(--sc);font-size:15px;letter-spacing:.12em}
+.mast__nav a:hover{color:var(--rose-deep)}
+.mast .lace{margin:18px calc(-1 * var(--pad)) 0}
+
+/* ---------- photo mounts ---------- */
+/* scalloped card: a cream card with a scalloped edge, the photograph inset with one fine rose line */
+.scallop{display:block;position:relative;padding:clamp(22px,2.4vw,32px);background:#EAD2C6;
+  -webkit-mask:radial-gradient(13px at 13px 13px,#000 98%,#0000) round -13px -13px/26px 26px,linear-gradient(#000 0 0) center/calc(100% - 26px) calc(100% - 26px) no-repeat;
+          mask:radial-gradient(13px at 13px 13px,#000 98%,#0000) round -13px -13px/26px 26px,linear-gradient(#000 0 0) center/calc(100% - 26px) calc(100% - 26px) no-repeat}
+html.dark .scallop{background:#EAD2C6}
+.cover__plate,.spread__plates{filter:drop-shadow(0 14px 16px rgba(60,20,20,.25))}
+.scallop__img{display:grid;outline:1px solid rgba(142,58,72,.45);outline-offset:6px}
+.scallop__img img{grid-area:1/1;width:100%;aspect-ratio:1;object-fit:cover}
+/* oval cameo: one fine brass line following the oval */
+.oval{display:block;position:relative;border-radius:50%;overflow:hidden;aspect-ratio:4/5;outline:1px solid var(--brass);outline-offset:9px;box-shadow:0 18px 30px -14px rgba(60,20,20,.45)}
+.oval img{width:100%;height:100%;object-fit:cover}
+/* lace-hemmed print */
+.hem{display:block;position:relative;padding:14px 14px 0;background:var(--mat);box-shadow:0 16px 28px -14px rgba(60,20,20,.4)}
+.hem__img{display:block;outline:1px solid rgba(142,58,72,.4);outline-offset:5px}
+.hem__img img{width:100%;aspect-ratio:1;object-fit:cover}
+.hem::after{content:"";display:block;height:clamp(30px,3vw,40px);margin:14px -14px -1px;background:url(../media/mat/lace.webp) center top/auto 100% repeat-x;transform:translateY(100%)}
+
+/* ---------- cover ---------- */
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(50px,6vw,90px)}
+.cover__contents ol{list-style:none;margin:14px 0 0;padding:0}
+.cover__contents li{border-bottom:1px dotted var(--rule)}
+.cover__contents a{display:flex;align-items:baseline;gap:10px;padding:11px 0}
+.cover__contents .r{width:32px;font-family:var(--head);font-style:italic;color:var(--brass)}
+.cover__contents .n{font-family:var(--head);font-style:italic;font-size:1.2rem;color:var(--ink)}
+.cover__contents .dots{flex:1}
+.cover__contents .pg{font-family:var(--sc);font-size:14px;color:var(--ink-3)}
+.cover__contents a:hover .n{color:var(--rose-deep)}
+.cover__plate{margin:0;text-align:center}
+.cover__plate .scallop__img img{opacity:0;transition:opacity 1.2s var(--ease)}
+.cover__plate .scallop__img img.on{opacity:1}
+.cover__plate figcaption{margin-top:18px;font-family:var(--sc);font-size:14px;letter-spacing:.1em;color:var(--ink-2)}
+.cover__plate figcaption em{font-family:var(--head);font-size:1.25rem;letter-spacing:0;color:var(--wine)}
+.dropcap{margin:0;color:var(--ink-2)}
+.dropcap::first-letter{float:left;font-family:var(--head);font-size:4.4em;line-height:.8;padding:.06em .1em 0 0;color:var(--rose-deep)}
+
+/* ---------- ribbon of materials ---------- */
+.ribbon{overflow:hidden;background:var(--rose-deep);color:#F7EDE2;border-top:3px double rgba(255,240,225,.6);border-bottom:3px double rgba(255,240,225,.6)}
+html.dark .ribbon{background:#5E1A26}
+.ribbon__track{display:flex;width:max-content;gap:26px;padding:12px 0;animation:ribbon 50s linear infinite;font-family:var(--head);font-style:italic;font-size:1.3rem;white-space:nowrap}
+.ribbon__track i{font-style:normal;color:#E9C9B8}
+@keyframes ribbon{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ribbon__track{animation:none}}
+
+/* ---------- spreads ---------- */
+.spreads{padding-top:clamp(70px,8vw,120px)}
+.spread{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(36px,6vw,100px);align-items:center;padding:clamp(40px,5vw,70px) 0;border-top:1px solid var(--rule)}
+.spread:first-child{border-top:0}
+.spread--r .spread__plates{order:2}
+.spread__plates{position:relative;display:flex;justify-content:center;align-items:flex-end}
+.spread__plates>.scallop,.spread__plates>.hem{width:min(100%,470px)}
+.spread__plates>.oval{width:min(78%,380px)}
+.spread__plates>.oval--small{position:absolute;width:clamp(110px,12vw,170px);right:2%;bottom:-6%;outline-offset:6px;border:6px solid var(--mat)}
+.spread--r .spread__plates>.oval--small{right:auto;left:2%}
+.spread__pg{margin:0;font-family:var(--sc);font-size:13px;letter-spacing:.14em;color:var(--ink-3)}
+.spread__no{margin:6px 0 0;font-family:var(--sc);font-size:15px;letter-spacing:.12em;color:var(--brass)}
+.spread__no em{font-family:var(--head);font-size:3.4rem;line-height:.9;letter-spacing:0;color:var(--rose-deep);margin-left:6px}
+.spread__name{margin:10px 0 6px;font-family:var(--head);font-weight:400;font-style:italic;font-size:clamp(2rem,3.2vw,2.8rem);line-height:1.08;color:var(--wine)}
+.spread__blurb{margin:16px 0 0;font-style:italic;font-size:1.15rem;color:var(--ink)}
+.spread__mat{margin:14px 0 0;padding:0;list-style:none;color:var(--ink-2)}
+.spread__mat li::before{content:"✿";margin-right:10px;font-size:.8em;color:var(--rose)}
+
+/* ---------- pull quote ---------- */
+.quote{position:relative;overflow:hidden;text-align:center;padding:clamp(80px,9vw,140px) var(--pad);background:var(--band);margin-top:clamp(40px,5vw,80px)}
+.quote blockquote{margin:0 auto 18px;max-width:900px;font-family:var(--head);font-style:italic;font-size:clamp(1.8rem,3.6vw,3.1rem);line-height:1.2;color:var(--wine)}
+html.dark .quote blockquote{color:#F7EBDD}
+.quote__flowers{position:absolute;width:clamp(120px,15vw,230px);opacity:.95;pointer-events:none}
+.quote__flowers--l{left:2%;top:8%}
+.quote__flowers--r{right:2%;bottom:6%;transform:rotate(180deg)}
+
+/* ---------- category cameos ---------- */
+.cameos{padding-top:clamp(70px,8vw,120px);padding-bottom:clamp(40px,5vw,70px)}
+.cameos__row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,5vw,80px)}
+.cameo{display:block;text-align:center}
+.cameo .oval{width:min(100%,280px);margin:0 auto;transition:transform .6s var(--ease)}
+.cameo:hover .oval{transform:translateY(-5px)}
+.cameo__name{display:block;margin-top:26px;font-family:var(--head);font-style:italic;font-size:1.8rem;color:var(--wine)}
+
+/* ---------- letter ---------- */
+.letter{padding:clamp(60px,7vw,110px) 0}
+.letter__card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px);align-items:center;
+  background:var(--ground-2);padding-top:clamp(40px,5vw,70px);padding-bottom:clamp(40px,5vw,70px);box-shadow:0 20px 40px -24px rgba(60,20,20,.45);
+  border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:-10px;max-width:1120px}
+.letter__portrait{justify-self:center;width:min(100%,320px);aspect-ratio:4/5;border-radius:50%;display:grid;place-items:center;background:var(--paper-2);
+  outline:1px solid var(--brass);outline-offset:9px;font-family:var(--head);font-style:italic;color:var(--ink-3)}
+.letter__dear{margin:14px 0 8px;font-family:var(--head);font-style:italic;font-size:2rem;color:var(--wine)}
+.letter__text p{color:var(--ink)}
+.letter__films{font-style:italic;font-size:1rem;color:var(--ink-2)!important}
+.letter__sign{margin-top:20px;font-family:var(--head);font-size:1.2rem}
+.letter__sign em{font-size:2.2rem;color:var(--rose-deep)}
+
+/* ---------- faq ---------- */
+.faq{padding-top:clamp(40px,5vw,70px);padding-bottom:clamp(70px,8vw,120px)}
+.faq__cols{columns:2;column-gap:clamp(30px,5vw,80px)}
+.faq details{break-inside:avoid;border-bottom:1px dotted var(--rule);padding:4px 0}
+.faq summary{list-style:none;cursor:pointer;padding:14px 0;font-family:var(--head);font-style:italic;font-size:1.3rem;color:var(--wine);display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"✿";font-style:normal;color:var(--rose);transition:transform .4s}
+.faq details[open] summary::after{transform:rotate(90deg)}
+.faq details p{margin:0 0 16px;color:var(--ink-2)}
+
+/* ---------- write ---------- */
+.write{text-align:center;padding:clamp(70px,8vw,110px) var(--pad);background:var(--band)}
+html.dark .write .h-big{color:#F7EBDD}
+.write form{display:flex;max-width:520px;margin:28px auto 0;border-bottom:1px solid var(--wine)}
+html.dark .write form{border-color:#F1DCCB}
+.write input{flex:1;padding:14px 4px;border:0;background:none;font-family:var(--body);font-size:18px;color:var(--ink)}
+.write input::placeholder{color:var(--ink-3)}
+.write button{border:0;background:none;cursor:pointer;font-family:var(--sc);font-size:15px;letter-spacing:.12em;color:var(--rose-deep)}
+.write__thanks{margin:0;padding:14px 0;font-family:var(--head);font-style:italic;font-size:1.3rem}
+
+/* ---------- colophon ---------- */
+.colophon{text-align:center;padding:0 var(--pad) 40px;background:var(--ground-2)}
+.colophon .lace{margin:0 calc(-1 * var(--pad)) 40px}
+.colophon__title{margin:0;font-family:var(--head);font-size:clamp(2.2rem,5vw,4rem);color:var(--wine)}
+.colophon nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 30px;margin:18px 0;font-family:var(--sc);font-size:15px;letter-spacing:.1em}
+.colophon__fine{margin:0;font-size:15px;color:var(--ink-3)}
+
+/* preview-only colourway switcher */
+.tone-pick{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:2px;padding:6px 8px;background:rgba(46,12,18,.92);
+  border:1px solid rgba(210,180,122,.6);font-family:var(--sc);font-size:12px;letter-spacing:.1em;color:#EBD3A0}
+.tone-pick span{padding:0 8px}
+.tone-pick a{padding:5px 10px}
+.tone-pick a.on{background:#EBD3A0;color:#3A0D16}
+
+/* ---------- phones ---------- */
+@media(max-width:860px){
+  body{font-size:18px;background-attachment:scroll}
+  .mast__strip{gap:10px;font-size:11px;letter-spacing:.08em}
+  .cover{grid-template-columns:1fr}
+  .cover__plate{order:-1}
+  .spread,.letter__card{grid-template-columns:1fr}
+  .spread--r .spread__plates{order:0}
+  .spread__plates{margin-bottom:30px}
+  .cameos__row{grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .cameo__name{font-size:1.2rem;margin-top:16px}
+  .faq__cols{columns:1}
+  .quote__flowers{width:90px}
+}
