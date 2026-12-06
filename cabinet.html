@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luxe Bead Couture · The Cabinet</title>
+<meta name="description" content="Hand-beaded jewellery by Navneet Nishan. Every piece made once.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Italiana&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/brand/mark-gold.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/cabinet.css">
+<script>(function(){var m=location.search.match(/tone=(light|dark)/),t;try{if(m)localStorage.lbcCabinet=m[1];t=localStorage.lbcCabinet}catch(e){t=m&&m[1]}document.documentElement.classList.add(t||"light")})()</script>
+</head>
+<body>
+<header class="head">
+  <img class="head__fl head__fl--l" src="assets/media/mat/pressed.webp" alt="">
+  <img class="head__fl head__fl--r" src="assets/media/mat/pressed.webp" alt="">
+  <p class="sc">A cabinet of hand-beaded jewellery</p>
+  <h1 class="head__name">Luxe Bead Couture</h1>
+  <p class="head__by">kept by <em>Navneet Nishan</em></p>
+  <nav class="head__nav"><a href="collection.html">Collection</a><span>✿</span><a href="atelier.html">Atelier</a><span>✿</span><a href="materials.html">Materials</a><span>✿</span><a href="bag.html">Bag</a></nav>
+</header>
+
+<section class="cab">
+  <div class="cab__filters" data-filters></div>
+  <div class="cab__grid" data-grid></div>
+</section>
+
+<section class="drawers">
+  <p class="sc">The drawers</p>
+  <div class="drawers__row" data-drawers></div>
+</section>
+
+<section class="maker">
+  <div class="maker__frame"><span>Photograph to come</span></div>
+  <div class="maker__text">
+    <p class="sc">The keeper of the cabinet</p>
+    <h2>Navneet <em>Nishan</em></h2>
+    <p data-standfirst></p>
+    <p class="maker__films" data-films></p>
+    <a class="btn" href="atelier.html">Her story</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot__lace" aria-hidden="true"></div>
+  <p class="foot__name">Luxe Bead Couture</p>
+  <form data-news><input type="email" required placeholder="Your email, for new pieces" aria-label="Email address"><button>Subscribe</button></form>
+  <p class="foot__fine">© <span data-year></span> · Each piece made once · <a href="mailto:hello@luxebeadcouture.com">Write to us</a></p>
+</footer>
+
+<nav class="pick"><a href="options.html">All options</a><a href="?tone=light" data-tone="light">Light</a><a href="?tone=dark" data-tone="dark">Dark</a></nav>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/home-kit.js"></script>
+<script>
+(() => {
+  const { $, $$, R, looks, cats, count, extra, tone, news } = HK;
+  tone("lbcCabinet", "light");
+  // the cabinet: every photograph she has, framed; text cards set between them
+  const tiles = [];
+  looks.forEach((l, i) => {
+    tiles.push({ kind: "photo", big: i === 0, src: l.src, p: l.p, no: R[i] });
+    if (extra[l.p.id]) tiles.push({ kind: "photo", detail: true, src: `assets/media/pieces/${extra[l.p.id]}.jpg`, p: l.p, no: R[i] });
+    if (i === 0) tiles.push({ kind: "text", cls: "toile", html: `<p class="sc">Welcome</p><p class="big">Every piece in this cabinet was made once, by hand, bead by bead.</p>` });
+    if (i === 2) tiles.push({ kind: "text", cls: "chintz", html: `<p class="sc">Of what</p><p>Swarovski · Miyuki · Toho · Preciosa — held on Fireline thread.</p>` });
+    if (i === 3) tiles.push({ kind: "text", cls: "plain", html: `<p class="quote">“${STORY.oneOfOne}”</p>` });
+  });
+  $("[data-grid]").innerHTML = tiles.map(t => t.kind === "text"
+    ? `<div class="tile tile--text tile--${t.cls}">${t.html}</div>`
+    : `<a class="tile tile--photo${t.big ? " tile--big" : ""}" data-cat="${t.p.category}" href="piece.html?id=${t.p.id}">
+        <span class="fr"><img src="${t.src}" alt="${t.p.name}${t.detail ? ", detail" : ""}" loading="lazy"></span>
+        <span class="tag"><span class="tag__no">No. ${t.no}${t.detail ? " · detail" : ""}</span><span class="tag__name">${t.p.name}</span></span></a>`).join("");
+  $("[data-filters]").innerHTML = ["All", ...cats].map((c, i) => `<button type="button" class="${i ? "" : "on"}" data-f="${c}">${c}</button>`).join("");
+  $$("[data-f]").forEach(b => b.addEventListener("click", () => {
+    $$("[data-f]").forEach(x => x.classList.toggle("on", x === b));
+    const f = b.dataset.f;
+    $$(".tile--photo").forEach(t => t.classList.toggle("dim", f !== "All" && t.dataset.cat !== f));
+  }));
+  $("[data-drawers]").innerHTML = cats.map(c => { const p = PIECES.find(x => x.category === c);
+    return `<a class="drawer" href="collection.html?cat=${encodeURIComponent(c)}"><span class="fr fr--s"><img src="${p.images[0]}" alt="${c}" loading="lazy"></span>
+      <span class="drawer__name">${c}</span><span class="sc">${count(c)}</span></a>`; }).join("");
+  $("[data-standfirst]").textContent = STORY.standfirst;
+  $("[data-films]").textContent = STORY.screen.films.join(" · ");
+  news();
+})();
+</script>
+</body>
+</html>

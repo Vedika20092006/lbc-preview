@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luxe Bead Couture · Editorial</title>
+<meta name="description" content="Hand-beaded jewellery by Navneet Nishan. Every piece made once.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/brand/mark-gold.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/editorial.css">
+<script>(function(){var m=location.search.match(/tone=(light|dark)/),t;try{if(m)localStorage.lbcEditorial=m[1];t=localStorage.lbcEditorial}catch(e){t=m&&m[1]}document.documentElement.classList.add(t||"dark")})()</script>
+</head>
+<body>
+<div class="passe" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="bar__mark" href="editorial.html">L·B·C</a>
+  <nav><a href="collection.html">Collection</a><a href="atelier.html">Atelier</a><a href="materials.html">Materials</a><a href="bag.html">Bag</a></nav>
+</header>
+
+<section class="open">
+  <div class="open__text">
+    <p class="small">Hand-beaded jewellery by Navneet Nishan</p>
+    <h1 class="open__name">Luxe<br><em>Bead</em><br>Couture</h1>
+    <div class="open__index"><span data-idx>01</span><i></i><span>05</span></div>
+    <p class="open__piece"><em data-open-name></em><span data-open-cat></span></p>
+    <div class="open__nav"><button type="button" data-prev aria-label="Previous">←</button><button type="button" data-next aria-label="Next">→</button></div>
+  </div>
+  <a class="open__photo" data-open-link href="collection.html"><span data-open></span></a>
+</section>
+
+<section class="bands" data-bands></section>
+
+<section class="pull">
+  <p class="pull__mark">“</p>
+  <p class="pull__text" data-quote></p>
+  <p class="small">— Navneet Nishan</p>
+</section>
+
+<section class="index">
+  <p class="small">The index</p>
+  <ul class="index__list" data-index></ul>
+  <span class="index__peek" data-peek aria-hidden="true"></span>
+</section>
+
+<section class="maker">
+  <div class="maker__photo"><span>Photograph to come</span></div>
+  <div>
+    <p class="small">The maker</p>
+    <h2>Ninety films. Then, <em>one bead at a time.</em></h2>
+    <p data-standfirst></p>
+    <a class="arrow" href="atelier.html">Her story →</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <p class="foot__name">Luxe Bead Couture</p>
+  <form data-news><input type="email" required placeholder="Your email, for new pieces first" aria-label="Email address"><button>→</button></form>
+  <p class="small">© <span data-year></span> · Each piece made once</p>
+</footer>
+
+<nav class="pick"><a href="options.html">All options</a><a href="?tone=dark" data-tone="dark">Dark</a><a href="?tone=light" data-tone="light">Light</a></nav>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/home-kit.js"></script>
+<script>
+(() => {
+  const { $, $$, R, looks, extra, cycle, tone, news } = HK;
+  tone("lbcEditorial", "dark");
+  const S = MEDIA.salon.map(s => ({ ...s, p: HK.byId(s.id) })).filter(s => s.p);
+  const c = cycle($("[data-open]"), S, (i, l) => {
+    $("[data-idx]").textContent = String(i + 1).padStart(2, "0");
+    $("[data-open-name]").textContent = l.p.name; $("[data-open-cat]").textContent = l.p.category;
+    $("[data-open-link]").href = `piece.html?id=${l.p.id}`;
+  }, 5200);
+  $("[data-prev]").onclick = () => c.go(c.at - 1); $("[data-next]").onclick = () => c.go(c.at + 1);
+  $("[data-bands]").innerHTML = looks.map((l, i) => { const p = l.p, x = extra[p.id];
+    return `<article class="band band--${i % 2 ? "b" : "a"}">
+      <span class="band__num">${String(i + 1).padStart(2, "0")}</span>
+      <a class="band__photo" href="piece.html?id=${p.id}"><img src="${l.src}" alt="${p.name}" loading="lazy"></a>
+      <div class="band__text">
+        <p class="small">${p.category} · One of one</p>
+        <h3>${p.name}</h3>
+        <p class="band__blurb">${p.blurb}</p>
+        <p class="band__mat">${p.materials.slice(0, 4).join(" · ")}</p>
+        <a class="arrow" href="piece.html?id=${p.id}">View the piece →</a>
+        ${x ? `<a class="band__detail" href="piece.html?id=${p.id}"><img src="assets/media/pieces/${x}.jpg" alt="${p.name}, detail" loading="lazy"></a>` : ""}
+      </div></article>`; }).join("");
+  const peek = $("[data-peek]");
+  $("[data-index]").innerHTML = PIECES.map((p, i) => `<li><a href="piece.html?id=${p.id}" data-src="${p.images[0]}"><span class="n">${R[i]}</span><span class="t">${p.name}</span><span class="c">${p.category}</span></a></li>`).join("");
+  $$("[data-index] a").forEach(a => {
+    a.addEventListener("mouseenter", () => { peek.style.backgroundImage = `url(${a.dataset.src})`; peek.classList.add("on"); });
+    a.addEventListener("mouseleave", () => peek.classList.remove("on"));
+    a.addEventListener("mousemove", e => { const r = a.closest(".index").getBoundingClientRect(); peek.style.transform = `translate(${e.clientX - r.left + 24}px,${e.clientY - r.top - 120}px)`; });
+  });
+  $("[data-quote]").textContent = STORY.oneOfOne;
+  $("[data-standfirst]").textContent = STORY.standfirst;
+  news();
+})();
+</script>
+</body>
+</html>

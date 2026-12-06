@@ -1,0 +1,101 @@
+/* Option C · The curio cabinet — a mosaic of every photograph in thin brass rose frames, text cards of toile and chintz between them,
+   a category filter. Light: vintage rug and cream. Dark: olive velvet and maroon. */
+:root{--d:'Italiana',Georgia,serif;--sc-f:'Cormorant SC',Georgia,serif;--s:'Cormorant Garamond',Georgia,serif;--pad:clamp(16px,4vw,60px);--ease:cubic-bezier(.2,.7,.2,1);
+  --fr:url(../media/mat/frame-dainty.webp?v=4) 72 stretch;--crest:url(../media/mat/frame-crest.webp?v=4) center/contain no-repeat}
+html.light{--bg:linear-gradient(rgba(244,236,224,.62),rgba(244,236,224,.62)),url(../media/mat/rug.jpg) center/cover fixed;--card:#FBF6EE;--ink:#2E1C14;--ink-2:rgba(46,28,20,.86);
+  --accent:#6E1E2C;--olive:#545A33;--brass:#8E6C34;--line:rgba(142,108,52,.5)}
+html.dark{--bg:linear-gradient(rgba(22,24,8,.6),rgba(22,24,8,.66)),url(../media/mat/velvet.jpg) center/cover fixed;--card:#F6EEE2;--ink:#F4EADC;--ink-2:rgba(244,234,220,.88);
+  --accent:#E8BDB4;--olive:#D9C68F;--brass:#D9B97E;--line:rgba(217,185,126,.5)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--s);font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.sc{margin:0;font-family:var(--sc-f);font-size:15px;letter-spacing:.18em;color:var(--brass)}
+.btn{display:inline-block;margin-top:16px;padding:13px 30px;border:1px solid var(--accent);color:var(--accent);font-family:var(--sc-f);font-size:15px;letter-spacing:.16em;transition:.35s}
+.btn:hover{background:var(--accent);color:#FBF6EE}
+html.dark .btn:hover{color:#2A0810}
+
+/* the thin brass rose frame (same one as the main site) */
+.fr{position:relative;display:block;--gw:clamp(14px,1.3vw,20px);border:var(--gw) solid transparent;border-image:var(--fr);background:#EFE6D6 padding-box;padding:clamp(8px,.9vw,14px);
+  box-shadow:0 18px 30px -18px rgba(40,20,10,.55)}
+.fr::after{content:"";position:absolute;left:50%;top:calc(-1 * var(--gw));width:calc(var(--gw) * 4.04);aspect-ratio:291/81;transform:translateX(-50%);background:var(--crest);pointer-events:none}
+.fr img{width:100%;aspect-ratio:1;object-fit:cover;box-shadow:0 0 0 2px #F8F3EA,0 0 0 3px rgba(120,96,70,.18)}
+.fr--s{--gw:clamp(12px,1.1vw,16px)}
+
+/* header */
+.head{position:relative;text-align:center;padding:clamp(44px,5vw,70px) var(--pad) clamp(30px,3vw,40px);overflow:hidden}
+.head__name{margin:12px 0 0;font-family:var(--d);font-weight:400;font-size:clamp(3rem,8vw,7rem);line-height:1;letter-spacing:.06em;color:var(--accent)}
+.head__by{margin:8px 0 0;font-family:var(--sc-f);font-size:16px;letter-spacing:.2em;color:var(--ink-2)}
+.head__by em{font-family:var(--s);font-size:1.7rem;letter-spacing:0;color:var(--olive)}
+.head__nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-family:var(--sc-f);font-size:16px;letter-spacing:.16em}
+.head__nav span{color:var(--brass);font-size:12px}
+.head__fl{position:absolute;width:clamp(110px,14vw,220px);top:10px;pointer-events:none}
+.head__fl--l{left:clamp(4px,3vw,60px)}
+.head__fl--r{right:clamp(4px,3vw,60px);transform:scaleX(-1)}
+
+/* the cabinet grid */
+.cab{max-width:1320px;margin:0 auto;padding:0 var(--pad) clamp(60px,7vw,100px)}
+.cab__filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:clamp(30px,3.4vw,46px)}
+.cab__filters button{padding:9px 22px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-family:var(--sc-f);font-size:15px;letter-spacing:.14em;cursor:pointer;transition:.3s}
+.cab__filters button.on,.cab__filters button:hover{background:var(--accent);border-color:var(--accent);color:#FBF6EE}
+html.dark .cab__filters button.on,html.dark .cab__filters button:hover{color:#2A0810}
+.cab__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:clamp(22px,2.6vw,40px);align-items:start}
+.tile{position:relative;transition:opacity .5s,filter .5s,transform .6s var(--ease)}
+.tile--big{grid-column:span 2;grid-row:span 2}
+.tile--photo:hover{transform:translateY(-5px)}
+.tile.dim{opacity:.22;filter:grayscale(.6)}
+.tag{display:block;margin-top:14px;text-align:center}
+.tag__no{display:block;font-family:var(--sc-f);font-size:13.5px;letter-spacing:.18em;color:var(--brass)}
+.tag__name{display:block;font-family:var(--s);font-style:italic;font-size:1.35rem;line-height:1.2}
+.tile--big .tag__name{font-size:1.9rem}
+.tile--text{display:grid;align-content:center;min-height:100%;aspect-ratio:1;padding:clamp(20px,2vw,32px);text-align:center;color:#2E1C14;
+  border:1px solid rgba(142,108,52,.5);outline:1px solid rgba(142,108,52,.35);outline-offset:-8px;box-shadow:0 18px 30px -20px rgba(40,20,10,.45)}
+.tile--text p{margin:0}
+.tile--text .sc{color:#8E6C34}
+.tile--text .big{margin-top:10px;font-family:var(--s);font-style:italic;font-size:1.35rem;line-height:1.35}
+.tile--text .quote{font-family:var(--s);font-style:italic;font-size:1.3rem;line-height:1.35}
+.tile--toile{background:linear-gradient(rgba(251,246,238,.84),rgba(251,246,238,.84)),url(../media/mat/toile.jpg) center/600px auto}
+.tile--chintz{background:linear-gradient(rgba(40,6,12,.62),rgba(40,6,12,.62)),url(../media/mat/chintz.jpg) center/cover;color:#F6EEE2}
+.tile--chintz .sc{color:#EBD3A0}
+.tile--plain{background:var(--card)}
+
+/* drawers */
+.drawers{text-align:center;padding:clamp(60px,7vw,100px) var(--pad);background:linear-gradient(rgba(60,12,22,.82),rgba(60,12,22,.86)),url(../media/mat/damask.jpg) center/cover;color:#F6EEE2}
+.drawers .sc{color:#EBD3A0}
+.drawers__row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,4vw,60px);max-width:1000px;margin:34px auto 0}
+.drawer__name{display:block;margin-top:18px;font-family:var(--d);font-size:2rem}
+
+/* maker */
+.maker{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:center;max-width:1160px;margin:0 auto;padding:clamp(60px,7vw,110px) var(--pad)}
+.maker__frame{justify-self:center;width:min(100%,330px);aspect-ratio:3/4;display:grid;place-items:center;position:relative;--gw:clamp(18px,1.6vw,24px);
+  border:var(--gw) solid transparent;border-image:var(--fr);background:#EFE6D6 padding-box;font-family:var(--s);font-style:italic;color:#6B5A48}
+.maker__frame::after{content:"";position:absolute;left:50%;top:calc(-1 * var(--gw));width:calc(var(--gw) * 4.04);aspect-ratio:291/81;transform:translateX(-50%);background:var(--crest)}
+.maker h2{margin:6px 0 14px;font-family:var(--d);font-weight:400;font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1.05;color:var(--accent)}
+.maker h2 em{font-style:normal;color:var(--olive)}
+.maker p{color:var(--ink-2)}
+.maker__films{font-style:italic;font-size:1rem}
+
+/* footer */
+.foot{text-align:center;padding:0 var(--pad) 40px;background:linear-gradient(rgba(60,12,22,.86),rgba(60,12,22,.9)),url(../media/mat/damask.jpg) center/cover;color:#F6EEE2}
+.foot__lace{height:clamp(34px,3.4vw,48px);margin:0 calc(-1 * var(--pad)) 40px;background:url(../media/mat/lace.webp) center top/auto 100% repeat-x}
+.foot__name{margin:0;font-family:var(--d);font-size:clamp(2.4rem,6vw,5rem);letter-spacing:.06em}
+.foot form{display:flex;max-width:480px;margin:26px auto;border-bottom:1px solid rgba(246,238,226,.7)}
+.foot input{flex:1;padding:12px 2px;border:0;background:none;color:#F6EEE2;font-family:var(--s);font-size:18px}
+.foot input::placeholder{color:rgba(246,238,226,.75)}
+.foot button{border:0;background:none;color:#EBD3A0;font-family:var(--sc-f);font-size:15px;letter-spacing:.16em;cursor:pointer}
+.foot__fine{margin:0;font-size:15px;opacity:.9}
+.thanks{margin:0;padding:12px 0;font-style:italic}
+
+.pick{position:fixed;left:14px;bottom:14px;z-index:50;display:flex;gap:2px;padding:6px;background:rgba(40,8,14,.92);border:1px solid rgba(210,180,122,.6);
+  font-family:var(--sc-f);font-size:13px;letter-spacing:.12em;color:#EBD3A0}
+.pick a{padding:5px 10px}.pick a.on{background:#EBD3A0;color:#2A0810}
+
+@media(max-width:900px){
+  body{background-attachment:scroll}
+  .cab__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .tile--text{aspect-ratio:auto}
+  .tag__name{font-size:1.1rem}
+  .head__fl{width:80px;top:4px}
+  .drawers__row{grid-template-columns:1fr 1fr 1fr;gap:12px}.drawer__name{font-size:1.2rem}
+  .maker{grid-template-columns:1fr}
+}

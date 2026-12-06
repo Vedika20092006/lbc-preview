@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luxe Bead Couture · Fashion Plates</title>
+<meta name="description" content="Hand-beaded jewellery by Navneet Nishan. Every piece made once.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/brand/mark-gold.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/plates.css">
+<script>(function(){var m=location.search.match(/tone=(light|dark)/),t;try{if(m)localStorage.lbcPlates=m[1];t=localStorage.lbcPlates}catch(e){t=m&&m[1]}document.documentElement.classList.add(t||"light")})()</script>
+</head>
+<body>
+<header class="top">
+  <nav><a href="collection.html">Collection</a><a href="atelier.html">Atelier</a></nav>
+  <a class="top__mark" href="plates.html">Luxe Bead Couture</a>
+  <nav><a href="materials.html">Materials</a><a href="bag.html">Bag</a></nav>
+</header>
+
+<section class="hero">
+  <div class="hero__text">
+    <p class="kick">Hand-beaded jewellery <span>◆</span> made once</p>
+    <h1 class="hero__name"><span>Luxe</span><span>Bead</span><span>Couture</span></h1>
+    <p class="hero__by">by <em>Navneet Nishan</em></p>
+    <svg class="line" viewBox="0 0 300 12" aria-hidden="true"><path d="M0 6H128M172 6H300" /><path d="M150 1l5 5-5 5-5-5z"/><circle cx="136" cy="6" r="1.6"/><circle cx="164" cy="6" r="1.6"/></svg>
+    <p class="hero__lede">Crystal and pearl, worked bead by bead in the manner of the old couture houses — and never made twice.</p>
+    <a class="btn" href="collection.html">View the collection</a>
+  </div>
+  <figure class="hero__plate">
+    <a class="arch" data-hero-link href="collection.html"><img class="arch__crest" src="assets/media/mat/frame-crest.webp" alt=""><span class="arch__win" data-hero></span></a>
+    <figcaption><span data-hero-no></span><em data-hero-name></em></figcaption>
+  </figure>
+</section>
+
+<section class="folio">
+  <header class="sec-head"><p class="kick">The folio</p><h2>Plates of the <em>season</em></h2></header>
+  <div class="folio__row" data-plates></div>
+</section>
+
+<section class="statement">
+  <svg class="line" viewBox="0 0 300 12" aria-hidden="true"><path d="M0 6H128M172 6H300" /><path d="M150 1l5 5-5 5-5-5z"/><circle cx="136" cy="6" r="1.6"/><circle cx="164" cy="6" r="1.6"/></svg>
+  <p data-quote></p>
+  <svg class="line" viewBox="0 0 300 12" aria-hidden="true"><path d="M0 6H128M172 6H300" /><path d="M150 1l5 5-5 5-5-5z"/><circle cx="136" cy="6" r="1.6"/><circle cx="164" cy="6" r="1.6"/></svg>
+</section>
+
+<section class="windows">
+  <header class="sec-head"><p class="kick">Browse</p><h2>By <em>category</em></h2></header>
+  <div class="windows__row" data-cats></div>
+</section>
+
+<section class="maker">
+  <div class="maker__arch"><span>Photograph to come</span></div>
+  <div class="maker__text">
+    <p class="kick">Actor · costume designer · bead artist</p>
+    <h2>The maker, <em>Navneet Nishan</em></h2>
+    <p data-standfirst></p>
+    <p class="maker__films" data-films></p>
+    <a class="btn" href="atelier.html">Her story</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <p class="foot__mark">Luxe Bead Couture</p>
+  <form data-news><input type="email" required placeholder="Your email, for new pieces" aria-label="Email address"><button>Subscribe</button></form>
+  <nav><a href="collection.html">Collection</a><a href="atelier.html">Atelier</a><a href="materials.html">Materials</a><a href="mailto:hello@luxebeadcouture.com">Contact</a></nav>
+  <p class="foot__fine">© <span data-year></span> · Hand-beaded by Navneet Nishan · Each piece made once</p>
+</footer>
+
+<nav class="pick"><a href="options.html">All options</a><a href="?tone=light" data-tone="light">Light</a><a href="?tone=dark" data-tone="dark">Dark</a></nav>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/home-kit.js"></script>
+<script>
+(() => {
+  const { $, R, looks, cats, count, cycle, tone, news } = HK;
+  tone("lbcPlates", "light");
+  const S = MEDIA.salon.map(s => ({ ...s, p: HK.byId(s.id) })).filter(s => s.p);
+  cycle($("[data-hero]"), S, (i, l) => {
+    $("[data-hero-no]").textContent = `Plate ${R[i]}`; $("[data-hero-name]").textContent = l.p.name;
+    $("[data-hero-link]").href = `piece.html?id=${l.p.id}`;
+  });
+  $("[data-plates]").innerHTML = looks.map((l, i) => `<a class="plate" href="piece.html?id=${l.p.id}">
+      <span class="plate__no">Plate ${R[i]}</span>
+      <span class="plate__win"><img src="${l.src}" alt="${l.p.name}" loading="lazy"></span>
+      <span class="plate__name">${l.p.name}</span><span class="plate__cat">${l.p.category}</span>
+      <span class="plate__blurb">${l.p.blurb}</span></a>`).join("");
+  $("[data-cats]").innerHTML = cats.map(c => { const p = PIECES.find(x => x.category === c);
+    return `<a class="win" href="collection.html?cat=${encodeURIComponent(c)}"><span class="win__img"><img src="${p.images[0]}" alt="${c}" loading="lazy"></span><span class="win__name">${c}</span><span class="win__count">${count(c)}</span></a>`; }).join("");
+  $("[data-quote]").textContent = STORY.oneOfOne;
+  $("[data-standfirst]").textContent = STORY.standfirst;
+  $("[data-films]").textContent = STORY.screen.films.join(" · ");
+  news();
+})();
+</script>
+</body>
+</html>
