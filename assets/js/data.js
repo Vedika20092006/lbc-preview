@@ -38,60 +38,17 @@ const STORY = {
   oneOfOne: "Each piece is slow. Nothing here is mass produced, and nothing is made twice."
 };
 
-/* Navneet's pieces — her real photographs (Nov 2026 shoot). Placeholders removed.
-   NAMES are working names by colourway — Navneet renames. PRICES are null until she sets them
-   (a null price shows "On request" and the piece can't go in the bag yet).
-   reel: the order these appear in the revolving hero (omit = not in the hero). */
-const PIX = f => `assets/media/pieces/${f}.jpg`;
-const PIECES = [
-  { id:"emerald-coral", name:"Emerald & Coral", category:"Collars", price:null, status:"available", year:"2026",
-    isNew:true, includes:["Collar"], images:[PIX("p78")],
-    blurb:"Emerald octagons framed in gold, on a net of coral crystal and pearl, with iridescent drops.",
-    description:"TODO — Navneet's words. Octagonal emerald stones, each framed in gold bugle and seed bead, set into a lattice of coral crystal and pearl. Faceted iridescent drops fall from every link; the collar closes with a gold filigree box clasp.",
-    materials:["Emerald octagon stones","Coral crystal","Crystal pearl","Gold seed & bugle bead","Iridescent briolette drops"],
-    dimensions:"TODO" },
-
-  { id:"aqua-drop", name:"Aqua Drop", category:"Collars", price:null, status:"available", year:"2026",
-    isNew:true, reel:1, includes:["Collar"], images:[PIX("p79"), PIX("p80")],
-    blurb:"Opal stones in a gold lattice, blue pearl, and a fringe of aqua drops.",
-    description:"TODO — Navneet's words. Opal stones framed in gold, linked by a figure-of-eight lattice over blue-grey pearl, with a fringe of faceted aqua drops. Closes with a gold filigree box clasp. The earrings are its pair.",
-    materials:["Blue-grey crystal pearl","Opal stones","Aqua faceted drops","Gold seed & bugle bead"],
-    dimensions:"TODO" },
-
-  { id:"aqua-drop-earrings", name:"Aqua Drop Earrings", category:"Earrings", price:null, status:"available", year:"2026",
-    isNew:true, reel:2, includes:["Pair of earrings"], images:[PIX("p81"), PIX("p82")],
-    blurb:"Two opal stones set in gold and ringed with pearl, ending in an aqua drop.",
-    description:"TODO — Navneet's words. Two opal stones, each framed in gold bugle and seed bead and ringed with blue-grey pearl, hung one above the other and finished with a faceted aqua drop. Gold lever-back hooks. The pair to the Aqua Drop collar.",
-    materials:["Opal stones","Blue-grey crystal pearl","Aqua faceted drop","Gold seed & bugle bead","Gold lever-back hooks"],
-    dimensions:"TODO" },
-
-  { id:"topaz-rose", name:"Topaz & Rose Pearl", category:"Bracelets", price:null, status:"available", year:"2026",
-    isNew:true, reel:3, includes:["Bracelet"], images:[PIX("p83"), PIX("p84")],
-    blurb:"Smoked topaz in bronze settings, rose pearl and amber bicones, linked like a deco chain.",
-    description:"TODO — Navneet's words. Smoked-topaz stones set on the diagonal in bronze bugle and seed bead, each cradled by rose pearls and amber crystal bicones, joined link to link and closed with a gold filigree clasp.",
-    materials:["Smoked topaz crystal","Rose crystal pearl","Amber crystal bicones","Bronze seed & bugle bead","Gold filigree clasp"],
-    dimensions:"TODO" },
-
-  { id:"amethyst-rose", name:"Amethyst & Rose Pearl", category:"Earrings", price:null, status:"available", year:"2026",
-    reel:4, includes:["Pair of earrings"], images:[PIX("p85")],
-    blurb:"A long gold lattice falling to a ring of amethyst crystal and a single rose pearl.",
-    description:"TODO — Navneet's words. A woven gold stem falls from pavé-set hooks to an open medallion of amethyst opal bicones and clear crystal, set off by one large rose pearl.",
-    materials:["Amethyst opal bicones","Clear AB crystal","Rose crystal pearl","Gold seed bead","Pavé hooks"],
-    dimensions:"TODO" }
-];
+/* Her pieces live in catalogue.js (built from her WhatsApp catalogue by tools/build_catalogue.py). */
+const IMG = (id, n = 0) => { const p = PIECES.find(x => x.id === id); return p ? p.images[Math.min(n, p.images.length - 1)] : null; };
 
 /* Media slots. Empty = an elegant placeholder frame shows instead. */
 const MEDIA = {
-  reel: [PIX("p79"), PIX("p81"), PIX("p83"), PIX("p85"), PIX("p82"), PIX("p84")],  // revolving hero, in order
-  salon: [  // hero: the centre gilt frame on the damask wall, changing piece in this order
-    { src:PIX("p79"), id:"aqua-drop" }, { src:PIX("p78"), id:"emerald-coral" }, { src:PIX("p83"), id:"topaz-rose" },
-    { src:PIX("p82"), id:"aqua-drop-earrings" }, { src:PIX("p85"), id:"amethyst-rose" } ],
-  lookbook: [  // catalogue pages: one plate per piece
-    { src:PIX("p78"), id:"emerald-coral" }, { src:PIX("p81"), id:"aqua-drop-earrings" }, { src:PIX("p83"), id:"topaz-rose" },
-    { src:PIX("p79"), id:"aqua-drop" }, { src:PIX("p85"), id:"amethyst-rose" } ],
+  salon: ["276a", "156a", "280a", "259a", "46a"].map(id => ({ src: IMG(id), id })),   // hero: the centre frame, changing piece in this order
+  walls: { a: "319", b: "201", c: "96a", d: "344" },                                  // hero: the four side frames
+  lookbook: ["156a", "201", "55", "46a", "345"].map(id => ({ src: IMG(id), id })),    // catalogue pages: one plate per piece
   portrait: null,   // Navneet — a real photograph, never generated
   hands: null,      // her hands at the bead table — real photograph
-  svc1:PIX("p80"), svc2:PIX("p84"), svc3:PIX("p82"), svc4:PIX("p85")
+  svc1: IMG("259a"), svc2: IMG("109a"), svc3: IMG("240"), svc4: IMG("225")
 };
 
 /* Written, not photographed. Her real suppliers. */
@@ -113,11 +70,7 @@ const MATERIALS = [
 const ORIGINS = ["Austria","Japan","Czech Republic","China","USA"];
 
 const EXHIBITIONS = [
-  { year:"2026", name:"TODO — Upcoming show", where:"City · Month", upcoming:true },
-  { year:"2025", name:"TODO — Exhibition name", where:"Venue, City" },
-  { year:"2025", name:"TODO — Exhibition name", where:"Venue, City" },
-  { year:"2024", name:"TODO — Exhibition name", where:"Venue, City" },
-  { year:"2023", name:"TODO — First showing", where:"Venue, City" }
+  // { year:"2027", name:"Exhibition name", where:"Venue, City · Month", upcoming:true },   — add as Navneet confirms them
 ];
 
 /* Her journey. Drafted from her own bio — for her to correct and sign off. */

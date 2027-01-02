@@ -16,25 +16,31 @@
 <link rel="stylesheet" href="assets/css/maison.css">
 <link rel="stylesheet" href="assets/css/options.css">
 <link rel="stylesheet" href="assets/css/palette.css">
-<link rel="stylesheet" href="assets/css/vintage.css">
-<script>(function(){var h=document.documentElement,m=location.search.match(/vintage=([0-3])/),v;try{if(m)localStorage.lbcVintage=m[1];v=localStorage.lbcVintage}catch(e){v=m&&m[1]}v=v||"0";if(v!=="0")h.classList.add("V"+v);
-document.addEventListener("DOMContentLoaded",function(){var n=document.createElement("nav");n.className="vintage-pick";n.setAttribute("aria-label","Preview: vintage options");
-n.innerHTML="<span>Vintage</span>"+[["0","As is"],["1","Rose chintz"],["2","Pressed flowers"],["3","Lace &amp; toile"]].map(function(o){return '<a href="?vintage='+o[0]+'"'+(o[0]===v?' class="on"':'')+'>'+o[1]+'</a>'}).join("");document.body.appendChild(n)})})()</script>
+<link rel="stylesheet" href="assets/css/shop.css">
 <script>document.documentElement.classList.add("O2")</script>
 </head>
 <body>
 <main>
 <section class="wrap"><div class="pdp" data-piece></div></section>
+<section class="sec pairs" data-pairs hidden>
+  <div class="wrap">
+    <div class="split" style="align-items:end;margin-bottom:clamp(36px,4vw,56px)">
+      <div><p class="kicker rv">Made to be worn together</p><h2 class="d-l rv" data-d="1"><em>Pairs</em> with</h2></div>
+    </div>
+    <div class="grid grid--3" data-pairs-grid></div>
+  </div>
+</section>
 <section class="sec">
   <div class="wrap">
     <div class="split" style="align-items:end;margin-bottom:clamp(40px,5vw,64px)">
-      <div><p class="kicker rv">Also in the collection</p><h2 class="d-l rv" data-d="1">Each one, <em>once.</em></h2></div>
+      <div><p class="kicker rv">Also in the collection</p><h2 class="d-l rv" data-d="1" data-more-title>Each one, <em>once.</em></h2></div>
       <a class="link rv" href="collection.html" style="justify-self:start">View all</a>
     </div>
-    <div class="grid grid--3" data-more></div>
+    <div class="grid grid--4" data-more></div>
   </div>
 </section>
 </main>
+<script src="assets/js/catalogue.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
 </body>

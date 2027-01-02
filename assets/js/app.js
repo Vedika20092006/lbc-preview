@@ -22,6 +22,8 @@ const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"
 
 /* an image slot: the photograph if there is one, an empty frame if not */
 const EMPTY = `<div class="frame__empty">Photograph to come</div>`;
+const small = src => src ? src.replace(/\.jpg$/, "-s.jpg") : src;
+const codeOf = p => p.code ? `No. ${p.code}` : "";
 function media(src, alt = ""){
   if (!src) return EMPTY;
   return /\.(mp4|webm|mov)$/i.test(src)
@@ -53,7 +55,7 @@ const bag = {
 function paintCount(){ qsa("[data-bag-count]").forEach(el => el.textContent = bag.read().length); }
 
 /* ---------------- chrome ---------------- */
-const NAV_L = [["collection.html", "Collection"], ["atelier.html", "The Atelier"], ["materials.html", "Materials"]];
+const NAV_L = [["collection.html", "Collection"], ["atelier.html", "The Atelier"], ["materials.html", "Materials"], ["exhibitions.html", "Exhibitions"]];
 const NAV_R = [];
 const ALL = [["index.html", "Home"], ...NAV_L, ...NAV_R, ["bag.html", "Bag"]];
 const ICON_BAG = `<svg class="icon" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`;
@@ -173,6 +175,10 @@ function salon(){
   };
   go(0);
   setInterval(() => { if (!document.hidden) go(at + 1); }, 5000);
+  Object.entries(MEDIA.walls || {}).forEach(([k, id]) => {
+    const fr = qs(`.g-${k}`), p = byId(id); if (!fr || !p) return;
+    fr.href = `piece.html?id=${p.id}`; fr.querySelector(".gilt__mat").innerHTML = `<img src="${small(p.images[0])}" alt="${p.name}">`;
+  });
 }
 
 /* hero layouts: each [data-hero] cycles MEDIA.salon — crossfading photos, with its own index / runway / piece details */
@@ -272,9 +278,9 @@ function newsletter(){
 function productHTML(p, i = 0, reveal = true){
   const sold = p.status === "sold";
   return `<a class="product${sold ? " product--sold" : ""}${reveal ? " rv" : ""}" data-d="${i % 3}" href="piece.html?id=${p.id}">
-    <div class="frame r-34${reveal ? " rv-img" : ""}">${media(p.images[0], p.name)}<span class="product__tag">${sold ? "Sold" : p.isNew ? "New" : "One of one"}</span></div>
+    <div class="frame r-34${reveal ? " rv-img" : ""}">${media(small(p.images[0]), p.name)}<span class="product__tag">${sold ? "Sold" : "One of one"}</span></div>
     <div class="product__info">
-      <span class="product__name">${p.name}</span><span class="product__sub">${p.category}</span>
+      <span class="product__name">${p.name}</span><span class="product__sub">${codeOf(p)}</span>
       <span class="product__meta">${priceText(p)}</span>
     </div></a>`;
 }
@@ -286,14 +292,23 @@ function renderCollection(){
   const tabs = qs("[data-tabs]");
   const want = new URLSearchParams(location.search).get("cat");
   let active = want && PIECES.some(p => p.category === want) ? want : "All";
+  const sortSel = qs("[data-sort]"), count = qs("[data-count]");
   const paint = () => {
-    let list = active === "All" ? PIECES : PIECES.filter(p => p.category === active);
+    let list = active === "All" ? [...PIECES] : PIECES.filter(p => p.category === active);
+    const s = sortSel ? sortSel.value : "";
+    if (s === "low") list.sort((a, b) => (a.price ?? 1e9) - (b.price ?? 1e9));
+    if (s === "high") list.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
+    if (s === "new") list.sort((a, b) => b.serial - a.serial);
     if (limit) list = list.slice(0, limit);
+    if (count) count.textContent = `${list.length} ${list.length === 1 ? "piece" : "pieces"}`;
     grid.innerHTML = list.map((p, i) => productHTML(p, i)).join("");
     reveals();
   };
+  sortSel && sortSel.addEventListener("change", paint);
   if (tabs){
-    tabs.innerHTML = ["All", ...new Set(PIECES.map(p => p.category))].map(c => `<button aria-pressed="${c === active}">${c}</button>`).join("");
+    const order = ["Necklaces", "Earrings", "Bracelets", "Rings"];
+    const cats = [...new Set(PIECES.map(p => p.category))].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    tabs.innerHTML = ["All", ...cats].map(c => `<button aria-pressed="${c === active}">${c}</button>`).join("");
     tabs.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
       active = b.textContent;
@@ -310,36 +325,45 @@ function renderPiece(){
   const p = byId(new URLSearchParams(location.search).get("id")) || PIECES[0];
   document.title = `${p.name} · ${SITE.name}`;
   const sold = p.status === "sold", inBag = bag.has(p.id);
-  const shots = p.images.length ? p.images : [null, null, null];
+  const shots = p.images.length ? p.images : [null];
+  const lede = p.blurb.length <= 170 ? p.blurb : "";
+  const rest = lede && p.description.startsWith(lede) ? p.description.slice(lede.length).trim() : p.description;
   root.innerHTML = `
-    <div class="pdp__gallery">${shots.map((src, i) =>
-      `<div class="frame ${i === 0 ? "r-45" : "r-11"} rv-img">${media(src, p.name)}</div>`).join("")}</div>
+    <div class="pdp__gallery pdp__gallery--n${Math.min(shots.length, 3)}">${shots.map((src, i) =>
+      `<div class="frame ${i === 0 ? "r-11 pdp__main" : "r-11"} rv-img">${media(src, i ? `${p.name}, view ${i + 1}` : p.name)}</div>`).join("")}</div>
     <div class="pdp__info rv">
-      <a class="link back" href="collection.html">The Collection</a>
-      <p class="kicker">${p.category}</p>
+      <a class="link back" href="collection.html?cat=${encodeURIComponent(p.category)}">${p.category}</a>
+      <p class="kicker">${codeOf(p)} · One of one</p>
       <h1 class="d-l">${p.name}</h1>
-      <p class="lede" style="margin-top:1.4rem">${p.blurb}</p>
+      ${lede ? `<p class="lede" style="margin-top:1.4rem">${lede}</p>` : ""}
       <p class="pdp__price">${priceText(p)}</p>
-      <p class="small">One of one. There is no second.</p>
+      <p class="small">Made once, by hand. There is no second.</p>
       <div style="margin-top:2rem">
         ${priced(p) || sold ? `<button class="btn btn--solid btn--wide" data-add ${sold || inBag ? "disabled" : ""}>${sold ? "Sold" : inBag ? "In your bag" : "Add to bag"}</button>`
-          : `<a class="btn btn--solid btn--wide" href="mailto:${SITE.email}?subject=${encodeURIComponent(p.name)}">Enquire</a>`}
+          : `<a class="btn btn--solid btn--wide" href="mailto:${SITE.email}?subject=${encodeURIComponent(p.name + " " + codeOf(p))}">Enquire</a>`}
       </div>
       <table class="spec">
-        ${p.includes ? `<tr><th>The set</th><td>${p.includes.join(" · ")}</td></tr>` : ""}
-        <tr><th>Materials</th><td>${p.materials.join(" · ")}</td></tr>
-        <tr><th>Dimensions</th><td>${p.dimensions}</td></tr>
+        ${p.materials.length ? `<tr><th>Materials</th><td>${p.materials.join(" · ")}</td></tr>` : ""}
+        ${p.dimensions ? `<tr><th>Size</th><td>${p.dimensions}</td></tr>` : ""}
+        <tr><th>Thread</th><td>Fireline, for strength</td></tr>
         <tr><th>Made</th><td>By Navneet Nishan, by hand, once</td></tr>
-        <tr><th>Delivery</th><td>Packed and couriered by the maker. TODO — timeline.</td></tr>
+        <tr><th>Delivery</th><td>Packed by the maker and sent by courier</td></tr>
       </table>
-      <p class="body">${p.description}</p>
+      ${rest ? `<p class="body">${rest}</p>` : ""}
     </div>`;
   const add = qs("[data-add]", root);
   add && add.addEventListener("click", () => {
     if (bag.add(p.id)){ add.disabled = true; add.textContent = "In your bag"; toast(`${p.name} — added to your bag`); }
   });
+  const pairs = (p.pairs || []).map(byId).filter(Boolean);
+  const pairBox = qs("[data-pairs]");
+  if (pairBox){
+    pairBox.hidden = !pairs.length;
+    const g = qs("[data-pairs-grid]", pairBox); if (g) g.innerHTML = pairs.map((x, i) => productHTML(x, i)).join("");
+  }
   const more = qs("[data-more]");
-  if (more) more.innerHTML = PIECES.filter(x => x.id !== p.id).slice(0, 3).map(productHTML).join("");
+  if (more) more.innerHTML = PIECES.filter(x => x.id !== p.id && x.category === p.category && !pairs.includes(x)).slice(0, 4).map(productHTML).join("");
+  const moreHead = qs("[data-more-title]"); if (moreHead) moreHead.innerHTML = `<em>More</em> ${p.category}`;
 }
 
 function renderBag(){
@@ -358,12 +382,12 @@ function renderBag(){
       <div>
         <p class="kicker">Your bag</p>
         ${items.map(p => `<div class="bag-line">
-            <div class="frame r-34">${media(p.images[0], p.name)}</div>
-            <div><div class="bag-line__name">${p.name}</div><div class="bag-line__meta">${p.category} · One of one</div></div>
+            <div class="frame r-34">${media(small(p.images[0]), p.name)}</div>
+            <div><div class="bag-line__name">${p.name}</div><div class="bag-line__meta">${codeOf(p)} · One of one</div></div>
             <div class="bag-line__price">${inr(p.price)}<button class="bag-line__rm" data-rm="${p.id}">Remove</button></div>
           </div>`).join("")}
         <div class="total"><span class="kicker" style="margin:0">Total</span><b>${inr(bag.total())}</b></div>
-        <p class="small" style="margin-top:18px">Prices in INR. Delivery within India included. TODO — confirm.</p>
+        <p class="small" style="margin-top:18px">Prices in INR. Each piece is packed by Navneet and sent by courier within India.</p>
       </div>
       <form class="panel" data-checkout>
         <p class="kicker">Delivery</p>
@@ -377,14 +401,22 @@ function renderBag(){
           <div class="field"><label for="ci">City</label><input id="ci" name="city" required></div>
           <div class="field"><label for="pc">Pincode</label><input id="pc" name="pincode" inputmode="numeric" required></div>
         </div>
-        <button class="btn btn--solid btn--wide" style="margin-top:14px">Pay ${inr(bag.total())}</button>
-        <p class="small" style="margin-top:18px">Razorpay · UPI, card, netbanking. The piece is marked sold the moment payment clears.</p>
+        <button class="btn btn--solid btn--wide" style="margin-top:14px">${CHECKOUT.razorpayKey ? "Pay " + inr(bag.total()) : "Send order request · " + inr(bag.total())}</button>
+        <p class="small" style="margin-top:18px">${CHECKOUT.razorpayKey ? "Razorpay · UPI, card, netbanking. The piece is marked sold the moment payment clears." : "Online payment (UPI, card, netbanking) opens at launch. Until then your request goes straight to the atelier, and the piece is held for you."}</p>
       </form>
     </div>`;
   qsa("[data-rm]", root).forEach(b => b.addEventListener("click", () => { bag.remove(b.dataset.rm); renderBag(); toast("Removed"); }));
   qs("[data-checkout]", root).addEventListener("submit", e => {
     e.preventDefault();
-    if (!CHECKOUT.razorpayKey){ toast("Payments open once Razorpay is connected"); return; }
+    if (!CHECKOUT.razorpayKey){
+      /* until Razorpay is live: send the order to the atelier as a request */
+      const f = new FormData(e.target), items = bag.items();
+      const body = [`Order request`, ``, ...items.map(x => `${x.name} (${codeOf(x)}) — ${inr(x.price)}`), `Total: ${inr(bag.total())}`, ``,
+        `Name: ${f.get("name")}`, `Phone: ${f.get("phone")}`, `Email: ${f.get("email")}`, `Address: ${f.get("address")}, ${f.get("city")} ${f.get("pincode")}`].join("\n");
+      location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("Order request — " + items.map(x => codeOf(x)).join(", "))}&body=${encodeURIComponent(body)}`;
+      toast("Your order request is ready to send");
+      return;
+    }
     /* BACKEND: create order -> open Razorpay -> confirm -> mark sold -> WhatsApp Navneet */
   });
 }
@@ -413,7 +445,9 @@ function renderLists(){
   });
   const o = qs("[data-origins]");
   if (o) o.textContent = ORIGINS.join("  ·  ");
-  qsa("[data-exhibitions]").forEach(e => e.innerHTML = EXHIBITIONS.map((x, i) => `
+  qsa("[data-exhibitions]").forEach(e => e.innerHTML = !EXHIBITIONS.length
+    ? `<div class="list__empty rv"><p class="lede">The next showing is being arranged.</p><p class="small">Subscribe below and you will hear first where the collection can be seen in person.</p></div>`
+    : EXHIBITIONS.map((x, i) => `
     <div class="list__row rv${x.upcoming ? " list__row--next" : ""}" data-d="${i % 3}">
       <span class="list__year">${x.year}</span><span class="list__name">${x.name}</span>
       <span class="list__where">${x.upcoming ? "Next — " : ""}${x.where}</span>

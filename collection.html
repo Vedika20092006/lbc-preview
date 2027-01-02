@@ -16,10 +16,7 @@
 <link rel="stylesheet" href="assets/css/maison.css">
 <link rel="stylesheet" href="assets/css/options.css">
 <link rel="stylesheet" href="assets/css/palette.css">
-<link rel="stylesheet" href="assets/css/vintage.css">
-<script>(function(){var h=document.documentElement,m=location.search.match(/vintage=([0-3])/),v;try{if(m)localStorage.lbcVintage=m[1];v=localStorage.lbcVintage}catch(e){v=m&&m[1]}v=v||"0";if(v!=="0")h.classList.add("V"+v);
-document.addEventListener("DOMContentLoaded",function(){var n=document.createElement("nav");n.className="vintage-pick";n.setAttribute("aria-label","Preview: vintage options");
-n.innerHTML="<span>Vintage</span>"+[["0","As is"],["1","Rose chintz"],["2","Pressed flowers"],["3","Lace &amp; toile"]].map(function(o){return '<a href="?vintage='+o[0]+'"'+(o[0]===v?' class="on"':'')+'>'+o[1]+'</a>'}).join("");document.body.appendChild(n)})})()</script>
+<link rel="stylesheet" href="assets/css/shop.css">
 <script>document.documentElement.classList.add("O2")</script>
 </head>
 <body>
@@ -28,12 +25,16 @@ n.innerHTML="<span>Vintage</span>"+[["0","As is"],["1","Rose chintz"],["2","Pres
   <p class="kicker rv">The Collection</p>
   <h1 class="d-xl rv" data-d="1">One of <em>one.</em></h1>
   <div class="pagehead__row">
-    <p class="lede rv" data-d="2">Every piece, by Navneet Nishan. Sold work stays here, marked so — it was real, and it will not come again.</p>
+    <p class="lede rv" data-d="2">Every piece, made by hand by Navneet Nishan. Each exists once; when it is sold it stays here, marked so.</p>
     <div class="tabs rv" data-d="3" data-tabs></div>
   </div>
 </section>
 <section class="sec" style="padding-top:0">
-  <div class="wrap"><div class="grid grid--3" data-collection></div></div>
+  <div class="wrap">
+    <div class="toolbar rv"><span class="toolbar__count" data-count></span>
+      <label class="toolbar__sort">Sort <select data-sort aria-label="Sort pieces"><option value="">As made</option><option value="new">Newest first</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label></div>
+    <div class="grid grid--4" data-collection></div>
+  </div>
 </section>
 <section class="sec sec--ox center">
   <div class="wrap">
@@ -43,6 +44,7 @@ n.innerHTML="<span>Vintage</span>"+[["0","As is"],["1","Rose chintz"],["2","Pres
   </div>
 </section>
 </main>
+<script src="assets/js/catalogue.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
